@@ -245,6 +245,12 @@
 .gelap #cc.lg {
   --tint: #1c203099;
 }
+.ringan #cc.lg {
+  --tint: #f7f9fffa;
+}
+.ringan.gelap #cc.lg {
+  --tint: #1c2030fa;
+}
 #cc > div {
   grid-column: 1/-1;
   border-radius: 22px;

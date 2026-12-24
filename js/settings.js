@@ -10,7 +10,12 @@ const $ = (s) => document.querySelector(s),
   PI = Math.PI,
   hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255),
   mx3 = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
-WORK.forEach((w) => (w.p = w.p.map(hx)));
+WORK.forEach((w) => {
+  w.p = w.p.map(hx);
+  const c = w.p[1],
+    putih = [1, 1, 1];
+  w.pl = [mx3(putih, c, 0.16), mx3(putih, c, 0.38), putih, mx3(putih, c, 0.6)]; // light theme
+});
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
   mq = matchMedia('(prefers-color-scheme:dark)');
 let W = innerWidth,

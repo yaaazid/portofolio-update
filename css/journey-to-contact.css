@@ -316,7 +316,7 @@
 #tx::placeholder {
   color: var(--fg2);
 }
-#cg .tbl.isi {
+.gelap #cg .tbl.isi {
   background: #fff;
   color: #111a33;
 }

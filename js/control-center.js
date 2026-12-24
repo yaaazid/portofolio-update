@@ -1,7 +1,7 @@
 /* Control Center */
 const cc = $('#cc'),
   WALL = { flow: ['Flow', 'Alir'], wave: ['Dunes', 'Bukit'], glow: ['Glow', 'Pendar'], plain: ['Plain', 'Polos'] },
-  FX = { lite: ['Light', 'Ringan'], mid: ['Balanced', 'Seimbang'], full: ['Full', 'Penuh'] };
+  FX = { lite: ['Lite', 'Ringan'], mid: ['Balanced', 'Seimbang'], full: ['Full', 'Penuh'] };
 const tCC = () => {
   const w = {
     flow: 'conic-gradient(from 200deg at 60% 40%,#fff,color-mix(in srgb,var(--acc) 60%,#fff),#fff,color-mix(in srgb,var(--acc) 35%,#fff),#fff)',
@@ -33,7 +33,10 @@ const tCC = () => {
       ['dark', t('Dark', 'Gelap')],
     ],
     S.tema,
-    (v) => atur('tema', v),
+    (v) => {
+      atur('tema', v);
+      kabar(gelapS ? t('Dark mode', 'Mode gelap') : t('Light mode', 'Mode terang'));
+    },
   );
   seg(
     $('#c2'),

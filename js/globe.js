@@ -27,7 +27,8 @@ const bola = () => {
   });
   const pg = new T.BufferGeometry();
   pg.setAttribute('position', new T.Float32BufferAttribute(P, 3));
-  const pU = { s: { value: 1 }, t: { value: 0 }, f: { value: new T.Vector3() } },
+  const lt = { value: 0 }, // 1 in the light theme
+    pU = { lt, s: { value: 1 }, t: { value: 0 }, f: { value: new T.Vector3() } },
     pm = new T.ShaderMaterial({
       uniforms: pU,
       transparent: true,
@@ -35,18 +36,19 @@ const bola = () => {
       vertexShader:
         'uniform float s,t;uniform vec3 f;varying float a,k;void main(){vec4 w=modelMatrix*vec4(position,1.);vec3 N=normalize(mat3(modelMatrix)*position);float d=distance(position,f);k=exp(-d*d*26.);float w2=exp(-pow((d-fract(t*.35)*.7)*16.,2.))*(1.-fract(t*.35));a=smoothstep(-.12,.55,dot(N,normalize(cameraPosition-w.xyz)));vec4 v=viewMatrix*w;gl_Position=projectionMatrix*v;gl_PointSize=s*(1.25+k*.6+w2*.8)/-v.z;k=max(k,w2*.8);}',
       fragmentShader:
-        'varying float a,k;void main(){float d=length(gl_PointCoord-.5);vec3 c=mix(vec3(.5,.64,1.),vec3(1.,.98,.9),k);gl_FragColor=vec4(c,smoothstep(.5,.34,d)*a*(.85+k*.15));}',
+        'uniform float lt;varying float a,k;void main(){float d=length(gl_PointCoord-.5);vec3 c=mix(mix(vec3(.5,.64,1.),vec3(.16,.34,.8),lt),mix(vec3(1.,.98,.9),vec3(.02,.12,.5),lt),k);gl_FragColor=vec4(c,smoothstep(.5,.34,d)*a*(.85+k*.15));}',
     });
   gb.add(new T.Points(pg, pm));
   const at = new T.Mesh(
     new T.SphereGeometry(1, 64, 48),
     new T.ShaderMaterial({
+      uniforms: { lt },
       transparent: true,
       depthWrite: true,
       vertexShader:
         'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position*.985,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
       fragmentShader:
-        'varying vec3 n,v;void main(){float f=1.-max(dot(n,v),0.);float s=pow(max(dot(n,normalize(vec3(-.5,.65,.7))),0.),22.);vec3 c=mix(vec3(.03,.06,.2),vec3(.3,.48,1.),pow(f,2.4));gl_FragColor=vec4(c+vec3(.8,.88,1.)*(s*.35+pow(f,7.)*.9),.62+.38*pow(f,1.5));}',
+        'uniform float lt;varying vec3 n,v;void main(){float f=1.-max(dot(n,v),0.);float s=pow(max(dot(n,normalize(vec3(-.5,.65,.7))),0.),22.);vec3 c=mix(mix(vec3(.03,.06,.2),vec3(.95,.97,1.),lt),mix(vec3(.3,.48,1.),vec3(.42,.6,1.),lt),pow(f,2.4));gl_FragColor=vec4(c+vec3(.8,.88,1.)*(s*.35+pow(f,7.)*.9*(1.-lt)),mix(.62,.8,lt)+mix(.38,.2,lt)*pow(f,1.5));}',
     }),
   );
   at.renderOrder = -1;
@@ -54,6 +56,7 @@ const bola = () => {
   const hl = new T.Mesh(
     new T.SphereGeometry(1.17, 48, 32),
     new T.ShaderMaterial({
+      uniforms: { lt },
       transparent: true,
       side: T.BackSide,
       depthWrite: false,
@@ -61,7 +64,7 @@ const bola = () => {
       vertexShader:
         'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:
-        'varying vec3 n;void main(){float a=pow(max(0.,.62-dot(n,vec3(0.,0.,1.))*-1.*.62-.0),1.);a=pow(clamp(-n.z*1.55,0.,1.),3.2);gl_FragColor=vec4(.3,.48,1.,a*.55);}',
+        'uniform float lt;varying vec3 n;void main(){float a=pow(max(0.,.62-dot(n,vec3(0.,0.,1.))*-1.*.62-.0),1.);a=pow(clamp(-n.z*1.55,0.,1.),3.2);gl_FragColor=vec4(.3,.48,1.,a*mix(.55,.4,lt));}',
     }),
   );
   sc.add(hl);
@@ -124,7 +127,17 @@ const bola = () => {
         this.size();
       }
     },
+    tema(terang) {
+      lt.value = +terang;
+      hl.material.blending = terang ? T.NormalBlending : T.AdditiveBlending;
+      am.color.set(terang ? '#0b3aa8' : '#ffffff');
+      ap.color.set(terang ? '#2a5ce0' : '#8fb0ff');
+      ap.opacity = terang ? 0.85 : 0.6;
+      pl.material.color.set(terang ? '#e06a00' : '#ffce4a');
+      rg.material.color.set(terang ? '#1f55e0' : '#ffffff');
+    },
     draw(o) {
+      if (lt.value !== +!gelapS) this.tema(!gelapS);
       const wd = W > 760,
         i = Math.min(TRIP.length - 2, o.u | 0),
         f = o.u - i,

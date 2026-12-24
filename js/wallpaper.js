@@ -58,6 +58,8 @@ const KUAT = {
     stack: [0.08, 0.2, 0.44],
     exp: [0.05, 0.12, 0.32],
     cert: [0.1, 0.26, 0.54],
+    journey: [0.12, 0.3, 0.5],
+    contact: [0.2, 0.46, 0.8],
   },
   PUT = [1, 1, 1],
   HIT = [0.025, 0.028, 0.05];
@@ -65,10 +67,7 @@ let PAL = {},
   gelapS = false;
 const palet = () => {
   const a = hx(ACC[S.acc][0]);
-  PAL = {
-    journey: [mx3(HIT, a, 0.07), mx3(HIT, a, 0.3), mx3(a, PUT, 0.05), mx3(HIT, a, 0.02)],
-    contact: [mx3(a, HIT, 0.06), mx3(a, PUT, 0.2), mx3(a, PUT, 0.72), mx3(a, HIT, 0.45)],
-  };
+  PAL = {};
   for (const k in KUAT) {
     const q = KUAT[k];
     PAL[k] = gelapS

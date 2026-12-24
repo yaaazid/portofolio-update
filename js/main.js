@@ -173,7 +173,7 @@ const frame = (nw, force) => {
   const pw = prog('work'),
     wi = Math.min(WORK.length - 1, (pw * WORK.length) | 0);
   if (sec == 'work' || wa < 0) tW(wi);
-  const tg = sec == 'work' ? WORK[wi].p : PAL[sec],
+  const tg = sec == 'work' ? WORK[wi][gelapS ? 'p' : 'pl'] : PAL[sec],
     kf = force ? 1 : 1 - Math.exp(-dt * 4.5);
   let beda = 0;
   col = col

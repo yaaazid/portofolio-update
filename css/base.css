@@ -224,6 +224,9 @@ h2.lihat .kt {
   --tint: #fbfcffeb;
   box-shadow: 0 6px 20px #0b163a1c;
 }
+.ringan:not(.gelap) {
+  --isi: #1240a014;
+}
 .ringan.gelap .lg {
   --tint: #1c2030f0;
 }
