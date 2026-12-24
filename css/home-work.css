@@ -260,3 +260,16 @@ h1 {
     border-radius: 17px;
   }
 }
+/* Short laptop screens: keep the headline clear of the island and the dock */
+@media (max-height: 700px) and (min-width: 761px) {
+  h1 {
+    font-size: min(4.6vw, 6.8vh);
+  }
+  #home p {
+    margin: 14px auto 14px;
+    font-size: 1.1em;
+  }
+  #home .pin {
+    padding-bottom: 40px;
+  }
+}

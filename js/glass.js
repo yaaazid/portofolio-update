@@ -219,7 +219,7 @@ const kataK = (teks) => {
       pos.push(x.measureText(teks.slice(0, i + 1)).width - x.measureText(c).width - i * 2.4);
     });
     lb = pos.at(-1) + x.measureText(A.at(-1)).width;
-    const fs = (100 * Math.min(W * (W > 760 ? 0.66 : 0.9), 990, H * 1.24)) / lb,
+    const fs = (100 * Math.min(W * (W > 760 ? 0.66 : 0.9), 990, H * (H < 720 ? 1.05 : 1.24))) / lb,
       pd = fs * 0.13;
     K.style.width = (lb * fs) / 100 + 'px';
     K.style.height = fs * 1.02 + 'px';
