@@ -1,0 +1,301 @@
+/* Turns the content into HTML */
+const SE = ['home', 'work', 'more', 'teach', 'about', 'stack', 'journey', 'exp', 'cert', 'contact'],
+  NS = {
+    home: ['Home', 'Beranda'],
+    work: ['Work', 'Karya'],
+    more: ['Apps', 'Aplikasi'],
+    teach: ['Teaching', 'Mengajar'],
+    about: ['About', 'Tentang'],
+    stack: ['Tools', 'Alat'],
+    journey: ['Journey', 'Perjalanan'],
+    exp: ['Experience', 'Pengalaman'],
+    cert: ['Certificates', 'Sertifikat'],
+    contact: ['Contact', 'Kontak'],
+  };
+let box = {},
+  hrf = [],
+  baru = true;
+const segar = () => (baru = true);
+$('#lorong').innerHTML = WORK.map(
+  (w, i) => `<div class="jdl" data-i="${i}"><img src="img/${w.i}.webp" alt="Screenshot of ${w.n}" ${i > 1 ? 'loading="lazy"' : ''}></div>`,
+).join('');
+const jd = $$('.jdl');
+$('#kb').innerHTML = KEYS.map(
+  (k, i) =>
+    `<button type="button" class="tb" data-i="${i}" aria-label="${k[0]}" style="--c:${k[1]};left:${(i % 4) * 157}px;top:${((i / 4) | 0) * 157}px"><i class="by"></i>${[9, 20, 30].map((z) => `<i class="sm" style="transform:translateZ(${z}px)"></i>`).join('')}<i class="at" style="transform:translateZ(41px)">${k[0]}</i></button>`,
+).join('');
+const tb = $$('.tb'),
+  tz = KEYS.map(() => ({ z: 0, v: 0, d: 0 }));
+let ka = 2,
+  wa = -1,
+  ja = -1,
+  ct = [],
+  ps = [],
+  fk = 'all',
+  fa = 'all';
+const tK = () => {
+    $('#kn').textContent = KEYS[ka][0];
+    $('#kp').textContent = l(KEYS[ka][3]);
+  },
+  pilK = (i) => {
+    tz[i].d = 0.25;
+    segar();
+    if (i === ka) return;
+    ka = i;
+    tK();
+    muncul(['#kn', '#kp']);
+  };
+tb.forEach((b, i) => {
+  b.onclick = () => pilK(i);
+  b.onpointerenter = (e) => {
+    if (e.pointerType != 'touch') pilK(i);
+  };
+});
+const link = (l1, j) => `<a class="tbl${j ? '' : ' isi'}" href="${l1[1]}" target="_blank" rel="noopener">${l(l1[0])}</a>`;
+const tW = (i, f) => {
+  if (i === wa && !f) return;
+  wa = i;
+  const w = WORK[i];
+  $('#wt').textContent = l(w.t);
+  $('#wn').textContent = w.n;
+  $('#wd').textContent = l(w.d);
+  $('#ws').innerHTML = w.s.map((s) => `<li>${s}</li>`).join('');
+  $('#wl').innerHTML = `<button type="button" class="tbl isi" data-pj="${i}">${t('Quick look', 'Lihat cepat')}</button>` + link(w.l[0], 1);
+  if (!f) muncul(['#wt', '#wn', '#wd', '#ws']);
+};
+const muat = (i) => {
+    const a = TRIP[i];
+    if (!a || a._m) return;
+    a._m = new Image();
+    a._m.src = a[3] ? `img/${a[3]}.webp` : a[4] ? `img/f/${a[4]}.webp` : 'img/me.webp';
+  },
+  tJ = (i, f) => {
+    if (i === ja && !f) return;
+    const maju = i > ja,
+      a = TRIP[i],
+      sama = i === ja;
+    ja = i;
+    [i, i + 1, i + 2].forEach(muat);
+    $('#jn').textContent = i ? t(`Stop ${i} of 21`, `Singgah ${i} dari 21`) : t('Starting point', 'Titik awal');
+    $('#jb').textContent = i ? t(`by ${a[5]}`, `naik ${NAIK[a[5]]}`) : t('home', 'rumah');
+    $('#jt').textContent = neg(a[0]);
+    const r = $('#jr2');
+    r.value = i;
+    r.style.setProperty('--v', (i / 21) * 100 + '%');
+    r.setAttribute('aria-valuetext', neg(a[0]));
+    if (sama) return;
+    const m = document.createElement('img');
+    m.src = a._m.src;
+    m.alt = a[3] ? `${neg(a[0])}` : a[4] ? `Flag of ${a[0]}` : 'Yazid Denny Troya';
+    if (!a[3] && a[4]) m.className = 'bd';
+    const e = $('#ft'),
+      lama = [...e.children];
+    e.append(m);
+    if (!calm && lama.length) {
+      m.animate([{ clipPath: maju ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], {
+        duration: 600,
+        easing: 'cubic-bezier(.7,0,.15,1)',
+      });
+      muncul(['#jt'], 20, 0);
+    }
+    setTimeout(() => lama.forEach((e) => e.remove()), calm ? 0 : 620);
+  };
+const tA = () => {
+  $('#apk').innerHTML = APPS.filter((a) => fa == 'all' || a[1] == fa)
+    .map(
+      (a) =>
+        `<li data-k="${a[0]}"><span class="ap" style="--c:${a[3]}">${ik(a[2])}</span><div><b>${a[0]}</b><small>${l(a[4])}</small></div><a class="tbl" href="${a[5]}" target="_blank" rel="noopener" aria-label="${t('Open', 'Buka')} ${a[0]}">${t('Open', 'Buka')}</a></li>`,
+    )
+    .join('');
+};
+const saringA = (v) => {
+  const p = {};
+  $$('#apk li').forEach((e) => (p[e.dataset.k] = e.getBoundingClientRect()));
+  fa = v;
+  tA();
+  layout();
+  if (!calm)
+    $$('#apk li').forEach((e) => {
+      const a = p[e.dataset.k],
+        b = e.getBoundingClientRect();
+      e.animate(
+        a
+          ? [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }]
+          : [
+              { opacity: 0, scale: 0.9 },
+              { opacity: 1, scale: 1 },
+            ],
+        { duration: 480, easing: 'cubic-bezier(.2,.9,.25,1)' },
+      );
+    });
+};
+const jarum = () => {
+  const n = new Date(Date.now() + 7 * 36e5),
+    h = n.getUTCHours(),
+    m = n.getUTCMinutes(),
+    s = n.getUTCSeconds(),
+    r = (q, d) => $(q)?.setAttribute('transform', `rotate(${d} 50 50)`);
+  r('#j1', ((h % 12) + m / 60) * 30);
+  r('#j2', (m + s / 60) * 6);
+  r('#j3', s * 6);
+  odo($('#jam'), String(h).padStart(2, '0') + '.' + String(m).padStart(2, '0'));
+};
+setInterval(() => {
+  if (!document.hidden) jarum();
+}, 1000);
+const LNK = [
+  ['WhatsApp', WA],
+  ['GitHub', GH],
+  ['LinkedIn', 'https://www.linkedin.com/in/yazid-denny-troya-399805394/'],
+  ['Instagram', 'https://www.instagram.com/yazedtroyaa'],
+  ['CV', PG + 'media/resume.pdf'],
+];
+const rad = (i) => ([7, 8, 1, 2, 4, 5, 10, 11].includes(i) ? 1.6 : 2.6);
+const bangun = () => {
+  document.documentElement.lang = S.lang;
+  $$('[data-id]').forEach((e) => {
+    e._en ??= e.innerHTML;
+    e.innerHTML = ID() ? e.dataset.id : e._en;
+  });
+  $$('h2').forEach(pecah);
+  $('#kata').setAttribute('aria-label', t('obvious', 'mudah'));
+  $('#dock').innerHTML = [
+    ['home', 'rumah', '#2f7cf6'],
+    ['work', 'koper', '#f0701e'],
+    ['teach', 'topi', '#1f9d5b'],
+    ['about', 'orang', '#8b54e8', 1],
+    ['journey', 'bumi', '#1797c4'],
+    ['cert', 'medali', '#dba017', 1],
+    ['contact', 'surat', '#e5416f'],
+  ]
+    .map((d) => `<a href="#${d[0]}" class="${d[3] ? 'xs' : ''}" style="--c:${d[2]}">${ik(d[1])}<span>${l(NS[d[0]])}</span></a>`)
+    .join('');
+  seg(
+    $('#fa'),
+    [
+      ['all', t('All', 'Semua')],
+      ['web', 'Web'],
+      ['mobile', 'Mobile'],
+    ],
+    fa,
+    saringA,
+    'Filter',
+  );
+  seg(
+    $('#fk2'),
+    [
+      ['all', t('All', 'Semua')],
+      ['web', 'Web'],
+      ['mobile', 'Mobile'],
+      ['data', 'Data'],
+    ],
+    fk,
+    (v) => {
+      fk = v;
+      tb.forEach((b, i) => b.classList.toggle('redup', v != 'all' && KEYS[i][2] != v));
+      const i = KEYS.findIndex((k) => v == 'all' || k[2] == v);
+      KEYS.forEach((k, j) => {
+        if (v != 'all' && k[2] == v) tz[j].d = 0.12;
+      });
+      pilK(i);
+    },
+    'Filter',
+  );
+  seg(
+    $('#fc'),
+    [
+      ['ring', t('Ring', 'Cincin')],
+      ['list', t('List', 'Daftar')],
+    ],
+    $('#cert').classList.contains('dft') ? 'list' : 'ring',
+    (v) => {
+      $('#cert').classList.toggle('dft', v == 'list');
+      layout();
+      ke(box.cert[0] + (v == 'list' ? 0 : H * 0.3), 0);
+      segar();
+    },
+    'View',
+  );
+  tA();
+  tK();
+  if (wa >= 0) tW(wa, 1);
+  if (ja >= 0) tJ(ja, 1);
+  $('#dmp').innerHTML = TEACH.map(
+    (s, i) =>
+      `<button type="button" class="ps" data-tc="${i}" style="--c:${s.c}"><span class="at"><img src="img/s/${s.i}.webp" alt="" width="42" height="42"><span>${s.n}</span><span>${l(s.w)}</span></span><span class="tj">${t('Web development training', 'Pelatihan web development')}</span><span class="bw"><span><b>${s.s}+</b>${t('students', 'siswa')}</span><span><b>${s.h}</b>${t('days', 'hari')}</span><span>${t('Details', 'Detail')}</span></span></button>`,
+  ).join('');
+  ps = $$('.ps');
+  $('#pt3').innerHTML = TEACH[4].f
+    .map(
+      (f, i) =>
+        `<button type="button" data-tf="${i}" aria-label="${t('Teaching photo', 'Foto mengajar')} ${i + 1}"><img src="img/s/${f}.webp" alt="" loading="lazy"></button>`,
+    )
+    .join('');
+  const KMT = Math.round(KM.at(-1) / 10) * 10;
+  $('#bt').innerHTML =
+    `<div class="ft"><img src="img/me.webp" alt="Yazid Denny Troya"></div><div class="lg lb"><p>${t('I’m a web and mobile developer based in Bekasi, Indonesia. On the web I work with Laravel, React and Next.js. On phones, Flutter.', 'Saya developer web dan mobile di Bekasi, Indonesia. Untuk web saya memakai Laravel, React, dan Next.js. Untuk ponsel, Flutter.')}</p><small>${t('Bekasi, West Java', 'Bekasi, Jawa Barat')}</small></div><div class="lg" id="jr"><svg viewBox="0 0 100 100" role="img" aria-label="${t('Clock, Bekasi time', 'Jam, waktu Bekasi')}"><circle cx="50" cy="50" r="48" fill="var(--isi)"/>${Array.from({ length: 12 }, (_, i) => `<path d="M50 6v${i % 3 ? 4 : 8}" transform="rotate(${i * 30} 50 50)" stroke="var(--fg)" stroke-width="${i % 3 ? 1.4 : 2.4}" stroke-linecap="round"/>`).join('')}<path id="j1" d="M50 50V27" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/><path id="j2" d="M50 50V13" stroke="var(--fg)" stroke-width="2.800" stroke-linecap="round"/><path id="j3" d="M50 58V11" stroke="var(--ac)" stroke-width="1.200" stroke-linecap="round"/><circle cx="50" cy="50" r="2.600" fill="var(--ac)"/></svg></div><a class="lg" href="#teach"><b class="gd">350+</b><span>${t('students taught', 'siswa diajar')}</span></a><a class="lg" href="#journey"><b class="gd">${ang(KMT)}</b><span>${t('kilometres travelled', 'kilometer perjalanan')}</span></a><a class="lg" href="#cert"><b class="gd">13</b><span>${t('certificates', 'sertifikat')}</span></a>${[
+      [
+        ['Clarity over cleverness', 'Jelas dulu, baru canggih'],
+        ['If it needs a tooltip to explain it, it is not finished.', 'Kalau masih butuh tooltip buat menjelaskan, berarti belum selesai.'],
+      ],
+      [
+        ['Design the states, not the screens', 'Desain kondisinya, bukan layarnya'],
+        [
+          'Empty, loading, error and edge cases are where trust is won or lost.',
+          'Kondisi kosong, loading, dan error yang menentukan orang percaya atau tidak.',
+        ],
+        1,
+      ],
+      [
+        ['Small teams, short loops', 'Tim kecil, siklus pendek'],
+        [
+          'Weekly reviews, working prototypes and decisions written down.',
+          'Review mingguan, prototipe yang jalan, dan keputusan yang dicatat.',
+        ],
+      ],
+    ]
+      .map((p) => `<div class="lg pp${p[2] ? ' lb' : ''}"><h3>${l(p[0])}</h3><span class="s2">${l(p[1])}</span></div>`)
+      .join('')}`;
+  $('#exl').innerHTML = EXP.map((e) => `<li><time>${l(e[0])}</time><div><h3>${l(e[1])}</h3><p>${l(e[2])}</p></div></li>`).join('');
+  $('#cr').innerHTML = CERT.map(
+    (c, i) =>
+      `<button type="button" class="ct" data-ce="${i}" style="--c:${c[4]}"><b>${c[0]}</b><h3>${c[1]}</h3><small>${c[2]}<br>${sah(c[3])}</small></button>`,
+  ).join('');
+  ct = $$('.ct');
+  $('#cl').innerHTML = CERT.map(
+    (c, i) =>
+      `<li><button type="button" data-ce="${i}"><i style="--c:${c[4]}"></i><span><b>${c[1]}</b><small>${c[0]}</small></span><small>${sah(c[3])}</small></button></li>`,
+  ).join('');
+  $('#pw').innerHTML = [
+    ['I need a website', 'Butuh website'],
+    ['I need a mobile app', 'Butuh aplikasi mobile'],
+    ['Let’s work together', 'Ajak kerja sama'],
+  ]
+    .map((x, i) => `<button type="button" data-pw="${i}">${l(x)}</button>`)
+    .join('');
+  $('#tx').placeholder = t('Hi Yazid, I would like to…', 'Halo Yazid, saya mau…');
+  $('#tl').innerHTML =
+    `<li><button type="button" id="sl"><span>${MAIL}</span><span>${t('Copy', 'Salin')}</span></button></li>` +
+    LNK.map((x) => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}<span aria-hidden="true">↗</span></a></li>`).join('');
+  $('#sl').onclick = salin;
+  $('#si').placeholder = t('Search projects, places, settings', 'Cari proyek, tempat, pengaturan');
+  $('#cari').setAttribute('aria-label', t('Search', 'Cari'));
+  tCC();
+  mainT();
+  jarum();
+  indeks();
+  isl._s = '';
+  $$('a[href^="#"]').forEach(
+    (a) =>
+      (a.onclick = (e) => {
+        e.preventDefault();
+        ke(yS(a.hash.slice(1)));
+      }),
+  );
+  if (box.home) {
+    layout();
+    $$('h2').forEach((h) => h.classList.add('lihat'));
+  }
+  segar();
+};
+const sah = (s) => (ID() ? s.replace('Valid to', 'Berlaku sampai').replace('Aug', 'Agu').replace('Oct', 'Okt') : s);

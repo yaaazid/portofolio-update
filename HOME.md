@@ -1,0 +1,19 @@
+# Portfolio home page
+
+Plain HTML, CSS and JavaScript. No build step: open `index.html`, or serve the folder.
+
+```
+index.html      markup
+css/            base, ui, then the sections in page order (load order matters)
+js/data.js      all content, text is [english, indonesian]
+js/*.js         classic scripts that share one scope, loaded in the order listed in index.html
+img/            photos and screenshots (s/ schools, c/ certificates, f/ flags), cover.jpg for link previews
+vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
+```
+
+| To change | Edit |
+| --- | --- |
+| Projects, apps, schools, tools, route, experience, certificates | `js/data.js` |
+| Accent colours | `ACC` in `js/data.js` |
+| Default settings (theme, accent, wallpaper, effects, language) | `DEF` in `js/settings.js` |
+| Headings and static text | `index.html` (`data-id` holds the Indonesian version) |
