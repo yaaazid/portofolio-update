@@ -17,7 +17,7 @@ const tCC = () => {
     .map(([k, a]) => `<button type="button" data-wl="${k}"><i style="--w:${w[k]}"></i>${l(a)}</button>`)
     .join(
       '',
-    )}</div></div><div><span class="jd">${t('Effects', 'Efek')}</span><div class="seg" id="c2"></div></div><div class="st"><label for="c3">${t('Glass', 'Kaca')}</label><input type="range" id="c3" min="16" max="84"></div><div class="st"><label for="c4">${t('Text size', 'Ukuran teks')}</label><input type="range" id="c4" min="90" max="125" step="5"></div><div><span class="jd">${t('Language', 'Bahasa')}</span><div class="seg" id="c5"></div></div>${[
+    )}</div></div><div><span class="jd">${t('Effects', 'Efek')}</span><div class="seg" id="c2"></div><small id="c2k"></small></div><div class="st"><label for="c3">${t('Glass', 'Kaca')}</label><input type="range" id="c3" min="16" max="84"></div><div class="st"><label for="c4">${t('Text size', 'Ukuran teks')}</label><input type="range" id="c4" min="90" max="125" step="5"></div><div><span class="jd">${t('Language', 'Bahasa')}</span><div class="seg" id="c5"></div></div>${[
     ['rute', 'main', t('Play route', 'Putar rute')],
     ['foto', 'foto', t('Photos', 'Foto')],
     ['salin', 'salin', t('Copy email', 'Salin email')],
@@ -43,6 +43,7 @@ const tCC = () => {
     Object.entries(FX).map(([k, a]) => [k, l(a)]),
     S.fx,
     (v) => {
+      S.fxm = 1;
       atur('fx', v);
       kabar(l(FX[v]), t('effects', 'efek'));
     },
@@ -72,7 +73,13 @@ const tCC = () => {
   });
   tanda();
 };
+const KET = {
+  lite: ['Still wallpaper, no blur. Lightest.', 'Wallpaper diam, tanpa blur. Paling ringan.'],
+  mid: ['Glass on, wallpaper moves as you scroll.', 'Kaca aktif, wallpaper gerak pas di-scroll.'],
+  full: ['Glass on, wallpaper never stops moving.', 'Kaca aktif, wallpaper gerak terus.'],
+};
 const tanda = () => {
+  $('#c2k').textContent = l(KET[S.fx]);
   $$('[data-ac]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ac == S.acc));
   $$('[data-wl]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.wl == S.wall));
 };

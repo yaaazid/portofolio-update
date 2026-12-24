@@ -20,12 +20,13 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
   mq = matchMedia('(prefers-color-scheme:dark)');
 let W = innerWidth,
   H = innerHeight;
-const DEF = { tema: 'auto', acc: 'blue', wall: 'flow', fx: 'mid', glass: 44, ts: 100, lang: 'en' };
+const DEF = { tema: 'auto', acc: 'blue', wall: 'flow', fx: 'mid', fxm: 0, glass: 44, ts: 100, lang: 'en' };
 let S = { ...DEF };
 try {
   S = { ...DEF, ...JSON.parse(localStorage.getItem('ydt-os') || '{}') };
 } catch {}
 if (!ACC[S.acc]) S.acc = 'blue';
+if (S.fx == 'full') S.fxm = 1; // fxm: the visitor picked the effect level, so it is never lowered automatically
 const simpan = () => {
     try {
       localStorage.setItem('ydt-os', JSON.stringify(S));
@@ -40,8 +41,9 @@ let len = null;
 try {
   if (!calm) len = new Lenis({ lerp: 0.13 });
 } catch {}
-const ke = (y, h = 1) =>
-  len
+const ke = (y, h = 1) => {
+  if (h && putarR) rute(false); // going somewhere else stops the route player
+  return len
     ? len.scrollTo(
         y,
         h
@@ -49,6 +51,7 @@ const ke = (y, h = 1) =>
           : { immediate: true, force: true },
       )
     : scrollTo({ top: y, behavior: h && !calm ? 'smooth' : 'instant' });
+};
 const odo = (e, t) => {
   if (e._t === t) return;
   const same = e._t && e._t.length === t.length && [...t].every((c, i) => /\d/.test(c) === /\d/.test(e._t[i]));

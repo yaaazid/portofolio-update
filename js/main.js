@@ -18,6 +18,8 @@ let Y = scrollY,
   col = null,
   slow = 0.016,
   lam = 0.016,
+  berat = 0,
+  bgL = 0,
   gelap = null,
   bgT = 0,
   bgS = '',
@@ -196,21 +198,22 @@ const frame = (nw, force) => {
     const pol = S.wall == 'plain',
       k = [
         beda > 0.001 ? col[0].map((v) => (v * 500) | 0) + '' : sec + wi + S.acc + gelapS,
-        pol ? 0 : Math.round(Y / 3),
+        pol || hemat ? 0 : Math.round(Y / 3),
         S.wall,
         W,
         H,
       ].join();
-    if (live) bgT += dt;
+    if (live) bgT += dt * 1.6;
     if (!BG || pol) {
       if (k !== bgS) {
         const c = (q) => `rgb(${q.map((v) => (v * 255) | 0)})`;
         $('#bg').style.visibility = 'hidden';
         document.body.style.background = `linear-gradient(${c(col[0])},${c(mx3(col[0], col[1], 0.5))}) fixed`;
       }
-    } else if (k !== bgS || force || (live && (ganjil ^= 1))) {
+    } else if (k !== bgS || force || (live && nw - bgL > 45)) {
+      bgL = nw;
       $('#bg').style.visibility = '';
-      BG.gambar(col, bgT + 3, (Y / H) * 0.17, { flow: 0, wave: 1, glow: 2 }[S.wall] || 0);
+      BG.gambar(col, bgT + 3, hemat ? 0 : (Y / H) * 0.17, { flow: 0, wave: 1, glow: 2 }[S.wall] || 0);
     }
     bgS = k;
   }
@@ -361,9 +364,12 @@ const frame = (nw, force) => {
     });
   }
   lam = mix(lam, Math.min(raw, 0.1), 0.03);
-  if (S.fx != 'lite' && clk > 6 && lam > 0.036 && !document.hidden) {
-    lam = 0.016;
-    S.fx = S.fx == 'full' ? 'mid' : 'lite';
+  // slow for 2.5 s in a row, and the visitor has not picked a level: drop to Lite once
+  berat = clk > 6 && lam > 0.036 && !document.hidden ? berat + dt : 0;
+  if (berat > 2.5 && S.fx == 'mid' && !S.fxm) {
+    berat = 0;
+    S.fx = 'lite';
+    simpan();
     pakai();
     tCC();
     kabar(l(FX[S.fx]), t('effects, to stay smooth', 'efek, biar tetap lancar'));

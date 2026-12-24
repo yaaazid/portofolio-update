@@ -221,14 +221,14 @@ h2.lihat .kt {
 .ringan .lg {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  --tint: #fbfcffeb;
+  --tint: rgb(251 252 255 / calc(0.72 + var(--ga) * 0.32));
   box-shadow: 0 6px 20px #0b163a1c;
 }
 .ringan:not(.gelap) {
   --isi: #1240a014;
 }
 .ringan.gelap .lg {
-  --tint: #1c2030f0;
+  --tint: rgb(28 32 48 / calc(0.72 + var(--ga) * 0.32));
 }
 .kr {
   border-radius: 30px;

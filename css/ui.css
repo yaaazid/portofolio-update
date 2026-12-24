@@ -245,6 +245,11 @@
 .gelap #cc.lg {
   --tint: #1c203099;
 }
+#c2k {
+  display: block;
+  margin-top: 7px;
+  line-height: 1.3;
+}
 .ringan #cc.lg {
   --tint: #f7f9fffa;
 }
