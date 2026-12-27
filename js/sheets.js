@@ -55,7 +55,7 @@ sh.onpointerup = (e) => {
 const rPj = (w) =>
     `<img class="pn" src="img/${w.i}.webp" alt="Screenshot of ${w.n}"><h3>${w.n}</h3><small>${l(w.t)}</small><p>${l(w.d)}</p><ul class="tg">${w.s.map((s) => `<li>${s}</li>`).join('')}</ul><div class="br">${w.l.map(link).join('')}</div>`,
   rTc = (s) =>
-    `<img class="lgo" src="img/s/${s.i}.webp" alt="Logo ${s.n}" style="width:76px"><h3>IT Trainer, ${s.n}</h3><small>${l(s.w)}, ${s.h} ${t('days', 'hari')}, ${s.s}+ ${t('students', 'siswa')}</small><p>${l(s.d)}</p>${s.f ? `<div class="f3">${s.f.map((f, i) => `<button type="button" data-tf="${i}" aria-label="${t('Open photo', 'Buka foto')} ${i + 1}"><img src="img/s/${f}.webp" alt=""></button>`).join('')}</div>` : ''}`,
+    `<img class="lgo" src="img/s/${s.i}.webp" alt="Logo ${s.n}" style="width:76px"><h3>IT Trainer, ${s.n}</h3><small>${l(s.w)}, ${s.h} ${t('days', 'hari')}, ${s.s}+ ${t('students', 'siswa')}</small><p>${l(s.d)}</p>${s.f && CLASS_PHOTOS ? `<div class="f3">${s.f.map((f, i) => `<button type="button" data-tf="${i}" aria-label="${t('Open photo', 'Buka foto')} ${i + 1}"><img src="img/s/${f}.webp" alt=""></button>`).join('')}</div>` : ''}`,
   rCe = (c, i) =>
     `${CIMG[i] ? `<img src="img/c/${CIMG[i]}.webp" alt="${c[0]} certificate: ${c[1]}">` : ''}<h3>${c[1]}</h3><p>${c[0]}<br>${c[2]}<br>${sah(c[3])}</p>${c[0] == 'Dicoding' ? `<div class="br"><a class="tbl isi" href="https://www.dicoding.com/certificates/${c[2]}" target="_blank" rel="noopener">${t('Verify on Dicoding', 'Verifikasi di Dicoding')}</a></div>` : ''}`;
 const FT = TRIP.map((a, i) => ({ s: `img/${a[3]}.webp`, n: a[0], i, ada: a[3] })).filter((f) => f.ada),
@@ -67,9 +67,10 @@ const galeri = (m = 0) => {
     [0],
     0,
     () =>
-      `<div class="seg" id="gs"></div><div id="gr">${(m ? FM : FT).map((f, i) => `<button type="button" data-${m ? 'tf' : 'ft'}="${i}"><img src="${f.s}" alt="" loading="lazy"><span>${m ? 'SMAN 8 Jakarta' : neg(f.n)}</span></button>`).join('')}</div>`,
+      `${CLASS_PHOTOS ? '<div class="seg" id="gs"></div>' : ''}<div id="gr">${(m ? FM : FT).map((f, i) => `<button type="button" data-${m ? 'tf' : 'ft'}="${i}"><img src="${f.s}" alt="" loading="lazy"><span>${m ? 'SMAN 8 Jakarta' : neg(f.n)}</span></button>`).join('')}</div>`,
     t('Photos', 'Foto'),
   );
+  if (!CLASS_PHOTOS) return;
   seg(
     $('#gs'),
     [

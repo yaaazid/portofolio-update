@@ -76,18 +76,6 @@ const WORK = [
     ],
     p: ['#1a1496', '#3f38e8', '#d7f03a', '#0a0838'],
   },
-  {
-    n: 'Project Brief Form',
-    t: ['Tool, Dec 2026', 'Alat, Des 2026'],
-    d: [
-      'The five step form my clients fill in before a quote. It saves progress as a percentage and works from the keyboard.',
-      'Formulir lima langkah yang diisi klien sebelum penawaran. Progresnya tersimpan dan bisa dipakai lewat keyboard.',
-    ],
-    s: ['Next.js', 'CSS Modules'],
-    i: 'brief',
-    l: [[['Open it', 'Buka'], PG + 'project-request/']],
-    p: ['#1c1814', '#6b4f2c', '#e0b878', '#0a0a0c'],
-  },
 ];
 const IK = {
     rumah: 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z',
@@ -142,14 +130,6 @@ const APPS = [
     PG + 'lyric-visualizer/',
   ],
   [
-    'Project Brief',
-    'web',
-    'papan',
-    '#8a6430',
-    ['Five steps before a quote', 'Lima langkah sebelum penawaran'],
-    PG + 'project-request/',
-  ],
-  [
     'Schedule Generator',
     'mobile',
     'kalender',
@@ -175,6 +155,8 @@ const APPS = [
     GH + 'Quran-App-Flutter',
   ],
 ];
+// Set to true to show the classroom photos again (Teaching, the SMAN 8 sheet and the photo gallery)
+const CLASS_PHOTOS = false;
 const TEACH = [
   {
     n: 'SMKN 26 Jakarta',
@@ -257,12 +239,7 @@ const KEYS = [
       'Tampilan dari bagian-bagian kecil. Situs Escape memakainya.',
     ],
   ],
-  [
-    'Next.js',
-    '#8b95ad',
-    'web',
-    ['Used for the Escape event platform and my project brief form.', 'Dipakai untuk platform Escape dan formulir brief proyek.'],
-  ],
+  ['Next.js', '#8b95ad', 'web', ['Used for the Escape event platform.', 'Dipakai untuk platform Escape.']],
   ['PHP', '#7d86e0', 'web', ['The language under my Laravel work.', 'Bahasa di balik proyek Laravel saya.']],
   [
     'JavaScript',

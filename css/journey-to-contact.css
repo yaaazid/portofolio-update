@@ -69,7 +69,7 @@
   position: absolute;
   left: var(--g);
   right: var(--g);
-  top: 47%;
+  top: 27%;
   translate: 0 -50%;
   text-align: center;
   font-size: clamp(38px, 7.4vw, 120px);

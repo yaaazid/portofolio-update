@@ -68,9 +68,9 @@ const tW = (i, f) => {
 };
 const muat = (i) => {
     const a = TRIP[i];
-    if (!a || a._m) return;
+    if (!a || a._m || !i) return;
     a._m = new Image();
-    a._m.src = a[3] ? `img/${a[3]}.webp` : a[4] ? `img/f/${a[4]}.webp` : 'img/me.webp';
+    a._m.src = a[3] ? `img/${a[3]}.webp` : `img/f/${a[4]}.webp`;
   },
   tJ = (i, f) => {
     if (i === ja && !f) return;
@@ -87,10 +87,15 @@ const muat = (i) => {
     r.style.setProperty('--v', (i / 21) * 100 + '%');
     r.setAttribute('aria-valuetext', neg(a[0]));
     if (sama) return;
-    const m = document.createElement('img');
-    m.src = a._m.src;
-    m.alt = a[3] ? `${neg(a[0])}` : a[4] ? `Flag of ${a[0]}` : 'Yazid Denny Troya';
-    if (!a[3] && a[4]) m.className = 'bd';
+    const m = document.createElement(i ? 'img' : 'span');
+    if (i) {
+      m.src = a._m.src;
+      m.alt = a[3] ? neg(a[0]) : `Flag of ${a[0]}`;
+      if (!a[3]) m.className = 'bd';
+    } else {
+      m.className = 'mulai';
+      m.textContent = 'Start';
+    }
     const e = $('#ft'),
       lama = [...e.children];
     e.append(m);
@@ -232,7 +237,8 @@ const bangun = () => {
       `<button type="button" class="ps" data-tc="${i}" style="--c:${s.c}"><span class="at"><img src="img/s/${s.i}.webp" alt="" width="42" height="42"><span>${s.n}</span><span>${l(s.w)}</span></span><span class="tj">${t('Web development training', 'Pelatihan web development')}</span><span class="bw"><span><b>${s.s}+</b>${t('students', 'siswa')}</span><span><b>${s.h}</b>${t('days', 'hari')}</span><span>${t('Details', 'Detail')}</span></span></button>`,
   ).join('');
   ps = $$('.ps');
-  $('#pt3').innerHTML = TEACH[4].f
+  $('#pt3').hidden = !CLASS_PHOTOS;
+  $('#pt3').innerHTML = (CLASS_PHOTOS ? TEACH[4].f : [])
     .map(
       (f, i) =>
         `<button type="button" data-tf="${i}" aria-label="${t('Teaching photo', 'Foto mengajar')} ${i + 1}"><img src="img/s/${f}.webp" alt="" loading="lazy"></button>`,

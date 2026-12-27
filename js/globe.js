@@ -1,6 +1,10 @@
 /* three.js globe with the travel route */
 const RD = PI / 180,
-  ll = (lo, la, r = 1) => [Math.cos(la * RD) * Math.sin(lo * RD) * r, Math.sin(la * RD) * r, Math.cos(la * RD) * Math.cos(lo * RD) * r],
+  ll = (lo, la, r = 1) => [
+    Math.cos(la * RD) * Math.sin(lo * RD) * r,
+    Math.sin(la * RD) * r,
+    Math.cos(la * RD) * Math.cos(lo * RD) * r,
+  ],
   JR = TRIP.map((a, i) => {
     if (!i) return 0;
     const p = ll(a[1], a[2]),
@@ -16,43 +20,66 @@ const bola = () => {
     c = new T.PerspectiveCamera(30, 1, 0.1, 40),
     gb = new T.Group();
   sc.add(gb);
-  let n = 0;
-  const P = [];
-  DOTS.split(',').forEach((d) => {
-    n += parseInt(d, 36);
-    const y = 1 - (2 * (n + 0.5)) / 15000,
-      q = Math.sqrt(1 - y * y),
-      lo = (((n * 137.50776) % 360) - 180) * RD;
-    P.push(q * Math.sin(lo), y, q * Math.cos(lo));
-  });
-  const pg = new T.BufferGeometry();
-  pg.setAttribute('position', new T.Float32BufferAttribute(P, 3));
+  // Satellite Earth: daylight, city lights, relief, water glint and drifting clouds
   const lt = { value: 0 }, // 1 in the light theme
-    pU = { lt, s: { value: 1 }, t: { value: 0 }, f: { value: new T.Vector3() } },
-    pm = new T.ShaderMaterial({
-      uniforms: pU,
-      transparent: true,
-      depthWrite: false,
-      vertexShader:
-        'uniform float s,t;uniform vec3 f;varying float a,k;void main(){vec4 w=modelMatrix*vec4(position,1.);vec3 N=normalize(mat3(modelMatrix)*position);float d=distance(position,f);k=exp(-d*d*26.);float w2=exp(-pow((d-fract(t*.35)*.7)*16.,2.))*(1.-fract(t*.35));a=smoothstep(-.12,.55,dot(N,normalize(cameraPosition-w.xyz)));vec4 v=viewMatrix*w;gl_Position=projectionMatrix*v;gl_PointSize=s*(1.25+k*.6+w2*.8)/-v.z;k=max(k,w2*.8);}',
-      fragmentShader:
-        'uniform float lt;varying float a,k;void main(){float d=length(gl_PointCoord-.5);vec3 c=mix(mix(vec3(.5,.64,1.),vec3(.16,.34,.8),lt),mix(vec3(1.,.98,.9),vec3(.02,.12,.5),lt),k);gl_FragColor=vec4(c,smoothstep(.5,.34,d)*a*(.85+k*.15));}',
-    });
-  gb.add(new T.Points(pg, pm));
-  const at = new T.Mesh(
-    new T.SphereGeometry(1, 64, 48),
-    new T.ShaderMaterial({
-      uniforms: { lt },
-      transparent: true,
-      depthWrite: true,
-      vertexShader:
-        'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position*.985,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
-      fragmentShader:
-        'uniform float lt;varying vec3 n,v;void main(){float f=1.-max(dot(n,v),0.);float s=pow(max(dot(n,normalize(vec3(-.5,.65,.7))),0.),22.);vec3 c=mix(mix(vec3(.03,.06,.2),vec3(.95,.97,1.),lt),mix(vec3(.3,.48,1.),vec3(.42,.6,1.),lt),pow(f,2.4));gl_FragColor=vec4(c+vec3(.8,.88,1.)*(s*.35+pow(f,7.)*.9*(1.-lt)),mix(.62,.8,lt)+mix(.38,.2,lt)*pow(f,1.5));}',
-    }),
-  );
-  at.renderOrder = -1;
-  sc.add(at);
+    eU = {
+      lt,
+      t: { value: 0 },
+      f: { value: new T.Vector3(0, 0, 1) },
+      ada: { value: 0 },
+      day: { value: null },
+      lights: { value: null },
+      height: { value: null },
+      water: { value: null },
+      clouds: { value: null },
+    },
+    bumi = new T.Mesh(
+      new T.SphereGeometry(1, 128, 96),
+      new T.ShaderMaterial({
+        uniforms: eU,
+        vertexShader: `varying vec2 u;varying vec3 o,v;varying mat3 m;
+void main(){u=uv;o=normalize(position);vec4 p=modelViewMatrix*vec4(position,1.);v=-p.xyz;m=normalMatrix;gl_Position=projectionMatrix*p;}`,
+        fragmentShader: `uniform float lt,t,ada;uniform vec3 f;uniform sampler2D day,lights,height,water,clouds;varying vec2 u;varying vec3 o,v;varying mat3 m;
+void main(){vec3 O=normalize(o),V=normalize(v),L=normalize(vec3(-.5,.52,mix(.78,1.05,lt)));
+vec3 E=normalize(vec3(-O.z,0.,O.x)+vec3(1e-5)),N0=cross(E,O);vec2 px=vec2(1./2048.,1./1024.);
+float h=texture2D(height,u).r,hx=texture2D(height,u+vec2(px.x,0.)).r-h,hy=texture2D(height,u+vec2(0.,px.y)).r-h;
+vec3 G=normalize(m*O),N=normalize(m*normalize(O-(E*-hx-N0*-hy)*5.5));
+float w=texture2D(water,u).r;N=normalize(mix(N,G,w));
+float d=dot(N,L),dg=dot(G,L),siang=smoothstep(-.16,.3,dg);
+vec3 c=pow(texture2D(day,u).rgb,vec3(1.75))*1.75;c=mix(c,c*vec3(.72,.98,1.3)+vec3(.0,.012,.045),w);
+if(ada<.5)c=vec3(.03,.12,.3);
+float ds=distance(O,normalize(f)),jau=smoothstep(.12,.62,ds);
+vec2 cu=vec2(u.x+t*.00035,u.y);float aw=texture2D(clouds,cu).r*ada,by=texture2D(clouds,cu+vec2(-.0035,-.0035)).r*ada;
+c*=1.-by*.42*mix(.35,1.,jau);
+vec3 q=c*(.05+1.18*max(d,0.)+.1*siang);
+vec3 H=normalize(L+V);q+=vec3(1.,.93,.8)*pow(max(dot(G,H),0.),70.)*w*.55*siang*(1.-aw);
+q=mix(q,vec3(1.)*(.06+1.02*max(dg,0.)),aw*mix(.3,.86,jau)*.92);
+vec3 ml=c*mix(.045,.16,lt)+vec3(.004,.009,.024)+vec3(1.,.72,.36)*pow(texture2D(lights,u).r,1.5)*1.7*(1.-aw*.6)*ada;
+q=mix(ml,q,siang);
+q+=vec3(1.,.42,.16)*smoothstep(.0,.12,dg+.1)*smoothstep(.3,.08,dg)*.05;
+float fr=1.-max(dot(G,V),0.);q+=vec3(.22,.5,1.)*pow(fr,2.6)*(.12+.95*smoothstep(-.25,.5,dg));
+q=q/(1.+q*.22);gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
+      }),
+    );
+  bumi.rotation.y = -PI / 2; // texture longitude 0 faces the same way as ll(0, 0)
+  gb.add(bumi);
+  const muatB = () => {
+    const L = new T.TextureLoader(),
+      A = ['day', 'lights', 'height', 'water', 'clouds'];
+    Promise.all(A.map((k) => L.loadAsync(`img/earth/${k == 'day' && Math.min(W, H) < 600 ? 'day-small' : k}.webp`)))
+      .then((x) => {
+        x.forEach((q, i) => {
+          q.wrapS = T.RepeatWrapping;
+          q.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
+          eU[A[i]].value = q;
+          r.initTexture(q);
+        });
+        eU.ada.value = 1;
+        segar();
+      })
+      .catch((e) => console.warn(e));
+  };
+  setTimeout(muatB, 1800);
   const hl = new T.Mesh(
     new T.SphereGeometry(1.17, 48, 32),
     new T.ShaderMaterial({
@@ -69,10 +96,10 @@ const bola = () => {
   );
   sc.add(hl);
   const am = new T.MeshBasicMaterial({ color: '#ffffff' }),
-    ap = new T.MeshBasicMaterial({ color: '#8fb0ff', transparent: true, opacity: 0.6 }),
+    ap = new T.MeshBasicMaterial({ color: '#ffd36b' }),
     V = (a) => new T.Vector3(...ll(a[1], a[2], 1.003)),
     mk = TRIP.map((a) => {
-      const m = new T.Mesh(new T.SphereGeometry(0.0105, 12, 10), am);
+      const m = new T.Mesh(new T.SphereGeometry(0.0098, 14, 12), am);
       m.position.copy(V(a));
       gb.add(m);
       return m;
@@ -96,21 +123,60 @@ const bola = () => {
             .multiplyScalar(h * 1.02),
           q,
         ),
-        g = new T.TubeGeometry(cv, 56, 0.0036, 6),
+        g = new T.TubeGeometry(cv, 56, 0.0042, 8),
         e = new T.Mesh(g, ap);
       gb.add(e);
       return { e, cv, n: g.index.count };
     });
-  const pl = new T.Mesh(new T.ConeGeometry(0.014, 0.05, 8), new T.MeshBasicMaterial({ color: '#ffce4a' }));
+  // a small plane for flights, a rounded coach for buses and trains, lying flat on the route
+  const btk = (P) => new T.Shape(P.map((q) => new T.Vector2(...q))),
+    pes = btk([
+      [0, 1],
+      [0.13, 0.72],
+      [0.13, 0.3],
+      [0.95, -0.22],
+      [0.95, -0.42],
+      [0.13, -0.16],
+      [0.1, -0.62],
+      [0.38, -0.86],
+      [0.38, -1],
+      [0, -0.9],
+      [-0.38, -1],
+      [-0.38, -0.86],
+      [-0.1, -0.62],
+      [-0.13, -0.16],
+      [-0.95, -0.42],
+      [-0.95, -0.22],
+      [-0.13, 0.3],
+      [-0.13, 0.72],
+    ]),
+    bus = new T.Shape(new T.EllipseCurve(0, 0, 0.42, 0.8, 0, PI * 2).getPoints(24)),
+    pl = new T.Group(),
+    kdr = [pes, bus].map((s) => {
+      const q = new T.Group();
+      [
+        ['#0a1430', 1.32, 0],
+        ['#ffffff', 1, 0.05],
+      ].forEach(([k, z, y]) => {
+        const e = new T.Mesh(new T.ShapeGeometry(s), new T.MeshBasicMaterial({ color: k, side: T.DoubleSide }));
+        e.scale.setScalar(z);
+        e.position.z = y;
+        q.add(e);
+      });
+      pl.add(q);
+      return q;
+    });
+  pl.scale.setScalar(0.036);
   gb.add(pl);
   const rg = new T.Mesh(
     new T.RingGeometry(0.9, 1, 48),
     new T.MeshBasicMaterial({ color: '#fff', transparent: true, side: T.DoubleSide, depthWrite: false }),
   );
   gb.add(rg);
-  const up = new T.Vector3(0, 1, 0),
-    v1 = new T.Vector3(),
-    q1 = new T.Quaternion();
+  const v1 = new T.Vector3(),
+    v2 = new T.Vector3(),
+    v3 = new T.Vector3(),
+    m1 = new T.Matrix4();
   let dp = Math.min(devicePixelRatio || 1, 1.5),
     rx = 0,
     ry = -107 * RD;
@@ -119,7 +185,6 @@ const bola = () => {
       r.setPixelRatio(dp);
       r.setSize(W, H, false);
       c.aspect = W / H;
-      pU.s.value = H * dp * 0.0125 * (W < 760 ? 0.8 : 1);
     },
     slow() {
       if (dp > 0.8) {
@@ -130,11 +195,6 @@ const bola = () => {
     tema(terang) {
       lt.value = +terang;
       hl.material.blending = terang ? T.NormalBlending : T.AdditiveBlending;
-      am.color.set(terang ? '#0b3aa8' : '#ffffff');
-      ap.color.set(terang ? '#2a5ce0' : '#8fb0ff');
-      ap.opacity = terang ? 0.85 : 0.6;
-      pl.material.color.set(terang ? '#e06a00' : '#ffce4a');
-      rg.material.color.set(terang ? '#1f55e0' : '#ffffff');
     },
     draw(o) {
       if (lt.value !== +!gelapS) this.tema(!gelapS);
@@ -153,11 +213,13 @@ const bola = () => {
       ry += (ty2 - ry) * q;
       rx += (tx2 - rx) * q;
       gb.rotation.set(rx, ry, 0);
-      pU.t.value = o.t;
-      pU.f.value.set(...ll(k > 0.5 ? B[1] : A[1], k > 0.5 ? B[2] : A[2]));
+      eU.t.value = o.t;
+      const [fx, fy, fz] = ll(k > 0.5 ? B[1] : A[1], k > 0.5 ? B[2] : A[2]);
+      eU.f.value.set(fz, fy, -fx);
       const dekat = mix(6.2, 4.75 + Math.min(1.5, Math.max(JR[i + 1], 0.05) * 1.1) * Math.sin(k * PI), o.masuk);
       c.position.z = dekat * (wd ? 1 : 1.42) + (1 - o.masuk) * 1.5 + o.keluar * 3;
-      c.setViewOffset(W, H, -(wd ? 0.16 * o.masuk : 0) * W, (wd ? 0 : 0.17 * o.masuk) * H, W, H);
+      // while the title is on screen the Earth rises below it like a horizon
+      c.setViewOffset(W, H, -(wd ? 0.16 * o.masuk : 0) * W, ((wd ? 0 : 0.17 * o.masuk) - (1 - o.masuk) * 0.62) * H, W, H);
       arc.forEach((a, j) => {
         const z = j < i ? 1 : j === i ? k : 0;
         a.e.visible = z > 0;
@@ -169,7 +231,11 @@ const bola = () => {
       if (pv) {
         arc[i].cv.getPoint(k, pl.position);
         arc[i].cv.getTangent(k, v1);
-        pl.quaternion.copy(q1.setFromUnitVectors(up, v1.normalize()));
+        v2.copy(pl.position).normalize();
+        v3.crossVectors(v1.normalize(), v2).normalize();
+        pl.quaternion.setFromRotationMatrix(m1.makeBasis(v3, v2.clone().cross(v3), v2));
+        kdr[0].visible = B[5] == 'plane';
+        kdr[1].visible = !kdr[0].visible;
       }
       const cur = k > 0.5 ? B : A;
       rg.position.copy(V(cur));

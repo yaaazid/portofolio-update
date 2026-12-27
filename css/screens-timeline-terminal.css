@@ -402,3 +402,42 @@
     margin-top: 6px;
   }
 }
+/* Journey: distance card and the starting tile */
+#km.lg {
+  position: absolute;
+  padding: 12px 20px 14px;
+  border-radius: 26px;
+}
+#km b {
+  font-size: clamp(32px, 3.6vw, 54px);
+}
+#ft .mulai {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(30px, 6.4vw, 92px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: #fff;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--acc) 70%, #fff),
+    var(--acc) 55%,
+    color-mix(in srgb, var(--acc) 78%, #000)
+  );
+}
+#cg ul {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  #km.lg {
+    right: 12px;
+    padding: 8px 15px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+  #km b {
+    font-size: 27px;
+  }
+}
