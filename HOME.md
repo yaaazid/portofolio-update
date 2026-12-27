@@ -6,6 +6,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html`, or serve the f
 index.html      markup
 css/            base, ui, then the sections in page order (load order matters)
 js/data.js      all content, text is [english, indonesian]
+data/route.json shapes of the visited countries and the border lines
 js/*.js         classic scripts that share one scope, loaded in the order listed in index.html
 img/            photos and screenshots (s/ schools, c/ certificates, f/ flags, earth/ satellite textures), cover.jpg for link previews
 vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
@@ -23,4 +24,4 @@ vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
 | Default settings (theme, accent, wallpaper, effects, language) | `DEF` in `js/settings.js` |
 | Headings and static text | `index.html` (`data-id` holds the Indonesian version) |
 
-The Earth in Journey uses NASA satellite imagery (Blue Marble, city lights, clouds), taken from the three-globe and three.js packages (MIT). Textures need a server: opened as a local file, the Earth stays a plain blue sphere.
+The Earth in Journey uses NASA satellite imagery (Blue Marble, topography, city lights, clouds) from the franky-adl/threejs-earth, three-globe and three.js repositories. `west` and `east` are sharper crops of the regions on the route. Country shapes and borders in `data/route.json` come from Natural Earth through the world-atlas package. They need a server: opened as a local file, the Earth stays a plain blue sphere.

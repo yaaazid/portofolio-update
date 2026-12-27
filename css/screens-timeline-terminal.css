@@ -441,3 +441,89 @@
     font-size: 27px;
   }
 }
+/* Country names on the Earth */
+.nm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.nm span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: #fff;
+  background: #0b1226cc;
+}
+.nm span b {
+  font-weight: inherit;
+}
+.nm span:not(:has(img)) {
+  padding-left: 12px;
+}
+.nm img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1.5px #ffffffd0;
+}
+.nm.kini span {
+  top: auto;
+  bottom: 34px;
+  translate: -50% 0;
+  padding: 6px 20px 6px 7px;
+  gap: 11px;
+  font-size: clamp(20px, 1.9vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  background: #fffffff5;
+  box-shadow: 0 10px 30px #00081f66;
+}
+.nm.kini span:not(:has(img)) {
+  padding-left: 20px;
+}
+.nm.kini img {
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 0 0 1px #0000001f;
+}
+.nm.kini::before {
+  content: '';
+  position: absolute;
+  left: -1.5px;
+  bottom: 6px;
+  width: 3px;
+  height: 30px;
+  border-radius: 9px;
+  background: #fff;
+}
+@media (max-width: 760px) {
+  .nm span {
+    font-size: 13px;
+  }
+  .nm.kini img {
+    width: 29px;
+    height: 29px;
+  }
+}
+/* the Earth sits behind these two, so their glass is less see-through */
+#jk.lg,
+#km.lg {
+  --tint: rgb(248 250 255 / calc(0.5 + var(--ga) * 0.5));
+}
+.gelap #jk.lg,
+.gelap #km.lg {
+  --tint: rgb(16 21 40 / calc(0.46 + var(--ga) * 0.5));
+}
