@@ -14,6 +14,10 @@ vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
 | To change | Edit |
 | --- | --- |
 | Projects, apps, schools, tools, route, experience, certificates | `js/data.js` |
+| Timeline in Experience | `GNT` in `js/timeline.js` |
+| Floating screens in the hero | `APG` in `js/hero-screens.js` |
+| Terminal commands | `PRT` in `js/terminal.js` |
+| Ready-made contact messages | `PSN` in `js/message-builder.js` |
 | Accent colours | `ACC` in `js/data.js` |
 | Default settings (theme, accent, wallpaper, effects, language) | `DEF` in `js/settings.js` |
 | Headings and static text | `index.html` (`data-id` holds the Indonesian version) |

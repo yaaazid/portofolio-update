@@ -1,0 +1,53 @@
+/* Floating project screens in the hero: x, y (percent of the screen), width, tilt, depth. Desktop, then phone. */
+const APG = [
+  [
+    [1.6, 13, 'min(15vw,280px)', -9, 1, 'escape'],
+    [83.6, 11, 'min(15vw,280px)', 8, 0.8, 'fajar'],
+    [2, 60, 'min(15vw,270px)', 7, 0.65, 'lyric'],
+    [82, 57, 'min(15.5vw,270px)', -7, 1.1, 'bidik'],
+  ],
+  [
+    [-7, 10.5, '41vw', -9, 1, 'escape'],
+    [62, 9.5, '39vw', 8, 0.8, 'fajar'],
+    [-9, 75, '38vw', 8, 0.65, 'lyric'],
+    [68, 73, '40vw', -8, 1.1, 'bidik'],
+  ],
+];
+$('#apung').innerHTML = APG[0]
+  .map(
+    (a) =>
+      `<button type="button" class="mly" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><img src="img/${a[5]}.webp" alt=""><span>${WORK[kary(a[5])].n}</span></button>`,
+  )
+  .join('');
+const mly = $$('.mly');
+let mlyP = -1;
+const pasM = () => {
+  const m = W > 760 ? 0 : 1;
+  mly.forEach((e, i) => {
+    const a = APG[m][i];
+    e.style.setProperty('--x', a[0] + '%');
+    e.style.setProperty('--y', a[1] + '%');
+    e.style.setProperty('--w', a[2]);
+    e._a = a;
+    if (mlyP < 0 && !calm)
+      e.animate(
+        [
+          { opacity: 0, translate: `${(45 - a[0]) * 0.35}vw ${(40 - a[1]) * 0.4}vh`, scale: 0.3 },
+          { opacity: 1, translate: '0 0', scale: 1 },
+        ],
+        { duration: 1100, delay: 520 + i * 90, fill: 'backwards', easing: 'cubic-bezier(.2,1.1,.3,1)' },
+      );
+  });
+  mlyP = m;
+};
+const apung = (p) =>
+  mly.forEach((e, i) => {
+    const a = e._a;
+    if (!a) return;
+    const k = calm ? 0 : ss(0, 0.75, p),
+      ki = a[0] < 40 ? -1 : 1,
+      b = calm ? 0 : Math.sin(clk * 0.8 + i * 1.7) * 7;
+    e.style.transform = `translate3d(${-mx * 26 * a[4] + ki * k * W * 0.22}px,${-my * 18 * a[4] + b - k * H * (0.1 + a[4] * 0.2)}px,${k * 420 * a[4]}px) rotateZ(${a[3] * (1 + k)}deg) rotateY(${mx * 9 - ki * 14}deg) rotateX(${-my * 7}deg)`;
+    e.style.opacity = 1 - ss(0.3, 0.8, p);
+    e.style.visibility = p > 0.8 ? 'hidden' : '';
+  });

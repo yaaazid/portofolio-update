@@ -57,7 +57,7 @@ const rPj = (w) =>
   rTc = (s) =>
     `<img class="lgo" src="img/s/${s.i}.webp" alt="Logo ${s.n}" style="width:76px"><h3>IT Trainer, ${s.n}</h3><small>${l(s.w)}, ${s.h} ${t('days', 'hari')}, ${s.s}+ ${t('students', 'siswa')}</small><p>${l(s.d)}</p>${s.f ? `<div class="f3">${s.f.map((f, i) => `<button type="button" data-tf="${i}" aria-label="${t('Open photo', 'Buka foto')} ${i + 1}"><img src="img/s/${f}.webp" alt=""></button>`).join('')}</div>` : ''}`,
   rCe = (c, i) =>
-    `${CIMG[i] ? `<img src="img/c/${CIMG[i]}.webp" alt="${c[0]} certificate: ${c[1]}">` : ''}<h3>${c[1]}</h3><p>${c[0]}<br>${c[2]}<br>${sah(c[3])}</p>`;
+    `${CIMG[i] ? `<img src="img/c/${CIMG[i]}.webp" alt="${c[0]} certificate: ${c[1]}">` : ''}<h3>${c[1]}</h3><p>${c[0]}<br>${c[2]}<br>${sah(c[3])}</p>${c[0] == 'Dicoding' ? `<div class="br"><a class="tbl isi" href="https://www.dicoding.com/certificates/${c[2]}" target="_blank" rel="noopener">${t('Verify on Dicoding', 'Verifikasi di Dicoding')}</a></div>` : ''}`;
 const FT = TRIP.map((a, i) => ({ s: `img/${a[3]}.webp`, n: a[0], i, ada: a[3] })).filter((f) => f.ada),
   FM = TEACH[4].f.map((f) => ({ s: `img/s/${f}.webp`, m: 1 })),
   rFt = (f) =>
@@ -81,7 +81,7 @@ const galeri = (m = 0) => {
   );
 };
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-pj],[data-tc],[data-ce],[data-tf],[data-ft],[data-gl],[data-gb],[data-pw]');
+  const b = e.target.closest('[data-pj],[data-tc],[data-ce],[data-tf],[data-ft],[data-gl],[data-gb]');
   if (!b || geser) return;
   const d = b.dataset;
   if (d.pj) lembar(WORK, +d.pj, rPj);
@@ -93,13 +93,6 @@ document.addEventListener('click', (e) => {
   else if (d.gb) {
     sh.close();
     ke(yJ(+d.gb), 0);
-  } else if (d.pw) {
-    $('#tx').value = [
-      t('Hi Yazid, I need a website for ', 'Halo Yazid, saya butuh website untuk '),
-      t('Hi Yazid, I need a mobile app that ', 'Halo Yazid, saya butuh aplikasi mobile yang '),
-      t('Hi Yazid, I would like to work with you on ', 'Halo Yazid, saya mau ajak kerja sama di '),
-    ][d.pw];
-    $('#tx').focus();
   }
 });
 $('#lorong').onclick = (e) => {

@@ -1,7 +1,9 @@
 /* Search (Ctrl or Cmd + K) */
 const yS = (k) =>
     box[k][0] +
-    ({ work: H * 0.2, journey: H * 0.05, teach: 2, cert: $('#cert').classList.contains('dft') ? 0 : H * 0.35, stack: H * 0.8 }[k] || 0),
+    ({ work: H * 0.2, journey: H * 0.05, teach: 2, cert: $('#cert').classList.contains('dft') ? 0 : H * 0.35, stack: H * 0.8 }[
+      k
+    ] || 0),
   yW = (i) => box.work[0] + ((i + 0.42) / WORK.length) * (box.work[1] - H),
   yJ = (i) => box.journey[0] + H * 1.1 + ((i + 0.02) / 21) * (box.journey[1] - H * 2.4);
 let IDX = [];
@@ -10,7 +12,7 @@ const indeks = () => {
   IDX = [
     ...SE.map((k) => [l(NS[k]), t('Section', 'Bagian'), () => ke(yS(k))]),
     ...WORK.map((w, i) => [w.n, t('Project', 'Proyek'), () => lembar(WORK, i, rPj)]),
-    ...APPS.slice(4).map((a) => [a[0], t('App', 'Aplikasi'), () => buka(a[5])]),
+    ...APPS.slice(WORK.length).map((a) => [a[0], t('App', 'Aplikasi'), () => buka(a[5])]),
     ...TEACH.map((s, i) => [s.n, t('Teaching', 'Mengajar'), () => lembar(TEACH, i, rTc)]),
     ...KEYS.map((k, i) => [
       k[0],
@@ -42,6 +44,7 @@ const indeks = () => {
     ...Object.entries(WALL).map(([k, a]) => ['Wallpaper: ' + l(a), st, () => atur('wall', k)]),
     ['Bahasa Indonesia', st, () => atur('lang', 'id')],
     ['English', st, () => atur('lang', 'en')],
+    ['Terminal', t('App', 'Aplikasi'), () => tmB(true)],
     [t('Play route', 'Putar rute'), t('Action', 'Aksi'), AK.rute],
     [t('Photos', 'Foto'), t('Action', 'Aksi'), () => galeri()],
     [t('Copy email', 'Salin email'), t('Action', 'Aksi'), salin],
@@ -121,6 +124,7 @@ addEventListener('keydown', (e) => {
   if (e.key == 'Escape') {
     ccB(false);
     islB(false);
+    tmB(false);
   }
   if (
     !sp.open &&

@@ -20,6 +20,36 @@ const WORK = [
     p: ['#4a0a12', '#c11d2c', '#2ec7b4', '#12040a'],
   },
   {
+    n: 'Lembah Fajar School',
+    t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
+    d: [
+      'A concept site for a fictional boarding school. The 3D campus runs like a clock: scroll through one school day, walk into eight rooms, and play a card for every subject.',
+      'Konsep web untuk sekolah berasrama fiktif. Kampus 3D-nya berjalan seperti jam: gulir satu hari penuh, masuk ke delapan ruang, dan mainkan kartu tiap pelajaran.',
+    ],
+    s: ['HTML', 'CSS', 'JavaScript', 'three.js'],
+    i: 'fajar',
+    l: [
+      [['Open it', 'Buka'], PG + 'Fajar-Boarding-School-Profile/'],
+      [['Code', 'Kode'], GH + 'Fajar-Boarding-School-Profile'],
+    ],
+    p: ['#0a1a78', '#1b3bd1', '#ffc93c', '#081048'],
+  },
+  {
+    n: 'Bidik',
+    t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
+    d: [
+      'A photography site where the page is the camera. Take a 3D camera apart, set aperture, shutter and ISO, move the focus inside photos, then develop your own.',
+      'Web fotografi yang halamannya jadi kamera. Bongkar kamera 3D, atur bukaan, rana, dan ISO, pindahkan fokus di dalam foto, lalu cuci fotomu sendiri.',
+    ],
+    s: ['HTML', 'CSS', 'JavaScript', 'WebGL', 'three.js'],
+    i: 'bidik',
+    l: [
+      [['Open it', 'Buka'], PG + 'Bidik/'],
+      [['Code', 'Kode'], GH + 'Bidik'],
+    ],
+    p: ['#121c2c', '#37607f', '#f2b488', '#070c15'],
+  },
+  {
     n: 'MAPEL Web Design',
     t: ['Web design, Nov 2026', 'Desain web, Nov 2026'],
     d: [
@@ -77,16 +107,48 @@ const IK = {
     buku: 'M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2c2-2 5-2 9-2V4c-4 0-7 0-9 2ZM12 6v14',
     foto: 'M4 5h16v14H4ZM4 16l5-5 4 4 3-3 4 4M15 9h.01',
     main: 'M7 4l13 8-13 8Z',
+    kamera: 'M3 8h4l2-3h6l2 3h4v11H3ZM12 9.500a3.500 3.500 0 1 0 0 7a3.500 3.500 0 1 0 0-7',
     salin: 'M8 8h12v12H8ZM16 8V4H4v12h4',
+    term: 'M5 7l5 5-5 5M12 18h7',
     ulang: 'M4 12a8 8 0 1 0 3-6.200M4 4v5h5',
     jeda: 'M8 5v14M16 5v14',
   },
   ik = (k) => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const APPS = [
   ['Escape', 'web', 'tiket', '#c11d2c', ['Podcast events and tickets', 'Acara podcast dan tiket'], 'https://www.atescape.id/'],
+  [
+    'Lembah Fajar',
+    'web',
+    'topi',
+    '#1b3bd1',
+    ['A boarding school as a 3D clock', 'Sekolah berasrama dalam jam 3D'],
+    PG + 'Fajar-Boarding-School-Profile/',
+  ],
+  [
+    'Bidik',
+    'web',
+    'kamera',
+    '#e8492c',
+    ['A photography site you can shoot with', 'Web fotografi yang bisa memotret'],
+    PG + 'Bidik/',
+  ],
   ['MAPEL', 'web', 'kisi', '#1f6f96', ['Internal interface redesign', 'Desain ulang aplikasi internal'], PG + 'work/mapel/'],
-  ['Lyric Visualizer', 'web', 'nada', '#3f38e8', ['Spotify lyrics, word by word', 'Lirik Spotify kata per kata'], PG + 'lyric-visualizer/'],
-  ['Project Brief', 'web', 'papan', '#8a6430', ['Five steps before a quote', 'Lima langkah sebelum penawaran'], PG + 'project-request/'],
+  [
+    'Lyric Visualizer',
+    'web',
+    'nada',
+    '#3f38e8',
+    ['Spotify lyrics, word by word', 'Lirik Spotify kata per kata'],
+    PG + 'lyric-visualizer/',
+  ],
+  [
+    'Project Brief',
+    'web',
+    'papan',
+    '#8a6430',
+    ['Five steps before a quote', 'Lima langkah sebelum penawaran'],
+    PG + 'project-request/',
+  ],
   [
     'Schedule Generator',
     'mobile',
@@ -95,9 +157,23 @@ const APPS = [
     ['Task list to plan, with AI', 'Dari daftar tugas ke jadwal, pakai AI'],
     GH + 'Schedule-Generator-WithGemini',
   ],
-  ['News App', 'mobile', 'koran', '#3a3f4c', ['New York Times by category', 'New York Times per kategori'], GH + 'News-App-Flutter'],
+  [
+    'News App',
+    'mobile',
+    'koran',
+    '#3a3f4c',
+    ['New York Times by category', 'New York Times per kategori'],
+    GH + 'News-App-Flutter',
+  ],
   ['Hadirin', 'mobile', 'centang', '#178a5a', ['Attendance with Firebase', 'Absensi dengan Firebase'], GH + 'attendance-app'],
-  ['Quran App', 'mobile', 'buku', '#0f7d7a', ['A Quran reader for mobile', 'Aplikasi baca Quran di ponsel'], GH + 'Quran-App-Flutter'],
+  [
+    'Quran App',
+    'mobile',
+    'buku',
+    '#0f7d7a',
+    ['A Quran reader for mobile', 'Aplikasi baca Quran di ponsel'],
+    GH + 'Quran-App-Flutter',
+  ],
 ];
 const TEACH = [
   {
@@ -176,7 +252,10 @@ const KEYS = [
     'React',
     '#38bdf0',
     'web',
-    ['Interfaces built from small parts. The Escape site runs on it.', 'Tampilan dari bagian-bagian kecil. Situs Escape memakainya.'],
+    [
+      'Interfaces built from small parts. The Escape site runs on it.',
+      'Tampilan dari bagian-bagian kecil. Situs Escape memakainya.',
+    ],
   ],
   [
     'Next.js',
@@ -185,12 +264,20 @@ const KEYS = [
     ['Used for the Escape event platform and my project brief form.', 'Dipakai untuk platform Escape dan formulir brief proyek.'],
   ],
   ['PHP', '#7d86e0', 'web', ['The language under my Laravel work.', 'Bahasa di balik proyek Laravel saya.']],
-  ['JavaScript', '#f5c61e', 'web', ['Plain, without a framework, in the Lyric Visualizer.', 'Tanpa framework, di Lyric Visualizer.']],
+  [
+    'JavaScript',
+    '#f5c61e',
+    'web',
+    ['Plain, without a framework, in the Lyric Visualizer.', 'Tanpa framework, di Lyric Visualizer.'],
+  ],
   [
     'Tailwind',
     '#2fc4c9',
     'web',
-    ['How I style React and Next.js projects quickly and consistently.', 'Untuk styling React dan Next.js dengan cepat dan konsisten.'],
+    [
+      'How I style React and Next.js projects quickly and consistently.',
+      'Untuk styling React dan Next.js dengan cepat dan konsisten.',
+    ],
   ],
   [
     'Bootstrap',
@@ -208,7 +295,12 @@ const KEYS = [
       'Satu kode untuk Android dan iOS. News App, Hadirin, dan Schedule Generator.',
     ],
   ],
-  ['Dart', '#1f9c9c', 'mobile', ['The language behind every Flutter app I write.', 'Bahasa di balik semua aplikasi Flutter saya.']],
+  [
+    'Dart',
+    '#1f9c9c',
+    'mobile',
+    ['The language behind every Flutter app I write.', 'Bahasa di balik semua aplikasi Flutter saya.'],
+  ],
   ['Firebase', '#ff9d2e', 'data', ['Backend for the Hadirin attendance app.', 'Backend aplikasi absensi Hadirin.']],
   ['Node.js', '#5fb04f', 'data', ['APIs and tooling in JavaScript.', 'API dan tooling dengan JavaScript.']],
 ];
@@ -326,3 +418,5 @@ const ACC = {
   green: ['#0f7d43', ['Green', 'Hijau']],
   graphite: ['#565a68', ['Graphite', 'Abu']],
 };
+// position of a project by its image name
+const kary = (k) => WORK.findIndex((w) => w.i == k);

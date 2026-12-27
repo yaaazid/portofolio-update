@@ -169,7 +169,7 @@ const frame = (nw, force) => {
     sec == 'journey' && ja > 0
       ? tulis(neg(TRIP[ja][0]), `${ja}/21`)
       : sec == 'work' && wa >= 0
-        ? tulis(l(NS.work), `${wa + 1}/4`)
+        ? tulis(l(NS.work), `${wa + 1}/${WORK.length}`)
         : tulis(l(NS[sec]), Math.round(pt * 100) + '%');
   // wallpaper: only redrawn when colour, scroll or style changed
   const pw = prog('work'),
@@ -218,6 +218,10 @@ const frame = (nw, force) => {
     bgS = k;
   }
   // hero
+  if (Y < H * 1.8) {
+    apung(prog('home'));
+    if (!calm && !hemat && Y < H * 0.4) baru = true;
+  }
   if (Y < H * 1.8 && !calm) {
     const p = prog('home'),
       o = 1 - ss(0.03, 0.4, p);
@@ -288,7 +292,8 @@ const frame = (nw, force) => {
     const s = ss(0, 0.42, cl((Y - box.stack[0] + H * 0.6) / (box.stack[1] - H * 0.6))),
       e = prog('stack'),
       wd = W > 760;
-    $('#kb').style.transform = `rotateX(${mix(20, 48, s) - my * 6}deg) rotateZ(${mix(-60, wd ? -28 : -22, s) + mx * 7 + e * 8}deg)`;
+    $('#kb').style.transform =
+      `rotateX(${mix(20, 48, s) - my * 6}deg) rotateZ(${mix(-60, wd ? -28 : -22, s) + mx * 7 + e * 8}deg)`;
     tb.forEach((b, i) => {
       const q = tz[i],
         r = ((i * 7) % 12) / 12,
@@ -386,6 +391,7 @@ addEventListener('resize', () => {
   rs = setTimeout(() => {
     layout();
     hrf.forEach((h) => h.bikin());
+    pasM();
     G3?.size();
     BG?.uk();
     bgS = '';
@@ -409,6 +415,7 @@ const mulai = () => {
   layout();
   hrf = [kataK(t('obvious', 'mudah'))];
   layout();
+  pasM();
   try {
     BG = latar();
   } catch (e) {
@@ -426,6 +433,7 @@ const mulai = () => {
   if (W > 760) ['#kw', '#jk', '#ki'].forEach((q) => kaca($(q), { tepi: 38, kuat: 62, blur: 6 }));
   if (matchMedia('(hover:hover)').matches) kaca(krK, { tepi: 40, kuat: 40, blur: 0, jen: 1.2, pelangi: 0.1 });
   $$('h2').forEach((h) => io.observe(h));
+  io.observe($('#gnt'));
   lebar();
   if (!calm) {
     muncul(['h1 .a'], 0, 30);

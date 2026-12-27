@@ -17,7 +17,8 @@ let box = {},
   baru = true;
 const segar = () => (baru = true);
 $('#lorong').innerHTML = WORK.map(
-  (w, i) => `<div class="jdl" data-i="${i}"><img src="img/${w.i}.webp" alt="Screenshot of ${w.n}" ${i > 1 ? 'loading="lazy"' : ''}></div>`,
+  (w, i) =>
+    `<div class="jdl" data-i="${i}"><img src="img/${w.i}.webp" alt="Screenshot of ${w.n}" ${i > 1 ? 'loading="lazy"' : ''}></div>`,
 ).join('');
 const jd = $$('.jdl');
 $('#kb').innerHTML = KEYS.map(
@@ -39,6 +40,7 @@ const tK = () => {
   },
   pilK = (i) => {
     tz[i].d = 0.25;
+    klik(i);
     segar();
     if (i === ka) return;
     ka = i;
@@ -60,7 +62,8 @@ const tW = (i, f) => {
   $('#wn').textContent = w.n;
   $('#wd').textContent = l(w.d);
   $('#ws').innerHTML = w.s.map((s) => `<li>${s}</li>`).join('');
-  $('#wl').innerHTML = `<button type="button" class="tbl isi" data-pj="${i}">${t('Quick look', 'Lihat cepat')}</button>` + link(w.l[0], 1);
+  $('#wl').innerHTML =
+    `<button type="button" class="tbl isi" data-pj="${i}">${t('Quick look', 'Lihat cepat')}</button>` + link(w.l[0], 1);
   if (!f) muncul(['#wt', '#wn', '#wd', '#ws']);
 };
 const muat = (i) => {
@@ -167,8 +170,12 @@ const bangun = () => {
     ['journey', 'bumi', '#1797c4'],
     ['cert', 'medali', '#dba017', 1],
     ['contact', 'surat', '#e5416f'],
+    ['terminal', 'term', '#30343f', 1],
   ]
-    .map((d) => `<a href="#${d[0]}" class="${d[3] ? 'xs' : ''}" style="--c:${d[2]}">${ik(d[1])}<span>${l(NS[d[0]])}</span></a>`)
+    .map(
+      (d) =>
+        `<a href="#${d[0]}" class="${d[3] ? 'xs' : ''}" style="--c:${d[2]}">${ik(d[1])}<span>${d[0] == 'terminal' ? 'Terminal' : l(NS[d[0]])}</span></a>`,
+    )
     .join('');
   seg(
     $('#fa'),
@@ -236,7 +243,10 @@ const bangun = () => {
     `<div class="ft"><img src="img/me.webp" alt="Yazid Denny Troya"></div><div class="lg lb"><p>${t('I’m a web and mobile developer based in Bekasi, Indonesia. On the web I work with Laravel, React and Next.js. On phones, Flutter.', 'Saya developer web dan mobile di Bekasi, Indonesia. Untuk web saya memakai Laravel, React, dan Next.js. Untuk ponsel, Flutter.')}</p><small>${t('Bekasi, West Java', 'Bekasi, Jawa Barat')}</small></div><div class="lg" id="jr"><svg viewBox="0 0 100 100" role="img" aria-label="${t('Clock, Bekasi time', 'Jam, waktu Bekasi')}"><circle cx="50" cy="50" r="48" fill="var(--isi)"/>${Array.from({ length: 12 }, (_, i) => `<path d="M50 6v${i % 3 ? 4 : 8}" transform="rotate(${i * 30} 50 50)" stroke="var(--fg)" stroke-width="${i % 3 ? 1.4 : 2.4}" stroke-linecap="round"/>`).join('')}<path id="j1" d="M50 50V27" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/><path id="j2" d="M50 50V13" stroke="var(--fg)" stroke-width="2.800" stroke-linecap="round"/><path id="j3" d="M50 58V11" stroke="var(--ac)" stroke-width="1.200" stroke-linecap="round"/><circle cx="50" cy="50" r="2.600" fill="var(--ac)"/></svg></div><a class="lg" href="#teach"><b class="gd">350+</b><span>${t('students taught', 'siswa diajar')}</span></a><a class="lg" href="#journey"><b class="gd">${ang(KMT)}</b><span>${t('kilometres travelled', 'kilometer perjalanan')}</span></a><a class="lg" href="#cert"><b class="gd">13</b><span>${t('certificates', 'sertifikat')}</span></a>${[
       [
         ['Clarity over cleverness', 'Jelas dulu, baru canggih'],
-        ['If it needs a tooltip to explain it, it is not finished.', 'Kalau masih butuh tooltip buat menjelaskan, berarti belum selesai.'],
+        [
+          'If it needs a tooltip to explain it, it is not finished.',
+          'Kalau masih butuh tooltip buat menjelaskan, berarti belum selesai.',
+        ],
       ],
       [
         ['Design the states, not the screens', 'Desain kondisinya, bukan layarnya'],
@@ -256,7 +266,9 @@ const bangun = () => {
     ]
       .map((p) => `<div class="lg pp${p[2] ? ' lb' : ''}"><h3>${l(p[0])}</h3><span class="s2">${l(p[1])}</span></div>`)
       .join('')}`;
-  $('#exl').innerHTML = EXP.map((e) => `<li><time>${l(e[0])}</time><div><h3>${l(e[1])}</h3><p>${l(e[2])}</p></div></li>`).join('');
+  $('#exl').innerHTML = EXP.map((e) => `<li><time>${l(e[0])}</time><div><h3>${l(e[1])}</h3><p>${l(e[2])}</p></div></li>`).join(
+    '',
+  );
   $('#cr').innerHTML = CERT.map(
     (c, i) =>
       `<button type="button" class="ct" data-ce="${i}" style="--c:${c[4]}"><b>${c[0]}</b><h3>${c[1]}</h3><small>${c[2]}<br>${sah(c[3])}</small></button>`,
@@ -266,17 +278,12 @@ const bangun = () => {
     (c, i) =>
       `<li><button type="button" data-ce="${i}"><i style="--c:${c[4]}"></i><span><b>${c[1]}</b><small>${c[0]}</small></span><small>${sah(c[3])}</small></button></li>`,
   ).join('');
-  $('#pw').innerHTML = [
-    ['I need a website', 'Butuh website'],
-    ['I need a mobile app', 'Butuh aplikasi mobile'],
-    ['Let’s work together', 'Ajak kerja sama'],
-  ]
-    .map((x, i) => `<button type="button" data-pw="${i}">${l(x)}</button>`)
-    .join('');
   $('#tx').placeholder = t('Hi Yazid, I would like to…', 'Halo Yazid, saya mau…');
   $('#tl').innerHTML =
     `<li><button type="button" id="sl"><span>${MAIL}</span><span>${t('Copy', 'Salin')}</span></button></li>` +
-    LNK.map((x) => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}<span aria-hidden="true">↗</span></a></li>`).join('');
+    LNK.map((x) => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}<span aria-hidden="true">↗</span></a></li>`).join(
+      '',
+    );
   $('#sl').onclick = salin;
   $('#si').placeholder = t('Search projects, places, settings', 'Cari proyek, tempat, pengaturan');
   $('#cari').setAttribute('aria-label', t('Search', 'Cari'));
@@ -289,9 +296,11 @@ const bangun = () => {
     (a) =>
       (a.onclick = (e) => {
         e.preventDefault();
-        ke(yS(a.hash.slice(1)));
+        a.hash == '#terminal' ? tmB(!trm.classList.contains('buka')) : ke(yS(a.hash.slice(1)));
       }),
   );
+  tG();
+  tP();
   if (box.home) {
     layout();
     $$('h2').forEach((h) => h.classList.add('lihat'));

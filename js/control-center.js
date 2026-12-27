@@ -35,7 +35,8 @@ const tCC = () => {
     S.tema,
     (v) => {
       atur('tema', v);
-      kabar(gelapS ? t('Dark mode', 'Mode gelap') : t('Light mode', 'Mode terang'));
+      const g = v == 'dark' || (v == 'auto' && mq.matches);
+      kabar(g ? t('Dark mode', 'Mode gelap') : t('Light mode', 'Mode terang'));
     },
   );
   seg(
@@ -99,7 +100,7 @@ const pakai = () => {
   atur = (k, v) => {
     S[k] = v;
     simpan();
-    pakai();
+    k == 'tema' ? sebar(pakai) : pakai();
     if (k == 'lang') {
       bangun();
       hrf[0]?.ganti(t('obvious', 'mudah'));

@@ -5,7 +5,10 @@
     <title>Yazid Denny Troya</title>
     <meta name="description" content="Web and mobile developer in Bekasi, Indonesia. Laravel, React, Next.js and Flutter." />
     <meta property="og:title" content="Yazid Denny Troya" />
-    <meta property="og:description" content="Web and mobile developer in Bekasi, Indonesia. Laravel, React, Next.js and Flutter." />
+    <meta
+      property="og:description"
+      content="Web and mobile developer in Bekasi, Indonesia. Laravel, React, Next.js and Flutter."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yaaazid.github.io/" />
     <meta property="og:image" content="https://yaaazid.github.io/img/cover.jpg" />
@@ -17,6 +20,7 @@
     <link rel="stylesheet" href="css/home-work.css" />
     <link rel="stylesheet" href="css/teach-about-tools.css" />
     <link rel="stylesheet" href="css/journey-to-contact.css" />
+    <link rel="stylesheet" href="css/screens-timeline-terminal.css" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs id="fk"></defs></svg>
@@ -54,6 +58,32 @@
     </div>
     <nav id="dock" class="lg" aria-label="Sections"></nav>
     <div id="cc" class="lg" role="group" aria-label="Control Center"></div>
+    <div id="trm" class="lg" role="dialog" aria-label="Terminal" inert>
+      <header>
+        <svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5M12 18h7" /></svg><span>Terminal</span
+        ><button type="button" id="tmx" aria-label="Close">
+          <svg class="ik" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div id="tmo" role="log" aria-live="polite" tabindex="0"></div>
+      <div id="tmc">
+        <button type="button">help</button><button type="button">work</button><button type="button">open escape</button
+        ><button type="button">trip nepal</button><button type="button">stack</button><button type="button">theme dark</button
+        ><button type="button">lang id</button>
+      </div>
+      <form>
+        <span aria-hidden="true">›</span
+        ><input
+          id="tmi"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Command"
+          placeholder="help"
+        />
+      </form>
+    </div>
     <div id="kur" aria-hidden="true">
       <div class="lg"><b></b></div>
     </div>
@@ -61,6 +91,7 @@
     <main>
       <section id="home">
         <div class="pin">
+          <div id="apung"></div>
           <h1>
             <span class="a" data-id="Saya membuat aplikasi yang">I build apps that feel</span><span id="kata" role="img"></span
             ><span class="c" data-id="dipakai.">to use.</span>
@@ -122,6 +153,7 @@
             <div class="seg" id="fk2"></div>
             <h3 id="kn"></h3>
             <p id="kp"></p>
+            <button type="button" class="sak" id="ksu" aria-pressed="false"><span data-id="Suara tombol">Key sound</span></button>
           </div>
         </div>
       </section>
@@ -141,11 +173,14 @@
               </div>
             </div>
           </div>
-          <div id="km"><b id="kj"></b><span class="s2" data-id="km sejauh ini, garis lurus">km so far, in straight lines</span></div>
+          <div id="km">
+            <b id="kj"></b><span class="s2" data-id="km sejauh ini, garis lurus">km so far, in straight lines</span>
+          </div>
         </div>
       </section>
       <section id="exp">
         <h2 data-id="Pengalaman &lt;em&gt;dan belajar&lt;/em&gt;">Experience <em>and study</em></h2>
+        <div class="lg kr" id="gnt"></div>
         <ul class="lg kr" id="exl"></ul>
       </section>
       <section id="cert">
@@ -216,6 +251,12 @@
     <script src="js/island.js"></script>
     <script src="js/control-center.js"></script>
     <script src="js/sheets.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/hero-screens.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/key-sound.js"></script>
+    <script src="js/message-builder.js"></script>
+    <script src="js/theme-spread.js"></script>
     <script src="js/search.js"></script>
     <script src="js/main.js"></script>
   </body>
