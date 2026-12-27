@@ -20,6 +20,21 @@ const WORK = [
     p: ['#4a0a12', '#c11d2c', '#2ec7b4', '#12040a'],
   },
   {
+    n: 'Cluster Teduh',
+    t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
+    d: [
+      'A concept site for a fictional housing cluster. Pick one of 23 homes on a 3D model, lift off the roof, walk through furnished rooms, then change the hour to see the light move.',
+      'Konsep web untuk cluster perumahan fiktif. Pilih satu dari 23 rumah di maket 3D, buka atapnya, masuk ke tiap ruangan, lalu ubah jamnya.',
+    ],
+    s: ['HTML', 'CSS', 'JavaScript', 'three.js', 'Blender'],
+    i: 'teduh',
+    l: [
+      [['Open it', 'Buka'], PG + 'Cluster-Teduh/'],
+      [['Code', 'Kode'], GH + 'Cluster-Teduh'],
+    ],
+    p: ['#123528', '#2f7d58', '#e08a52', '#071a13'],
+  },
+  {
     n: 'Lembah Fajar School',
     t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
     d: [
@@ -104,6 +119,14 @@ const IK = {
   ik = (k) => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const APPS = [
   ['Escape', 'web', 'tiket', '#c11d2c', ['Podcast events and tickets', 'Acara podcast dan tiket'], 'https://www.atescape.id/'],
+  [
+    'Cluster Teduh',
+    'web',
+    'rumah',
+    '#2f7d58',
+    ['A housing cluster you can open up in 3D', 'Cluster perumahan 3D yang bisa dibuka'],
+    PG + 'Cluster-Teduh/',
+  ],
   [
     'Lembah Fajar',
     'web',
