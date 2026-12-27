@@ -20,6 +20,21 @@ const WORK = [
     p: ['#4a0a12', '#c11d2c', '#2ec7b4', '#12040a'],
   },
   {
+    n: 'Renyah Boulangerie',
+    t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
+    d: [
+      'A concept site for a fictional French bakery. Bake a 3D croissant and split it open, spin nine pastries, then walk in from the street and fill a box.',
+      'Konsep web untuk toko roti Prancis fiktif. Panggang dan belah croissant 3D, putar sembilan roti, lalu masuk ke tokonya dan isi satu kotak.',
+    ],
+    s: ['HTML', 'CSS', 'JavaScript', 'three.js', 'Blender'],
+    i: 'renyah',
+    l: [
+      [['Open it', 'Buka'], PG + 'Renyah-Boulangerie/'],
+      [['Code', 'Kode'], GH + 'Renyah-Boulangerie'],
+    ],
+    p: ['#5c0f20', '#c0700f', '#ffd873', '#2a0710'],
+  },
+  {
     n: 'Cluster Teduh',
     t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
     d: [
@@ -108,6 +123,7 @@ const WORK = [
   },
 ];
 const IK = {
+    roti: 'M3 17c0-6 4-11 9-11s9 5 9 11c-2 1.500-4 .5-5-1.500-1-2-2-3-4-3s-3 1-4 3c-1 2-3 3-5 1.500ZM9 7l1 5M15 7l-1 5M5 11l3 3M19 11l-3 3',
     rumah: 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z',
     koper: 'M3 8h18v12H3ZM8 8V5h8v3M3 13h18',
     topi: 'M2 9l10-5 10 5-10 5ZM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6',
@@ -134,6 +150,14 @@ const IK = {
   ik = (k) => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const APPS = [
   ['Escape', 'web', 'tiket', '#c11d2c', ['Podcast events and tickets', 'Acara podcast dan tiket'], 'https://www.atescape.id/'],
+  [
+    'Renyah',
+    'web',
+    'roti',
+    '#c0700f',
+    ['A French bakery you can walk into', 'Toko roti Prancis yang bisa dimasuki'],
+    PG + 'Renyah-Boulangerie/',
+  ],
   [
     'Cluster Teduh',
     'web',
