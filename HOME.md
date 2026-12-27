@@ -4,7 +4,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html`, or serve the f
 
 ```
 index.html      markup
-css/            base, ui, then the sections in page order (load order matters)
+css/            base, ui, then the sections in page order (load order matters); responsive.css last: phones, phones on their side, tablets
 js/data.js      all content, text is [english, indonesian]
 data/route.json shapes of the visited countries and the border lines
 js/*.js         classic scripts that share one scope, loaded in the order listed in index.html

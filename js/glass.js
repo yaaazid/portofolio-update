@@ -200,10 +200,15 @@ const hurufKaca = (wadah, teks, O) => {
 let hf = [];
 const kataK = (teks) => {
   const K = $('#kata');
-  let lw = 0;
+  let lw = 0,
+    lh = 0;
   const bikin = (masuk) => {
-    if (lw === W + 'x' + H + teks) return;
-    lw = W + 'x' + H + teks;
+    // phones change height when the address bar hides: keep the letters unless the space really changed
+    const kc = [W, teks].join(),
+      hB = Math.abs(H - lh) > 170;
+    if (lw === kc && !hB) return;
+    lw = kc;
+    lh = H;
     hf.forEach((h) => {
       h.g.remove();
       const i = KC.indexOf(h.e.lastElementChild);
@@ -219,7 +224,8 @@ const kataK = (teks) => {
       pos.push(x.measureText(teks.slice(0, i + 1)).width - x.measureText(c).width - i * 2.4);
     });
     lb = pos.at(-1) + x.measureText(A.at(-1)).width;
-    const fs = (100 * Math.min(W * (W > 760 ? 0.66 : 0.9), 990, H * (H < 720 ? 1.05 : 1.24))) / lb,
+    const fs =
+        (100 * Math.min(W * (W > 760 ? (W < H ? 0.8 : 0.66) : 0.9), 990, H * (H <= 500 ? 0.98 : H < 720 ? 1.05 : 1.24))) / lb,
       pd = fs * 0.13;
     K.style.width = (lb * fs) / 100 + 'px';
     K.style.height = fs * 1.02 + 'px';

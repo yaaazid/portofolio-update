@@ -1,16 +1,25 @@
-/* Floating project screens in the hero: x, y (percent of the screen), width, tilt, depth. Desktop, then phone. */
+/* Floating project screens in the hero: x, y (percent of the screen), width, tilt, depth. Laptop, then phone and upright tablet, then a phone on its side. */
+// a phone held sideways: very little height, so the dock moves to the left edge
+const miring = () => H <= 500 && W > 560;
+/* Sets follow that order. */
 const APG = [
   [
-    [1.6, 13, 'min(15vw,280px)', -9, 1, 'escape'],
-    [83.6, 11, 'min(15vw,280px)', 8, 0.8, 'fajar'],
-    [2, 60, 'min(15vw,270px)', 7, 0.65, 'mapel'],
-    [82, 57, 'min(15.5vw,270px)', -7, 1.1, 'bidik'],
+    [0.8, 9, 'min(21.5vw,430px)', -8, 1, 'escape'],
+    [77.7, 9, 'min(21.5vw,430px)', 7, 0.8, 'fajar'],
+    [1, 55, 'min(23.5vw,460px)', 6, 0.65, 'mapel'],
+    [75.5, 54, 'min(23.5vw,460px)', -6, 1.1, 'bidik'],
   ],
   [
-    [-7, 10.5, '41vw', -9, 1, 'escape'],
+    [-7, 9.5, '41vw', -9, 1, 'escape'],
     [62, 9.5, '39vw', 8, 0.8, 'fajar'],
     [-9, 75, '38vw', 8, 0.65, 'mapel'],
     [68, 73, '40vw', -8, 1.1, 'bidik'],
+  ],
+  [
+    [9, 9, '21vw', -8, 1, 'escape'],
+    [79, 17, '20vw', 7, 0.8, 'fajar'],
+    [8, 60, '20vw', 6, 0.65, 'mapel'],
+    [78, 58, '21vw', -6, 1.1, 'bidik'],
   ],
 ];
 $('#apung').innerHTML = APG[0]
@@ -22,7 +31,7 @@ $('#apung').innerHTML = APG[0]
 const mly = $$('.mly');
 let mlyP = -1;
 const pasM = () => {
-  const m = W > 760 ? 0 : 1;
+  const m = miring() ? 2 : W <= 760 || W < H ? 1 : 0;
   mly.forEach((e, i) => {
     const a = APG[m][i];
     e.style.setProperty('--x', a[0] + '%');

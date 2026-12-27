@@ -480,7 +480,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
     v1.project(c);
     const x = ((v1.x + 1) * W) / 2,
       y = ((1 - v1.y) * H) / 2,
-      on = dpn && o > 0.02 && y > 60 && y < H - 60 && x > (W > 760 ? 330 : 30) && x < W - 30;
+      on = dpn && o > 0.02 && y > 60 && y < H - 60 && x > (W > 760 && W > H ? 330 : 30) && x < W - 30;
     e.style.opacity = on ? o : 0;
     e.style.visibility = on ? '' : 'hidden';
     if (!on) return;
@@ -506,7 +506,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
     draw(o) {
       if (lt.value !== +!gelapS) this.tema(!gelapS);
       aks.color.set(ACC[S.acc][0]);
-      const wd = W > 760,
+      const wd = W > 760 && W > H, // side by side on wide screens, stacked on phones and upright tablets
         i = Math.min(TRIP.length - 2, o.u | 0),
         f = o.u - i,
         k = ss(0.3, 0.9, f),

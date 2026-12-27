@@ -266,7 +266,7 @@ const frame = (nw, force) => {
     const wd = W > 760,
       u = prog('teach') * 4.5 + 0.35,
       sp2 = wd ? 58 : 45,
-      sk = Math.min(1, (H - (wd ? 190 : 0)) / (wd ? 510 : 1));
+      sk = Math.min(1, (H - (wd ? (H <= 500 ? 24 : 190) : 0)) / (wd ? 510 : 1));
     let sw = 0,
       hr = 0;
     $('#dmp').style.scale = wd ? sk : 1;
@@ -357,7 +357,7 @@ const frame = (nw, force) => {
       N = CERT.length,
       u = e * (N - 1) + cp,
       en = ss(box.cert[0] - H * 0.8, box.cert[0] + H * 0.1, Y),
-      R = W > 760 ? Math.min(W * 0.5, 740) : W * 0.98;
+      R = W > 760 ? Math.min(W * (W < H ? 0.62 : 0.5), 740) : W * 1.08;
     ct.forEach((c, i) => {
       const a = ((i - u) / N) * PI * 2,
         ca = Math.cos(a),
