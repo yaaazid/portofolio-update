@@ -106,21 +106,6 @@ const WORK = [
     l: [[['Case page', 'Studi kasus'], PG + 'work/mapel/']],
     p: ['#0b2f45', '#1f6f96', '#a5dcf0', '#061722'],
   },
-  {
-    n: 'Lyric Visualizer',
-    t: ['Side project, Dec 2026', 'Proyek pribadi, Des 2026'],
-    d: [
-      'Play a song on Spotify and the screen shows its lyrics word by word, in sync, with eleven animated designs to choose from.',
-      'Putar lagu di Spotify dan liriknya muncul kata per kata, sinkron, dengan sebelas desain animasi.',
-    ],
-    s: ['JavaScript', 'Spotify Web API'],
-    i: 'lyric',
-    l: [
-      [['Open it', 'Buka'], PG + 'lyric-visualizer/'],
-      [['Code', 'Kode'], GH + 'lyric-visualizer'],
-    ],
-    p: ['#1a1496', '#3f38e8', '#d7f03a', '#0a0838'],
-  },
 ];
 const IK = {
     rumah: 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z',
