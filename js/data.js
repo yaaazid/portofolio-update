@@ -35,6 +35,36 @@ const WORK = [
     p: ['#123528', '#2f7d58', '#e08a52', '#071a13'],
   },
   {
+    n: 'Quran App',
+    t: ['App, rebuilt in Dec 2026', 'Aplikasi, dirombak Des 2026'],
+    d: [
+      'Read verse by verse or as a mushaf, search the translation, and listen to a recitation, in a 3D mosque that goes from day to night.',
+      'Baca per ayat atau mode mushaf, cari terjemahannya, dan dengarkan bacaannya, di dalam masjid 3D dari siang sampai malam.',
+    ],
+    s: ['Flutter', 'Dart', 'Blender'],
+    i: 'quran',
+    l: [
+      [['Open it', 'Buka'], PG + 'Quran-App-Flutter/'],
+      [['Code', 'Kode'], GH + 'Quran-App-Flutter'],
+    ],
+    p: ['#0d3b30', '#1d7a60', '#e9c583', '#061d17'],
+  },
+  {
+    n: 'Schedule Generator',
+    t: ['App, rebuilt in Dec 2026', 'Aplikasi, dirombak Des 2026'],
+    d: [
+      'Write a task the way you say it and the app finds the time. Drag the blocks across a sky from dawn to night. Gemini is optional.',
+      'Tulis tugas seperti bicara, lalu waktunya dicarikan. Geser bloknya di langit dari subuh sampai malam. Gemini boleh dipakai, boleh tidak.',
+    ],
+    s: ['Flutter', 'Dart', 'Gemini API'],
+    i: 'schedule',
+    l: [
+      [['Open it', 'Buka'], PG + 'Schedule-Generator-WithGemini/'],
+      [['Code', 'Kode'], GH + 'Schedule-Generator-WithGemini'],
+    ],
+    p: ['#14286e', '#3b63f0', '#ffc06a', '#0a1033'],
+  },
+  {
     n: 'Lembah Fajar School',
     t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
     d: [
@@ -128,6 +158,22 @@ const APPS = [
     PG + 'Cluster-Teduh/',
   ],
   [
+    'Quran App',
+    'mobile',
+    'buku',
+    '#0f7d7a',
+    ['A Quran reader with recitation', 'Baca dan dengarkan Quran'],
+    PG + 'Quran-App-Flutter/',
+  ],
+  [
+    'Schedule Generator',
+    'mobile',
+    'kalender',
+    '#3b63f0',
+    ['Task list to plan, AI optional', 'Dari daftar tugas ke jadwal'],
+    PG + 'Schedule-Generator-WithGemini/',
+  ],
+  [
     'Lembah Fajar',
     'web',
     'topi',
@@ -153,14 +199,6 @@ const APPS = [
     PG + 'lyric-visualizer/',
   ],
   [
-    'Schedule Generator',
-    'mobile',
-    'kalender',
-    '#d8453c',
-    ['Task list to plan, with AI', 'Dari daftar tugas ke jadwal, pakai AI'],
-    GH + 'Schedule-Generator-WithGemini',
-  ],
-  [
     'News App',
     'mobile',
     'koran',
@@ -169,14 +207,6 @@ const APPS = [
     GH + 'News-App-Flutter',
   ],
   ['Hadirin', 'mobile', 'centang', '#178a5a', ['Attendance with Firebase', 'Absensi dengan Firebase'], GH + 'attendance-app'],
-  [
-    'Quran App',
-    'mobile',
-    'buku',
-    '#0f7d7a',
-    ['A Quran reader for mobile', 'Aplikasi baca Quran di ponsel'],
-    GH + 'Quran-App-Flutter',
-  ],
 ];
 // Set to true to show the classroom photos again (Teaching, the SMAN 8 sheet and the photo gallery)
 const CLASS_PHOTOS = false;
