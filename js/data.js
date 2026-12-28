@@ -35,6 +35,21 @@ const WORK = [
     p: ['#5c0f20', '#c0700f', '#ffd873', '#2a0710'],
   },
   {
+    n: 'Lembar',
+    t: ['App, rebuilt in Dec 2026', 'Aplikasi, dirombak Des 2026'],
+    d: [
+      'A newspaper whose pages really turn. Fresh stories arrive every hour, photos print from ink dots into colour, and clippings stay readable offline.',
+      'Koran yang halamannya benar-benar dibalik. Berita baru datang tiap jam, foto tercetak dari titik tinta, dan kliping bisa dibaca tanpa internet.',
+    ],
+    s: ['Flutter', 'Dart', 'GLSL', 'Python'],
+    i: 'lembar',
+    l: [
+      [['Open it', 'Buka'], PG + 'News-App-Flutter/'],
+      [['Code', 'Kode'], GH + 'News-App-Flutter'],
+    ],
+    p: ['#7d130d', '#d4261c', '#f3e3c8', '#240706'],
+  },
+  {
     n: 'Hadirin',
     t: ['App, rebuilt in Dec 2026', 'Aplikasi, dirombak Des 2026'],
     d: [
@@ -173,6 +188,14 @@ const APPS = [
     ['A French bakery you can walk into', 'Toko roti Prancis yang bisa dimasuki'],
     PG + 'Renyah-Boulangerie/',
   ],
+  [
+    'Lembar',
+    'mobile',
+    'koran',
+    '#d4261c',
+    ['A newspaper with pages you can turn', 'Koran yang halamannya bisa dibalik'],
+    PG + 'News-App-Flutter/',
+  ],
   ['Hadirin', 'mobile', 'centang', '#1b7a8c', ['Clock in with your face', 'Absen dengan wajah'], PG + 'attendance-app/'],
   [
     'Cluster Teduh',
@@ -222,14 +245,6 @@ const APPS = [
     '#3f38e8',
     ['Spotify lyrics, word by word', 'Lirik Spotify kata per kata'],
     PG + 'lyric-visualizer/',
-  ],
-  [
-    'News App',
-    'mobile',
-    'koran',
-    '#3a3f4c',
-    ['New York Times by category', 'New York Times per kategori'],
-    GH + 'News-App-Flutter',
   ],
 ];
 // Set to true to show the classroom photos again (Teaching, the SMAN 8 sheet and the photo gallery)
@@ -345,8 +360,8 @@ const KEYS = [
     '#3aa5f5',
     'mobile',
     [
-      'One codebase for Android and iOS. News App, Hadirin and Schedule Generator.',
-      'Satu kode untuk Android dan iOS. News App, Hadirin, dan Schedule Generator.',
+      'One codebase for Android and iOS. Lembar, Hadirin and Schedule Generator.',
+      'Satu kode untuk Android dan iOS. Lembar, Hadirin, dan Schedule Generator.',
     ],
   ],
   [
