@@ -35,6 +35,21 @@ const WORK = [
     p: ['#5c0f20', '#c0700f', '#ffd873', '#2a0710'],
   },
   {
+    n: 'Hadirin',
+    t: ['App, rebuilt in Dec 2026', 'Aplikasi, dirombak Des 2026'],
+    d: [
+      'Clock in by looking at the camera. Two head turns keep photos out, location is checked, and a small 3D office comes to life through the day.',
+      'Absen cukup dengan melihat kamera. Toleh dua arah supaya foto tidak lolos, lokasi diperiksa, dan kantor mini 3D ikut hidup sepanjang hari.',
+    ],
+    s: ['Flutter', 'Dart', 'Firebase', 'Blender'],
+    i: 'hadirin',
+    l: [
+      [['Open it', 'Buka'], PG + 'attendance-app/'],
+      [['Code', 'Kode'], GH + 'attendance-app'],
+    ],
+    p: ['#12404c', '#1b7a8c', '#f8cb6b', '#07202a'],
+  },
+  {
     n: 'Cluster Teduh',
     t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
     d: [
@@ -158,6 +173,7 @@ const APPS = [
     ['A French bakery you can walk into', 'Toko roti Prancis yang bisa dimasuki'],
     PG + 'Renyah-Boulangerie/',
   ],
+  ['Hadirin', 'mobile', 'centang', '#1b7a8c', ['Clock in with your face', 'Absen dengan wajah'], PG + 'attendance-app/'],
   [
     'Cluster Teduh',
     'web',
@@ -215,7 +231,6 @@ const APPS = [
     ['New York Times by category', 'New York Times per kategori'],
     GH + 'News-App-Flutter',
   ],
-  ['Hadirin', 'mobile', 'centang', '#178a5a', ['Attendance with Firebase', 'Absensi dengan Firebase'], GH + 'attendance-app'],
 ];
 // Set to true to show the classroom photos again (Teaching, the SMAN 8 sheet and the photo gallery)
 const CLASS_PHOTOS = false;
