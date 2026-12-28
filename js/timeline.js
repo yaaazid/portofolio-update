@@ -23,7 +23,7 @@ const G0 = 2024 * 12 + 8,
     ],
     [
       [['Escape', 'Escape'], '#c11d2c', bln(2026, 1), bln(2026, 2), () => lembar(WORK, kary('escape'), rPj), -1, 'lr'],
-      [['8 projects', '8 proyek'], '#e8492c', bln(2026, 12), bln(2027, 1), () => ke(yS('work')), -1, 'kr2'],
+      [['9 projects', '9 proyek'], '#e8492c', bln(2026, 12), bln(2027, 1), () => ke(yS('work')), -1, 'kr2'],
     ],
   ];
 const tG = () => {

@@ -20,6 +20,21 @@ const WORK = [
     p: ['#4a0a12', '#c11d2c', '#2ec7b4', '#12040a'],
   },
   {
+    n: 'Beduk',
+    t: ['Web app, self-made, Dec 2026', 'Aplikasi web, buatan sendiri, Des 2026'],
+    d: [
+      'Prayer times and adhan in a wooden mosque under a sky that follows the real sun and moon. Each act of worship lights a lamp in the yard. Works offline.',
+      'Jadwal salat dan azan di surau kayu, dengan langit yang mengikuti matahari dan bulan asli. Tiap ibadah menyalakan satu pelita. Bisa tanpa internet.',
+    ],
+    s: ['JavaScript', 'WebGL', 'PWA', 'Blender'],
+    i: 'beduk',
+    l: [
+      [['Open it', 'Buka'], PG + 'Beduk/'],
+      [['Code', 'Kode'], GH + 'Beduk'],
+    ],
+    p: ['#3a2350', '#a8503c', '#ffcf7c', '#150d22'],
+  },
+  {
     n: 'Renyah Boulangerie',
     t: ['Web design, self-made, Dec 2026', 'Desain web, buatan sendiri, Des 2026'],
     d: [
@@ -154,6 +169,7 @@ const WORK = [
 ];
 const IK = {
     roti: 'M3 17c0-6 4-11 9-11s9 5 9 11c-2 1.500-4 .5-5-1.500-1-2-2-3-4-3s-3 1-4 3c-1 2-3 3-5 1.500ZM9 7l1 5M15 7l-1 5M5 11l3 3M19 11l-3 3',
+    surau: 'M12 2v2M12 4l4 5H8ZM9.500 9L5 14h14l-4.500-5M7 14v7h10v-7M10.500 21v-3.500a1.500 1.500 0 0 1 3 0V21',
     rumah: 'M4 11l8-7 8 7v9h-5v-6H9v6H4Z',
     koper: 'M3 8h18v12H3ZM8 8V5h8v3M3 13h18',
     topi: 'M2 9l10-5 10 5-10 5ZM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6',
@@ -180,6 +196,7 @@ const IK = {
   ik = (k) => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const APPS = [
   ['Escape', 'web', 'tiket', '#c11d2c', ['Podcast events and tickets', 'Acara podcast dan tiket'], 'https://www.atescape.id/'],
+  ['Beduk', 'web', 'surau', '#a8503c', ['Prayer times under a living sky', 'Jadwal salat dengan langit hidup'], PG + 'Beduk/'],
   [
     'Renyah',
     'web',
