@@ -150,56 +150,12 @@
   animation: tulis 0.3s 1.2s ease-out forwards;
 }
 
-/* ---------- Siri light around Spotlight ---------- */
-#sp .siri {
-  position: absolute;
-  inset: -3px;
-  padding: 3px;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  z-index: -1;
-  border-radius: 35px;
-  overflow: hidden;
-  pointer-events: none;
-}
-#sp .siri::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 760px;
-  height: 760px;
-  margin: -380px;
-  background: conic-gradient(#ff5f6d, #ffb23e, #ff5fb7, #9a5cff, #3f8cff, #35d4d0, #ff5f6d);
-  animation: siri 5s linear infinite;
-}
-#sp .siri + .siri {
-  inset: -10px;
-  padding: 10px;
-  border-radius: 42px;
-  opacity: 0.34;
-  filter: blur(14px);
-}
-@keyframes siri {
-  to {
-    transform: rotate(1turn);
-  }
-}
-#sp[open] .siri {
-  animation: nyala 0.7s;
-}
-.ringan .siri + .siri {
-  display: none;
-}
-#sp.lg {
-  --tint: #fffffff2;
-}
-.gelap #sp.lg {
-  --tint: #171a29f2;
+/* ---------- Spotlight: a soft glow in the accent colour ---------- */
+#sp[open] {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--ac) 55%, #0000),
+    0 0 60px 6px color-mix(in srgb, var(--acc) 34%, #0000),
+    0 30px 90px #0b163a40;
 }
 
 /* ---------- Haptic Touch menu ---------- */
@@ -306,4 +262,74 @@
 #hm li > :is(:hover, :focus-visible) {
   background: #7676801f;
   outline: 0;
+}
+
+/* ---------- headings come into focus, then one sheen passes over the accent words ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.ringan) h2 .kt {
+    filter: blur(12px);
+    transition:
+      transform 1s var(--pg),
+      opacity 0.7s,
+      filter 0.8s;
+    transition-delay: calc(var(--i) * 70ms);
+  }
+  body:not(.ringan) h2.lihat .kt {
+    filter: none;
+  }
+  h2.lihat em .kt {
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+    color: transparent;
+    background: linear-gradient(105deg, var(--ac) 42%, color-mix(in srgb, var(--ac) 30%, #fff) 50%, var(--ac) 58%) 100% 0/320%
+      100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: kilap 1.7s 0.75s cubic-bezier(0.45, 0, 0.3, 1) both;
+  }
+}
+@keyframes kilap {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- the first screen is dark until its lid is open ---------- */
+.jdl:first-child::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 10px;
+  border-radius: 17px;
+  background: #050507;
+  opacity: var(--md, 0);
+  pointer-events: none;
+}
+#apk,
+#gnt,
+#exl,
+#cg > * {
+  transform-origin: 50% 0;
+}
+main .tbl.isi {
+  transition:
+    scale 0.35s var(--pt),
+    translate 0.45s var(--pg),
+    filter 0.2s;
+}
+@media (max-width: 760px) {
+  .jdl:first-child::before {
+    inset: 6px;
+    border-radius: 13px;
+  }
+  #dock {
+    transform-origin: 50% 100%;
+    transition: scale 0.5s var(--pg);
+  }
+  #dock.kecil {
+    scale: 0.82;
+  }
 }

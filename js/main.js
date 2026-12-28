@@ -23,7 +23,8 @@ let Y = scrollY,
   gelap = null,
   bgT = 0,
   bgS = '',
-  ganjil = 0;
+  ganjil = 0,
+  lidS = -1;
 const layout = () => {
     W = innerWidth;
     H = innerHeight;
@@ -31,6 +32,7 @@ const layout = () => {
       const e = $('#' + s);
       box[s] = [e.offsetTop, e.offsetHeight];
     });
+    ukurK();
     segar();
   },
   prog = (s, y = Y) => cl((y - box[s][0]) / Math.max(1, box[s][1] - H));
@@ -249,12 +251,14 @@ const frame = (nw, force) => {
   // work
   if (Y > box.work[0] - H && Y < box.work[0] + box.work[1]) {
     const u = pw * WORK.length - 0.42,
-      wd = W > 760;
+      wd = W > 760,
+      lid = tutupL();
     jd.forEach((e, i) => {
       const d = i - u,
         ed = (Math.sign(d) * Math.max(0, Math.abs(d) - 0.24)) / 0.76,
         o = d < 0 ? 1 - ss(0.1, 0.62, -ed) : ss(1.7, 0.2, ed);
-      e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)`;
+      e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)${i || lid === 1 ? '' : ` translateY(50%) rotateX(${(lid - 1) * 82}deg) translateY(-50%)`}`;
+      if (!i && lid !== lidS) e.style.setProperty('--md', 1 - ss(0.55, 1, (lidS = lid)));
       e.style.zIndex = 20 - i;
       e.style.opacity = o;
       e.style.visibility = o < 0.01 ? 'hidden' : '';
@@ -289,6 +293,7 @@ const frame = (nw, force) => {
     });
   }
   terang();
+  koreo();
   // keyboard
   if (Y > box.stack[0] - H && Y < box.stack[0] + box.stack[1]) {
     const s = ss(0, 0.42, cl((Y - box.stack[0] + H * 0.6) / (box.stack[1] - H * 0.6))),
@@ -441,6 +446,7 @@ const mulai = () => {
     muncul(['h1 .a'], 0, 30);
     muncul(['h1 .c', '.baw'], 0, 30);
   }
+  pembuka();
   requestAnimationFrame(loop);
 };
 Promise.race([document.fonts.load('750 100px Inter'), new Promise((r) => setTimeout(r, 2500))])

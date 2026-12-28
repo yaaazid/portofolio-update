@@ -16,7 +16,7 @@ const masuk = new IntersectionObserver((E) => {
       // app icons land like the Home Screen after unlocking
       e.animate(
         [
-          { opacity: 0, transform: 'scale(1.9) translateY(-14px)' },
+          { opacity: 0, transform: 'scale(1.5) translateY(-10px)' },
           { opacity: 1, transform: 'none' },
         ],
         o,
@@ -41,7 +41,7 @@ const hias = () => {
     .map((w) => `<span>${w}</span>`)
     .join(' ');
   if (calm) p.querySelectorAll('span').forEach((s) => s.classList.add('ny'));
-  if (!calm && !hiasKe++) $$('#apk .ap,#bt>*,#exl li,#cg>*').forEach((e) => masuk.observe(e));
+  if (!calm && !hiasKe++) $$('#apk .ap,#bt>*').forEach((e) => masuk.observe(e));
 };
 /** Runs inside the scroll loop, only while the section is near. */
 let trN = -1;
@@ -136,7 +136,7 @@ $('#dock').addEventListener('click', (e) => {
   const a = e.target.closest('a');
   if (!a || calm) return;
   getar(8);
-  const y = W <= 760 ? 7 : 24;
+  const y = W <= 760 ? 5 : 13;
   (W <= 760 ? a.querySelector('.ik') : a).animate(
     [
       { translate: '0 0' },
@@ -190,12 +190,10 @@ if (halus) {
         dx = (e.clientX - r.left - r.width / 2) * 0.07,
         dy = (e.clientY - r.top - r.height / 2) * 0.12;
       if (b !== tb1) {
-        // arrives from the cursor the first time, slides over from the last control after that
+        // fades in on the control, then slides from one control to the next
         if (!tb1) {
-          pt.style.transition = 'none';
-          pt.style.cssText += `;width:20px;height:20px;border-radius:20px;transform:translate(${e.clientX - 10}px,${e.clientY - 10}px)`;
-          void pt.offsetWidth;
-          pt.style.transition = '';
+          pt.style.transition = 'opacity .18s';
+          requestAnimationFrame(() => (pt.style.transition = ''));
         }
         tb1 = b;
         pt.style.width = r.width + 'px';
@@ -288,5 +286,106 @@ hm.onclose = () => !sh.open && len?.start();
   );
 }
 
-/* ---------- Siri light around Spotlight ---------- */
-$('#sp').insertAdjacentHTML('beforeend', '<i class="siri" aria-hidden="true"></i><i class="siri" aria-hidden="true"></i>');
+/* ---------- choreography: one family of moves, tied to the scroll position ---------- */
+const RE = ['#apk', '#gnt', '#exl', '#cg>:first-child', '#cg>:last-child'].map((q) => ({ e: $(q), y: 0, p: -1 })),
+  PIN = ['work', 'teach', 'stack', 'cert'].map((s) => ({ s, e: $(`#${s} .pin`), x: 0 })),
+  dokS = { y: 0, k: false };
+let ombak = false,
+  fotoY = null;
+/** Resting positions, measured without the tilt. Called after every layout. */
+const ukurK = () =>
+  RE.forEach((r) => {
+    let y = 0;
+    for (let e = r.e; e; e = e.offsetParent) y += e.offsetTop;
+    r.y = y;
+    r.p = -1;
+  });
+const koreo = () => {
+  if (calm) return;
+  // panels lie back and stand up as they come in
+  for (const r of RE) {
+    const p = cl((Y + H - r.y) / (H * 0.62));
+    if (p === r.p) continue;
+    r.p = p;
+    const k = 1 - ss(0, 1, p);
+    r.e.style.transform = k ? `perspective(1500px) translateY(${k * 60}px) rotateX(${k * 17}deg) scale(${1 - k * 0.05})` : '';
+  }
+  // a pinned section steps back while the next one slides over it
+  for (const q of PIN) {
+    const x = q.s == 'cert' && $('#cert').classList.contains('dft') ? 0 : cl((Y - box[q.s][0] - box[q.s][1] + H) / H);
+    if (x === q.x) continue;
+    q.x = x;
+    q.e.style.transform = x ? `scale(${1 - 0.1 * x})` : '';
+  }
+  // the portrait moves a little slower than its frame
+  if (Y > box.about[0] - H && Y < box.about[0] + box.about[1]) {
+    const f = $('#bt .ft'),
+      r = f.getBoundingClientRect(),
+      d = cl((r.top + r.height / 2 - H / 2) / H, -1, 1);
+    if (d !== fotoY) f.firstElementChild.style.transform = `scale(1.1) translateY(${(fotoY = d) * -4}%)`;
+  }
+  // one quiet wave runs across the keys when the keyboard has assembled
+  if (!ombak && sec == 'stack' && prog('stack') > 0.3) {
+    ombak = true;
+    KEYS.forEach((k, i) => setTimeout(() => ((tz[i].d = 0.13), segar()), ((i % 4) + ((i / 4) | 0)) * 95));
+  }
+  // phones: the tab bar gets out of the way on the way down and returns on the way up
+  if (W <= 760) {
+    const d = Y - dokS.y;
+    if (Math.abs(d) > 60 || Y < H * 0.3) {
+      const k = d > 0 && Y > H * 0.5;
+      if (k !== dokS.k) dk.classList.toggle('kecil', (dokS.k = k));
+      dokS.y = Y;
+    }
+  } else if (dokS.k) (dk.classList.remove('kecil'), (dokS.k = false));
+};
+/** The lid of the first screen: 0 closed, 1 open. */
+const tutupL = () => (calm ? 1 : ss(box.work[0] - H * 0.78, box.work[0] + H * 0.12, Y));
+
+/* ---------- first seconds: the interface settles into place ---------- */
+const pembuka = () => {
+  if (calm) return;
+  const o = (d, t = 900) => ({ duration: t, delay: d, fill: 'backwards', easing: 'cubic-bezier(.2,1,.25,1)' });
+  isl.animate(
+    [
+      { opacity: 0, scale: '.3 .6' },
+      { opacity: 1, scale: '1' },
+    ],
+    o(250),
+  );
+  dk.animate(
+    [
+      { opacity: 0, transform: 'translateY(90px)' },
+      { opacity: 1, transform: 'none' },
+    ],
+    o(420, 1000),
+  );
+  $$('#nama,#kanan button').forEach((e, i) =>
+    e.animate(
+      [
+        { opacity: 0, transform: 'translateY(-16px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      o(480 + i * 80),
+    ),
+  );
+};
+
+/* ---------- main buttons lean towards the mouse ---------- */
+if (halus) {
+  let mg = null;
+  addEventListener(
+    'pointermove',
+    (e) => {
+      const b = e.target.closest?.('main .tbl.isi');
+      if (b !== mg) {
+        if (mg) mg.style.translate = '';
+        mg = b;
+      }
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      b.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 9}px ${((e.clientY - r.top) / r.height - 0.5) * 7}px`;
+    },
+    { passive: true },
+  );
+}

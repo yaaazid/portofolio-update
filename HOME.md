@@ -20,6 +20,7 @@ vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
 | Terminal commands | `PRT` in `js/terminal.js` |
 | Ready-made contact messages | `PSN` in `js/message-builder.js` |
 | Show the classroom photos again | `CLASS_PHOTOS` in `js/data.js` |
+| Motion: tilting panels, laptop lid, Face ID, menus | `js/flourish.js`, `css/flourish.css` |
 | Accent colours | `ACC` in `js/data.js` |
 | Default settings (theme, accent, wallpaper, effects, language) | `DEF` in `js/settings.js` |
 | Headings and static text | `index.html` (`data-id` holds the Indonesian version) |
