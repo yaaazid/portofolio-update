@@ -1,0 +1,360 @@
+/* Apple style flourishes. Only transform, opacity and small gradients move, so phones stay smooth. */
+
+/* ---------- hello ---------- */
+#hello {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #eef1f8;
+}
+#hello.gl {
+  background: #0c0f1a;
+}
+#hello svg {
+  width: min(76vw, 640px);
+  overflow: visible;
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#hello path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tulis 1.75s 0.15s cubic-bezier(0.5, 0.1, 0.35, 1) forwards;
+}
+@keyframes tulis {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- light that follows the pointer on glass ---------- */
+.sorot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 50%), #ffffff6b, #fff0 70%);
+  pointer-events: none;
+  animation: nyala 0.3s;
+}
+.gelap .sorot::after {
+  background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 50%), #ffffff24, #fff0 70%);
+}
+@keyframes nyala {
+  from {
+    opacity: 0;
+  }
+}
+.sorot > * {
+  z-index: 2;
+}
+#bt > * {
+  transition:
+    scale 0.4s var(--pt),
+    transform 0.5s var(--pg);
+}
+#bt > .miring {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: scale 0.4s var(--pt);
+}
+
+/* ---------- iPad pointer: a soft shape that snaps to the control underneath ---------- */
+#ptr {
+  position: fixed;
+  z-index: 14;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: color-mix(in srgb, var(--fg) 11%, #0000);
+  transition:
+    transform 0.32s var(--pg),
+    width 0.32s var(--pg),
+    height 0.32s var(--pg),
+    border-radius 0.32s,
+    opacity 0.18s;
+}
+#ptr.on {
+  opacity: 1;
+}
+
+/* ---------- glare on the project screens, foil on the certificates ---------- */
+.jdl::after,
+.ct::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.jdl::after {
+  inset: 10px;
+  border-radius: 17px;
+  background: linear-gradient(112deg, #fff0 34%, #ffffff3d 46%, #ffffff14 54%, #fff0 62%) no-repeat;
+  background-size: 260% 100%;
+  background-position: var(--kl, 100%) 0;
+}
+.ct {
+  overflow: hidden;
+}
+.ct::after {
+  inset: 0 -60%;
+  background: linear-gradient(112deg, #fff0 34%, #ff9ad03d 42%, #fff6a13d 47%, #8dffd23d 52%, #8fc3ff47 57%, #fff0 66%);
+  transform: translateX(calc(var(--kl, 0) * -70%));
+}
+.ringan .jdl::after,
+.ringan .ct::after {
+  display: none;
+}
+@media (max-width: 760px) {
+  .jdl::after {
+    inset: 6px;
+    border-radius: 13px;
+  }
+}
+
+/* ---------- words that light up while scrolling ---------- */
+.tr span {
+  opacity: 0.2;
+  transition: opacity 0.35s;
+}
+.tr span.ny {
+  opacity: 1;
+}
+
+/* ---------- segmented control stretches like a drop ---------- */
+.seg i.lari {
+  animation: tetes 0.45s var(--pg);
+}
+@keyframes tetes {
+  40% {
+    scale: 1.14 0.84;
+  }
+}
+
+/* ---------- Face ID in the island ---------- */
+#isl.fid {
+  height: 132px;
+  border-radius: 40px;
+}
+#isl.fid .kcl {
+  opacity: 0;
+}
+#isl .fd {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 74px;
+  height: 74px;
+  margin: -37px;
+  fill: none;
+  stroke: #35d46a;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fd .wj {
+  animation: wajah 1.05s both;
+}
+@keyframes wajah {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  22%,
+  66% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+.fd g,
+.fd circle {
+  transform-origin: 50px 50px;
+}
+.fd .mk {
+  animation: lirik 0.7s 0.2s ease-in-out both;
+}
+@keyframes lirik {
+  30% {
+    transform: translateX(-5px);
+  }
+  70% {
+    transform: translateX(5px);
+  }
+}
+.fd .lg2 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tulis 0.5s 0.85s ease-out forwards;
+}
+.fd .ck {
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1.02;
+  animation: tulis 0.3s 1.2s ease-out forwards;
+}
+
+/* ---------- Siri light around Spotlight ---------- */
+#sp .siri {
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  z-index: -1;
+  border-radius: 35px;
+  overflow: hidden;
+  pointer-events: none;
+}
+#sp .siri::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 760px;
+  height: 760px;
+  margin: -380px;
+  background: conic-gradient(#ff5f6d, #ffb23e, #ff5fb7, #9a5cff, #3f8cff, #35d4d0, #ff5f6d);
+  animation: siri 5s linear infinite;
+}
+#sp .siri + .siri {
+  inset: -10px;
+  padding: 10px;
+  border-radius: 42px;
+  opacity: 0.34;
+  filter: blur(14px);
+}
+@keyframes siri {
+  to {
+    transform: rotate(1turn);
+  }
+}
+#sp[open] .siri {
+  animation: nyala 0.7s;
+}
+.ringan .siri + .siri {
+  display: none;
+}
+#sp.lg {
+  --tint: #fffffff2;
+}
+.gelap #sp.lg {
+  --tint: #171a29f2;
+}
+
+/* ---------- Haptic Touch menu ---------- */
+#apk li {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#hm {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  overflow: hidden;
+}
+#hm::backdrop {
+  background: #0b0f1e3d;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: nyala 0.25s;
+}
+.ringan #hm::backdrop {
+  background: #0b0f1e99;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#hm .krt,
+#hm ul {
+  position: absolute;
+  left: var(--x);
+  width: var(--w);
+}
+#hm .krt {
+  top: var(--y);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 26px;
+  background: #fff;
+  color: #1d1d1f;
+  box-shadow: 0 20px 60px #0005;
+  animation: angkat 0.42s var(--pt);
+}
+.gelap #hm .krt,
+.gelap #hm ul {
+  background: #262a3a;
+  color: #f5f5f7;
+}
+#hm .krt small {
+  display: block;
+  line-height: 1.35;
+}
+#hm .ap {
+  width: 64px;
+  height: 64px;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 66%, #fff), var(--c) 62%);
+}
+#hm .ap .ik {
+  width: 33px;
+  height: 33px;
+}
+@keyframes angkat {
+  from {
+    transform: scale(0.94);
+  }
+}
+#hm ul {
+  top: var(--m);
+  width: min(var(--w), 270px);
+  border-radius: 20px;
+  background: #fff;
+  color: #1d1d1f;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #0004;
+  transform-origin: 30px var(--o, 0);
+  animation: menu 0.4s var(--pt);
+}
+@keyframes menu {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+#hm li + li {
+  border-top: 1px solid var(--garis);
+}
+#hm li > * {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+  text-decoration: none;
+  text-align: left;
+}
+#hm li > :is(:hover, :focus-visible) {
+  background: #7676801f;
+  outline: 0;
+}

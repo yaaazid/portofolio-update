@@ -15,14 +15,9 @@ const isiS = () => {
     if (!sh.open) {
       len?.stop();
       sh.showModal();
-      if (!calm)
-        sh.animate(
-          [
-            { opacity: 0, transform: 'translateY(60px) scale(.92)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 480, easing: 'cubic-bezier(.2,1.1,.3,1)' },
-        );
+      isiS();
+      if (!calm) zoom();
+      return;
     }
     isiS();
   },
@@ -41,7 +36,6 @@ const isiS = () => {
   };
 $('#sl1').onclick = () => gsr(-1);
 $('#sr1').onclick = () => gsr(1);
-$('#sx').onclick = () => sh.close();
 sh.onclose = () => len?.start();
 sh.onkeydown = (e) => {
   if (e.key == 'ArrowLeft') gsr(-1);

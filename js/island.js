@@ -2,7 +2,12 @@
 const isl = $('#isl');
 let notT = 0;
 const lebar = () => {
-    isl.style.width = (isl.classList.contains('buka') ? Math.min(360, W - 24) : Math.max(130, $('#isl .kcl').offsetWidth)) + 'px';
+    isl.style.width =
+      (isl.classList.contains('fid')
+        ? 132
+        : isl.classList.contains('buka')
+          ? Math.min(360, W - 24)
+          : Math.max(130, $('#isl .kcl').offsetWidth)) + 'px';
   },
   tulis = (a, b) => {
     const k = a + '|' + b;
@@ -19,7 +24,10 @@ const lebar = () => {
     notT = performance.now() + 1900;
     tulis(a, b);
     if (!calm)
-      isl.animate([{ scale: '1' }, { scale: '1.07 .96' }, { scale: '1' }], { duration: 420, easing: 'cubic-bezier(.3,1.5,.45,1)' });
+      isl.animate([{ scale: '1' }, { scale: '1.07 .96' }, { scale: '1' }], {
+        duration: 420,
+        easing: 'cubic-bezier(.3,1.5,.45,1)',
+      });
     setTimeout(segar, 1950);
   },
   islB = (v) => {
@@ -32,7 +40,7 @@ $('#itu').onclick = () => islB(false);
 const salin = async () => {
   try {
     await navigator.clipboard.writeText(MAIL);
-    kabar(t('Email copied', 'Email disalin'));
+    wajah(t('Email copied', 'Email disalin'));
   } catch {
     const r = document.createRange(),
       e = $('#sl span');

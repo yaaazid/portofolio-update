@@ -307,6 +307,7 @@ const bangun = () => {
   );
   tG();
   tP();
+  hias();
   if (box.home) {
     layout();
     $$('h2').forEach((h) => h.classList.add('lihat'));

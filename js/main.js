@@ -259,6 +259,7 @@ const frame = (nw, force) => {
       e.style.opacity = o;
       e.style.visibility = o < 0.01 ? 'hidden' : '';
       e.style.pointerEvents = Math.abs(d) < 0.45 ? '' : 'none';
+      if (!hemat && Math.abs(d) < 1.2) e.style.setProperty('--kl', cl(50 + d * 62 + mx * 22, 0, 100) + '%');
     });
   }
   // school passes
@@ -287,6 +288,7 @@ const frame = (nw, force) => {
       e.style.pointerEvents = a > 0.5 ? '' : 'none';
     });
   }
+  terang();
   // keyboard
   if (Y > box.stack[0] - H && Y < box.stack[0] + box.stack[1]) {
     const s = ss(0, 0.42, cl((Y - box.stack[0] + H * 0.6) / (box.stack[1] - H * 0.6))),
@@ -366,6 +368,7 @@ const frame = (nw, force) => {
       c.style.zIndex = Math.round(ca * 100) + 100;
       c.style.opacity = cl(0.55 + ca * 0.9) * en;
       c.style.pointerEvents = ca > 0.3 ? '' : 'none';
+      if (!hemat && ca > 0) c.style.setProperty('--kl', (sa * 1.6 + mx * 0.25).toFixed(3));
     });
   }
   lam = mix(lam, Math.min(raw, 0.1), 0.03);
@@ -411,6 +414,7 @@ $('#ilj').onclick = () => {
 };
 const mulai = () => {
   pakai();
+  halo();
   bangun();
   layout();
   hrf = [kataK(t('obvious', 'mudah'))];

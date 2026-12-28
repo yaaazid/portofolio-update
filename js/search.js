@@ -96,7 +96,7 @@ $('#su').onclick = (e) => {
 };
 [sp, sh].forEach((d) =>
   d.addEventListener('click', (e) => {
-    if (e.target === d) d.close();
+    if (e.target === d) d === sh ? tutupS() : d.close();
   }),
 );
 sp.onkeydown = (e) => {
