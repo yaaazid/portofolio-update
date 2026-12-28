@@ -368,7 +368,6 @@ const frame = (nw, force) => {
       c.style.zIndex = Math.round(ca * 100) + 100;
       c.style.opacity = cl(0.55 + ca * 0.9) * en;
       c.style.pointerEvents = ca > 0.3 ? '' : 'none';
-      if (!hemat && ca > 0) c.style.setProperty('--kl', (sa * 1.6 + mx * 0.25).toFixed(3));
     });
   }
   lam = mix(lam, Math.min(raw, 0.1), 0.03);
@@ -414,7 +413,6 @@ $('#ilj').onclick = () => {
 };
 const mulai = () => {
   pakai();
-  halo();
   bangun();
   layout();
   hrf = [kataK(t('obvious', 'mudah'))];

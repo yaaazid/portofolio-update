@@ -1,58 +1,17 @@
 /* Apple style flourishes. Only transform, opacity and small gradients move, so phones stay smooth. */
 
-/* ---------- hello ---------- */
-#hello {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  background: #eef1f8;
-}
-#hello.gl {
-  background: #0c0f1a;
-}
-#hello svg {
-  width: min(76vw, 640px);
-  overflow: visible;
-  fill: none;
-  stroke-width: 10;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#hello path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: tulis 1.75s 0.15s cubic-bezier(0.5, 0.1, 0.35, 1) forwards;
-}
 @keyframes tulis {
   to {
     stroke-dashoffset: 0;
   }
-}
-
-/* ---------- light that follows the pointer on glass ---------- */
-.sorot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 50%), #ffffff6b, #fff0 70%);
-  pointer-events: none;
-  animation: nyala 0.3s;
-}
-.gelap .sorot::after {
-  background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 50%), #ffffff24, #fff0 70%);
 }
 @keyframes nyala {
   from {
     opacity: 0;
   }
 }
-.sorot > * {
-  z-index: 2;
-}
+
+/* ---------- tiles tilt under the mouse ---------- */
 #bt > * {
   transition:
     scale 0.4s var(--pt),
@@ -83,9 +42,8 @@
   opacity: 1;
 }
 
-/* ---------- glare on the project screens, foil on the certificates ---------- */
-.jdl::after,
-.ct::after {
+/* ---------- glare on the project screens ---------- */
+.jdl::after {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -97,16 +55,7 @@
   background-size: 260% 100%;
   background-position: var(--kl, 100%) 0;
 }
-.ct {
-  overflow: hidden;
-}
-.ct::after {
-  inset: 0 -60%;
-  background: linear-gradient(112deg, #fff0 34%, #ff9ad03d 42%, #fff6a13d 47%, #8dffd23d 52%, #8fc3ff47 57%, #fff0 66%);
-  transform: translateX(calc(var(--kl, 0) * -70%));
-}
-.ringan .jdl::after,
-.ringan .ct::after {
+.ringan .jdl::after {
   display: none;
 }
 @media (max-width: 760px) {

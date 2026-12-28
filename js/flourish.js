@@ -1,59 +1,7 @@
-/* Apple style flourishes: hello, app zoom, Face ID, pointer, light on glass, Haptic Touch menu.
+/* Apple style flourishes: app zoom, Face ID, pointer, tilting tiles, Haptic Touch menu.
    All of them stay still when the visitor asks for less motion. */
 const halus = matchMedia('(hover:hover) and (pointer:fine)').matches && !calm;
 const getar = (p) => navigator.vibrate?.(p);
-
-/* ---------- hello, once per visit ---------- */
-const HURUF = {
-  h: (x) =>
-    `M${x} 112C${x + 26} 96 ${x + 48} 56 ${x + 48} 32C${x + 48} 12 ${x + 32} 12 ${x + 30} 36C${x + 28} 66 ${x + 28} 96 ${x + 26} 120C${x + 28} 92 ${x + 42} 72 ${x + 56} 72C${x + 70} 72 ${x + 68} 90 ${x + 66} 102C${x + 64} 116 ${x + 70} 122 ${x + 80} 118`,
-  e: (x) =>
-    `C${x + 16} 112 ${x + 36} 96 ${x + 34} 82C${x + 32} 68 ${x + 14} 70 ${x + 10} 90C${x + 7} 110 ${x + 20} 122 ${x + 36} 119`,
-  l: (x) =>
-    `C${x + 18} 114 ${x + 37} 72 ${x + 37} 36C${x + 37} 12 ${x + 20} 12 ${x + 18} 40C${x + 16} 76 ${x + 14} 123 ${x + 37} 119`,
-  a: (x) =>
-    `C${x + 10} 114 ${x + 14} 73 ${x + 40} 73C${x + 10} 70 ${x + 6} 121 ${x + 28} 120C${x + 44} 119 ${x + 49} 92 ${x + 49} 74C${x + 47} 96 ${x + 45} 123 ${x + 62} 118`,
-  o: (x) =>
-    `C${x + 12} 112 ${x + 13} 72 ${x + 36} 72C${x + 60} 72 ${x + 60} 120 ${x + 35} 120C${x + 13} 120 ${x + 13} 82 ${x + 33} 74C${x + 45} 86 ${x + 58} 87 ${x + 74} 78`,
-};
-const LEBAR = { h: 80, e: 36, l: 37, a: 62, o: 74 };
-const halo = () => {
-  let ada = calm || location.hash.length > 1;
-  try {
-    ada ||= sessionStorage.getItem('ydt-hello');
-    sessionStorage.setItem('ydt-hello', 1);
-  } catch {}
-  if (ada) return;
-  let x = 14,
-    d = '';
-  for (const c of t('hello', 'halo')) {
-    d += HURUF[c](x);
-    x += LEBAR[c];
-  }
-  const e = document.createElement('div');
-  e.id = 'hello';
-  e.className = gelapS ? 'gl' : '';
-  e.setAttribute('aria-hidden', 'true');
-  e.innerHTML = `<svg viewBox="0 0 ${x + 14} 140"><defs><linearGradient id="hg"><stop stop-color="#ff7a45"/><stop offset=".3" stop-color="#f0468c"/><stop offset=".62" stop-color="#8a5bff"/><stop offset="1" stop-color="#2b8cff"/></linearGradient></defs><path pathLength="1" stroke="url(#hg)" d="${d}"/></svg>`;
-  document.body.append(e);
-  let usai = false;
-  const tutup = () => {
-    if (usai) return;
-    usai = true;
-    ['pointerdown', 'wheel', 'keydown', 'touchmove'].forEach((k) => removeEventListener(k, tutup));
-    e.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(1.12)' }], {
-      duration: 480,
-      easing: 'cubic-bezier(.4,0,.2,1)',
-    }).finished.finally(() => e.remove());
-    // the hero makes its entrance now instead of behind the greeting
-    mlyP = -1;
-    pasM();
-    muncul(['h1 .a'], 0, 30);
-    muncul(['h1 .c', '.baw'], 0, 30);
-  };
-  ['pointerdown', 'wheel', 'keydown', 'touchmove'].forEach((k) => addEventListener(k, tutup, { passive: true }));
-  setTimeout(tutup, 2150);
-};
 
 /* ---------- entrances: played the first time something scrolls into view, nothing is hidden beforehand ---------- */
 const PT = 'cubic-bezier(.2,1.15,.3,1)';
@@ -210,14 +158,13 @@ document.addEventListener('click', (e) => {
   i.classList.add('lari');
 });
 
-/* ---------- mouse only: light on glass, tilting tiles, the pointer that snaps to controls ---------- */
+/* ---------- mouse only: tilting tiles, the pointer that snaps to controls ---------- */
 if (halus) {
   const pt = document.createElement('div');
   pt.id = 'ptr';
   pt.setAttribute('aria-hidden', 'true');
   document.body.append(pt);
-  let kaca1 = null,
-    ubin = null,
+  let ubin = null,
     tb1 = null;
   const lepas = () => {
     tb1 = null;
@@ -227,18 +174,8 @@ if (halus) {
     'pointermove',
     (e) => {
       if (e.pointerType == 'touch' || !e.target.closest) return;
-      const g = hemat ? null : e.target.closest('#bt>.lg,.kr.lg:not(#kw):not(#ki)'),
-        u = hemat ? null : e.target.closest('#bt>*'),
+      const u = hemat ? null : e.target.closest('#bt>*'),
         b = e.target.closest('main .tbl:not(.isi),#kanan button,main .seg button[aria-pressed="false"],#pw button');
-      if (g !== kaca1) {
-        kaca1?.classList.remove('sorot');
-        (kaca1 = g)?.classList.add('sorot');
-      }
-      if (g) {
-        const r = g.getBoundingClientRect();
-        g.style.setProperty('--lx', e.clientX - r.left + 'px');
-        g.style.setProperty('--ly', e.clientY - r.top + 'px');
-      }
       if (u !== ubin) {
         ubin?.classList.remove('miring');
         (ubin = u)?.classList.add('miring');
