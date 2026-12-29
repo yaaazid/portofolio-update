@@ -181,7 +181,7 @@
 }
 @media (max-width: 760px) {
   .jdl.ada > :is(.lyr, .bdn),
-  .mly.ada > :is(.lyr, .bdn) {
+  .mly.ada > :is(.pad, .pbk) {
     display: none;
   }
   .jdl:not(.ada) {
@@ -190,18 +190,75 @@
   }
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero: iPads, a glass face with an aluminium back a few millimetres behind it ---------- */
 .mly {
-  aspect-ratio: 1.6;
+  aspect-ratio: 1.41;
 }
-.mly .bdn {
-  transform: rotateX(70deg);
+.pad,
+.pbk {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 5.4% / 7.6%;
+  opacity: var(--op, 1);
 }
-.mly .tpi {
-  height: 3.4%;
+.pad {
+  padding: 3.1%;
+  background: #08080a;
+  box-shadow:
+    inset 0 0 0 1px #f1f2f4,
+    inset 0 0 0 2px #a9adb5;
 }
-.mly > span {
-  bottom: -34%;
+.mly .pad img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 2.6% / 3.7%;
+}
+/* front camera, centred on the long side */
+.pad::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1.5%;
+  width: 1.2%;
+  aspect-ratio: 1;
+  margin-left: -0.6%;
+  border-radius: 50%;
+  background: #232b48;
+}
+/* a soft reflection across the glass */
+.pad::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(118deg, #ffffff2e, #ffffff0f 30%, #fff0 30.4%);
+}
+.pbk {
+  transform: translateZ(-11px);
+  background: linear-gradient(160deg, #f2f3f5, #b9bdc4 55%, #8d9199);
+  box-shadow: 0 26px 50px #0b163a40;
+}
+/* volume and power on the top edge */
+.pbk::before,
+.pbk::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #a4a8b0;
+}
+.pbk::before {
+  left: 8%;
+  width: 13%;
+}
+.pbk::after {
+  right: 7%;
+  width: 6%;
 }
 
 /* ---------- sheet: the same laptop from the front ---------- */

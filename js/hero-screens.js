@@ -4,13 +4,13 @@ const miring = () => H <= 500 && W > 560;
 /* Sets follow that order. */
 const APG = [
   [
-    [0.8, 9, 'min(19.5vw,400px)', -8, 1, 'escape'],
-    [79.5, 9, 'min(19.5vw,400px)', 7, 0.8, 'fajar'],
-    [1.5, 55, 'min(20.5vw,420px)', 6, 0.65, 'teduh'],
-    [78, 54, 'min(20.5vw,420px)', -6, 1.1, 'bidik'],
+    [0.8, 9, 'min(20vw,400px)', -8, 1, 'escape'],
+    [78.6, 9, 'min(20vw,400px)', 7, 0.8, 'fajar'],
+    [1.5, 55, 'min(21.5vw,430px)', 6, 0.65, 'teduh'],
+    [77, 54, 'min(21.5vw,430px)', -6, 1.1, 'bidik'],
   ],
   [
-    [32, 8.6, '36vw', -4, 0.7, 'escape'],
+    [31, 8.8, '38vw', -4, 0.7, 'escape'],
     [-5, 74, '36vw', -9, 0.8, 'fajar'],
     [31, 69.5, '38vw', 0, 1.1, 'teduh'],
     [69, 74, '36vw', 9, 0.8, 'bidik'],
@@ -25,7 +25,7 @@ const APG = [
 $('#apung').innerHTML = APG[0]
   .map(
     (a) =>
-      `<button type="button" class="mly${WORK[kary(a[5])].m ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}">${mac(`<img src="img/${a[5]}.webp" alt="" loading="lazy">`)}${WORK[kary(a[5])].m ? `<img class="mb" src="img/m/${a[5]}.webp" alt="" loading="lazy">` : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
+      `<button type="button" class="mly${WORK[kary(a[5])].m ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><i class="pbk"></i><i class="pad"><img src="img/t/${a[5]}.webp" alt="" loading="lazy"></i>${WORK[kary(a[5])].m ? `<img class="mb" src="img/m/${a[5]}.webp" alt="" loading="lazy">` : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
   )
   .join('');
 const mly = $$('.mly');
