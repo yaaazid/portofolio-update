@@ -263,7 +263,7 @@ const frame = (nw, force) => {
         e.style.setProperty('--ld', (e._bk = bk));
         e.style.setProperty('--md', 1 - ss(0.5, 1, bk));
       }
-      if (wd && e.lastElementChild.className == 'hpn' && Math.abs(d) < 1.6) {
+      if (wd && e.lastElementChild.classList.contains('ipn') && Math.abs(d) < 1.6) {
         // the phone floats in front of the laptop and arrives a little later
         const q = e.lastElementChild.style;
         q.setProperty('--hx', (-mx * 16 - ed * 40).toFixed(1));

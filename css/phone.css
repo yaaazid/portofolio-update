@@ -6,33 +6,7 @@ main {
 }
 
 /* ---------- a phone frame, used in the hero, in the project stage and in the sheet ---------- */
-.hpn {
-  position: absolute;
-  right: -0.5%;
-  bottom: -9%;
-  width: 21.5%;
-  aspect-ratio: 390/844;
-  padding: 1.1%;
-  border-radius: 26px;
-  background: #0b0b0d;
-  box-shadow:
-    inset 0 0 0 1.5px #ffffff4d,
-    0 26px 60px #0007;
-  z-index: 3;
-  transform: translate(calc(var(--hx, 0) * 1px), calc(var(--hy, 0) * 1px)) rotate(calc(var(--hr, 0) * 1deg));
-}
-.jdl .hpn img,
-.mly .mb {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
-  border-radius: 21px;
-}
-.mly .mb {
-  display: none;
-}
+
 .mly {
   transition: scale 0.5s var(--pg);
 }
@@ -120,15 +94,7 @@ main {
   flex: 1;
   min-width: 0;
 }
-.glr .mb {
-  aspect-ratio: 390/844;
-  border-radius: 26px;
-  box-shadow:
-    0 0 0 5px #0b0b0d,
-    0 14px 34px #0004;
-  margin: 5px;
-  height: calc(min(46vh, 420px) - 10px);
-}
+
 #shb::before {
   display: none;
 }
@@ -190,19 +156,7 @@ main {
     zoom: 1 !important;
     margin-top: 0 !important;
   }
-  .mly.ada {
-    padding: 5px;
-    border-radius: 30px;
-    aspect-ratio: 390/844;
-  }
-  .mly.ada .dt {
-    display: none;
-  }
-  .mly.ada .mb {
-    display: block;
-    border-radius: 25px;
-    aspect-ratio: auto;
-  }
+
   .mly:nth-child(3) {
     z-index: 1;
   }
@@ -230,23 +184,7 @@ main {
   .jdl.ada::after {
     display: none;
   }
-  .jdl .hpn {
-    display: none;
-  }
-  .jdl.ada .hpn {
-    display: block;
-    inset: 0;
-    width: 100%;
-    padding: 6px;
-    border-radius: 38px;
-    transform: none;
-    box-shadow:
-      inset 0 0 0 1.5px #ffffff40,
-      0 30px 70px #0005;
-  }
-  .jdl.ada .hpn img {
-    border-radius: 32px;
-  }
+
   .jdl:not(.ada) {
     top: calc(170px + 29vw);
   }
@@ -435,11 +373,7 @@ main {
     height: 47svh;
     max-height: none;
   }
-  .glr .mb {
-    order: -1;
-    height: calc(47svh - 10px);
-    margin: 5px;
-  }
+
   .glr .dt {
     flex: none;
     width: 82vw;
@@ -488,28 +422,16 @@ main {
 }
 /* a phone on its side */
 @media (max-height: 500px) and (min-width: 561px) {
-  .hpn {
-    border-radius: 15px;
-  }
-  .jdl .hpn img {
-    border-radius: 12px;
-  }
   .glr img {
     height: 52vh;
   }
-  .glr .mb {
-    height: calc(52vh - 10px);
-  }
+
   #pgr {
     display: none;
   }
 }
 /* upright tablets: the phone sits closer to the laptop shot */
-@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
-  .hpn {
-    right: -2%;
-  }
-}
+
 @media (max-width: 760px) {
   #kb {
     scale: 0.53;
@@ -565,133 +487,20 @@ main {
   }
 }
 
-/* ==================================================================== the iPhone body
-   One look for every phone: titanium edge, black bezel, side buttons. All sizes are percentages, so it
-   stays true from a thumbnail to a full stage. The status bar and Dynamic Island are part of the shots. */
-.jdl .hpn,
-.glr .mb {
-  box-sizing: border-box;
-  aspect-ratio: 393/838;
-  border-radius: 16.4% / 7.7%;
-  background: #08080a;
-  box-shadow:
-    inset 0 0 0 1px #e9e4dc,
-    inset 0 0 0 2.5px #8d867d,
-    inset 0 0 2px 3px #2b2927,
-    0 26px 60px #0007;
-}
-.jdl .hpn {
-  padding: 0.82%;
-}
-.jdl .hpn img,
-.glr .mb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 13.6% / 6.3%;
-  background: none;
-}
 /* action and volume on the left, power on the right */
-.hpn::before,
-.hpn::after,
-.glr .mb::before,
-.glr .mb::after,
-.mly.ada::before,
-.mly.ada::after {
-  content: '';
-  position: absolute;
-  width: 2.5px;
-  pointer-events: none;
-}
-.hpn::before,
-.glr .mb::before,
-.mly.ada::before {
-  left: -2px;
-  top: 18%;
-  height: 21%;
-  border-radius: 2px 0 0 2px;
-  background: linear-gradient(#a29b91 17%, #0000 0 32%, #a29b91 0 62%, #0000 0 70%, #a29b91 0);
-}
-.hpn::after,
-.glr .mb::after,
-.mly.ada::after {
-  right: -2px;
-  top: 27%;
-  height: 12%;
-  border-radius: 0 2px 2px 0;
-  background: #a29b91;
-}
+
 .glr {
   align-items: center;
 }
-.glr .mb {
-  position: relative;
-  flex: none;
-  height: min(46vh, 420px);
-  margin: 0 3px;
-  padding: 6px;
-}
-@media (min-width: 761px) {
-  .mly.ada::before,
-  .mly.ada::after {
-    display: none;
-  }
-}
+
 @media (max-width: 760px) {
-  .mly.ada {
-    padding: 4px;
-    aspect-ratio: 393/838;
-    border-radius: 16.4% / 7.7%;
-    background: #08080a;
-    box-shadow:
-      inset 0 0 0 1px #e9e4dc,
-      inset 0 0 0 2px #8d867d,
-      0 22px 44px #0b163a4d;
-  }
-  .mly.ada .mb {
-    border-radius: 13.6% / 6.3%;
-  }
   .jdl.ada {
-    aspect-ratio: 393/838;
-  }
-  .jdl.ada .hpn {
-    padding: 3.6%;
-    border-radius: 16.4% / 7.7%;
-    box-shadow:
-      inset 0 0 0 1px #e9e4dc,
-      inset 0 0 0 3px #8d867d,
-      inset 0 0 2px 3.5px #2b2927,
-      0 30px 70px #0005;
-  }
-  .jdl.ada .hpn img {
-    border-radius: 13.6% / 6.3%;
-  }
-  .glr .mb {
-    height: 47svh;
-    margin: 0 3px;
-  }
-  .glr .mb img {
-    height: 100%;
+    aspect-ratio: 7.15/14.96;
   }
 }
-@media (max-height: 500px) and (min-width: 561px) {
-  .glr .mb {
-    height: 52vh;
-  }
-  .jdl .hpn img,
-  .glr .mb img {
-    height: 100%;
-    border-radius: 13.6% / 6.3%;
-  }
-}
+
 /* inside the sheet the row scrolls sideways, so the shadow has to fit in it */
-#shi .glr .mb {
-  box-shadow:
-    inset 0 0 0 1px #e9e4dc,
-    inset 0 0 0 2.5px #8d867d,
-    0 5px 12px #0003;
-}
+
 #shi .glr {
   padding-bottom: 18px;
 }

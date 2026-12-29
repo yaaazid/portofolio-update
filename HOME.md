@@ -22,7 +22,7 @@ vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
 | Show the classroom photos again | `CLASS_PHOTOS` in `js/data.js` |
 | Motion: tilting panels, laptop lid, Face ID, menus | `js/flourish.js`, `css/flourish.css` |
 | Phone layout, swipes, project ruler, app preview (`img/m/` holds the phone shots) | `js/phone.js`, `css/phone.css` |
-| The 3D laptop and the hero iPads (`img/t/`) | `mac()` in `js/data.js`, `css/laptop.css`, `img/keyboard.webp` |
+| The 3D laptop, the iPhone and the hero iPads (`img/t/`) | `mac()` in `js/data.js`, `css/laptop.css`, `img/d/` |
 | Accent colours | `ACC` in `js/data.js` |
 | Default settings (theme, accent, wallpaper, effects, language) | `DEF` in `js/settings.js` |
 | Headings and static text | `index.html` (`data-id` holds the Indonesian version) |
