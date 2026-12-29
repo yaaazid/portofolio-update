@@ -4,13 +4,13 @@ const miring = () => H <= 500 && W > 560;
 /* Sets follow that order. */
 const APG = [
   [
-    [0.8, 9, 'min(21.5vw,430px)', -8, 1, 'escape'],
-    [77.7, 9, 'min(21.5vw,430px)', 7, 0.8, 'fajar'],
-    [1, 55, 'min(23.5vw,460px)', 6, 0.65, 'teduh'],
-    [75.5, 54, 'min(23.5vw,460px)', -6, 1.1, 'bidik'],
+    [0.8, 9, 'min(19.5vw,400px)', -8, 1, 'escape'],
+    [79.5, 9, 'min(19.5vw,400px)', 7, 0.8, 'fajar'],
+    [1.5, 55, 'min(20.5vw,420px)', 6, 0.65, 'teduh'],
+    [78, 54, 'min(20.5vw,420px)', -6, 1.1, 'bidik'],
   ],
   [
-    [29, 9, '42vw', -4, 0.7, 'escape'],
+    [32, 8.6, '36vw', -4, 0.7, 'escape'],
     [-5, 74, '36vw', -9, 0.8, 'fajar'],
     [31, 69.5, '38vw', 0, 1.1, 'teduh'],
     [69, 74, '36vw', 9, 0.8, 'bidik'],
@@ -25,7 +25,7 @@ const APG = [
 $('#apung').innerHTML = APG[0]
   .map(
     (a) =>
-      `<button type="button" class="mly${WORK[kary(a[5])].m ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><img class="dt" src="img/${a[5]}.webp" alt="" loading="lazy">${WORK[kary(a[5])].m ? `<img class="mb" src="img/m/${a[5]}.webp" alt="" loading="lazy">` : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
+      `<button type="button" class="mly${WORK[kary(a[5])].m ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}">${mac(`<img src="img/${a[5]}.webp" alt="" loading="lazy">`)}${WORK[kary(a[5])].m ? `<img class="mb" src="img/m/${a[5]}.webp" alt="" loading="lazy">` : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
   )
   .join('');
 const mly = $$('.mly');
@@ -42,6 +42,7 @@ const pasM = () => {
       e.animate(
         [
           { opacity: 0, translate: `${(45 - a[0]) * 0.35}vw ${(40 - a[1]) * 0.4}vh`, scale: 0.3 },
+          { opacity: 1, offset: 0.3 },
           { opacity: 1, translate: '0 0', scale: 1 },
         ],
         { duration: 1100, delay: 520 + i * 90, fill: 'backwards', easing: 'cubic-bezier(.2,1.1,.3,1)' },
@@ -57,6 +58,8 @@ const apung = (p) =>
       ki = a[0] < 25 ? -1 : a[0] > 45 ? 1 : 0,
       b = calm ? 0 : Math.sin(clk * 0.8 + i * 1.7) * 7;
     e.style.transform = `translate3d(${-mx * 26 * a[4] + ki * k * W * 0.22}px,${-my * 18 * a[4] + b - k * H * (0.1 + a[4] * 0.2)}px,${k * 420 * a[4]}px) rotateZ(${a[3] * (1 + k)}deg) rotateY(${mx * 9 - ki * 14}deg) rotateX(${-my * 7}deg)`;
-    e.style.opacity = 1 - ss(0.3, 0.8, p);
+    const o = 1 - ss(0.3, 0.8, p);
+    e.style.setProperty('--op', o);
+    e.style.opacity = W <= 760 && e.classList.contains('ada') ? o : '';
     e.style.visibility = p > 0.8 ? 'hidden' : '';
   });

@@ -47,7 +47,7 @@ sh.onpointerup = (e) => {
   if (e.pointerType == 'touch' && Math.abs(e.clientX - gx) > 70) gsr(e.clientX < gx ? 1 : -1);
 };
 const rPj = (w) =>
-    `<div class="glr"><img class="dt" src="img/${w.i}.webp" alt="Screenshot of ${w.n}">${w.m ? `<span class="mb"><img src="img/m/${w.i}.webp" alt="${w.n} on an iPhone"></span>` : ''}</div><h3>${w.n}</h3><small>${l(w.t)}</small><p>${l(w.d)}</p><ul class="tg">${w.s.map((s) => `<li>${s}</li>`).join('')}</ul><div class="br">${w.l.map(link).join('')}</div>`,
+    `<div class="glr"><span class="dt"><img src="img/${w.i}.webp" alt="Screenshot of ${w.n}"><i></i></span>${w.m ? `<span class="mb"><img src="img/m/${w.i}.webp" alt="${w.n} on an iPhone"></span>` : ''}</div><h3>${w.n}</h3><small>${l(w.t)}</small><p>${l(w.d)}</p><ul class="tg">${w.s.map((s) => `<li>${s}</li>`).join('')}</ul><div class="br">${w.l.map(link).join('')}</div>`,
   rTc = (s) =>
     `<img class="lgo" src="img/s/${s.i}.webp" alt="Logo ${s.n}" style="width:76px"><h3>IT Trainer, ${s.n}</h3><small>${l(s.w)}, ${s.h} ${t('days', 'hari')}, ${s.s}+ ${t('students', 'siswa')}</small><p>${l(s.d)}</p>${s.f && CLASS_PHOTOS ? `<div class="f3">${s.f.map((f, i) => `<button type="button" data-tf="${i}" aria-label="${t('Open photo', 'Buka foto')} ${i + 1}"><img src="img/s/${f}.webp" alt=""></button>`).join('')}</div>` : ''}`,
   rCe = (c, i) =>

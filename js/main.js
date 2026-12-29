@@ -23,8 +23,7 @@ let Y = scrollY,
   gelap = null,
   bgT = 0,
   bgS = '',
-  ganjil = 0,
-  lidS = -1;
+  ganjil = 0;
 const layout = () => {
     W = innerWidth;
     H = innerHeight;
@@ -257,7 +256,13 @@ const frame = (nw, force) => {
       const d = i - u,
         ed = (Math.sign(d) * Math.max(0, Math.abs(d) - 0.24)) / 0.76,
         o = d < 0 ? 1 - ss(0.1, 0.62, -ed) : ss(1.7, 0.2, ed);
-      e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)${i || lid === 1 ? '' : ` translateY(50%) rotateX(${(lid - 1) * 82}deg) translateY(-50%)`}`;
+      e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)`;
+      // every laptop opens its lid as it arrives
+      const bk = i ? (calm ? 1 : ss(1.05, 0.22, ed)) : lid;
+      if (bk !== e._bk) {
+        e.style.setProperty('--ld', (e._bk = bk));
+        e.style.setProperty('--md', 1 - ss(0.5, 1, bk));
+      }
       if (wd && e.lastElementChild.className == 'hpn' && Math.abs(d) < 1.6) {
         // the phone floats in front of the laptop and arrives a little later
         const q = e.lastElementChild.style;
@@ -265,9 +270,9 @@ const frame = (nw, force) => {
         q.setProperty('--hy', (-my * 10 + Math.max(0, ed) * 130 - Math.max(0, -ed) * 70).toFixed(1));
         q.setProperty('--hr', (4 + ed * 9 + mx * 1.5).toFixed(2));
       }
-      if (!i && lid !== lidS) e.style.setProperty('--md', 1 - ss(0.55, 1, (lidS = lid)));
       e.style.zIndex = 20 - i;
-      e.style.opacity = o;
+      e.style.setProperty('--op', o);
+      e.style.opacity = wd || !e.classList.contains('ada') ? '' : o;
       e.style.visibility = o < 0.01 ? 'hidden' : '';
       e.style.pointerEvents = Math.abs(d) < 0.45 ? '' : 'none';
       if (!hemat && Math.abs(d) < 1.2) e.style.setProperty('--kl', cl(50 + d * 62 + mx * 22, 0, 100) + '%');

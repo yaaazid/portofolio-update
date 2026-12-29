@@ -1,0 +1,235 @@
+/* The laptop: a lid on a hinge, a deck with the keyboard, a front edge and a shadow, all real 3D planes.
+   Fading goes through --op on each plane, because opacity on the laptop itself would flatten it. Loaded last. */
+#lorong {
+  perspective: 2200px;
+}
+.jdl,
+.mly,
+.lyr,
+.bdn {
+  transform-style: preserve-3d;
+}
+.jdl,
+.mly {
+  will-change: transform; /* naming opacity here would flatten the planes */
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.jdl::before,
+.jdl::after {
+  display: none !important;
+}
+.lyr,
+.bdn,
+.lyr > i,
+.bdn > i {
+  position: absolute;
+  display: block;
+}
+.lyr {
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(calc((var(--ld, 1) - 1) * 98deg));
+}
+.lyr > i {
+  inset: 0;
+  border-radius: 2.7% 2.7% 0.9% 0.9% / 4.3% 4.3% 1.4% 1.4%;
+  backface-visibility: hidden;
+  opacity: var(--op, 1);
+}
+/* the display: aluminium rim, black bezel, camera, glare */
+.dpn {
+  padding: 1.5% 1.5% 1.9%;
+  background: #08080a;
+  box-shadow:
+    0 0 0 1.5px #b6b9bf,
+    inset 0 0 0 1px #2c2d31;
+}
+.jdl .dpn img,
+.mly .dpn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 1.4% 1.4% 0.3% 0.3% / 2.2% 2.2% 0.5% 0.5%;
+}
+.dpn::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.55%;
+  width: 0.55%;
+  aspect-ratio: 1;
+  margin-left: -0.27%;
+  border-radius: 50%;
+  background: #27304f;
+}
+.dpn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(rgb(5 5 7 / var(--md, 0)), rgb(5 5 7 / var(--md, 0))),
+    linear-gradient(112deg, #fff0 34%, #ffffff3d 46%, #ffffff14 54%, #fff0 62%) var(--kl, 100%) 0/260% 100% no-repeat;
+}
+.ringan .dpn::after {
+  background: rgb(5 5 7 / var(--md, 0));
+}
+/* the outside of the lid, seen while it is still closing over the keyboard */
+.blk {
+  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(200deg, #f1f2f4, #c5c8ce 55%, #aeb1b8);
+  box-shadow: inset 0 0 0 1.5px #ffffff80;
+}
+/* deck: hinged on the lower edge of the display */
+.bdn {
+  left: -0.4%;
+  right: -0.4%;
+  top: 99.6%;
+  aspect-ratio: 1/0.57;
+  transform-origin: 50% 0;
+  transform: rotateX(77deg);
+  pointer-events: none;
+}
+.bdn > i {
+  opacity: var(--op, 1);
+}
+.ats {
+  inset: 0;
+  border-radius: 0.8% 0.8% 3.6% 3.6% / 1.4% 1.4% 6% 6%;
+  background: url(../img/keyboard.webp) 0 0/100% 100%;
+}
+/* light from the open display falls on the keys */
+.ats::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(#0009, #0000 9%, #ffffff12 40%, #0000 75%);
+}
+.tpi {
+  left: 0.9%;
+  right: 0.9%;
+  top: 99.4%;
+  height: 2.6%;
+  transform-origin: 50% 0;
+  transform: rotateX(-82deg);
+  border-radius: 0 0 40px 40px / 0 0 100% 100%;
+  background:
+    linear-gradient(90deg, #0000 43%, #0004 43.4%, #0002 50%, #0004 56.6%, #0000 57%) 0 0/100% 45% no-repeat,
+    linear-gradient(90deg, #8d9097, #d9dbe0 6%, #c3c6cc 50%, #d9dbe0 94%, #8d9097);
+}
+.byg {
+  inset: 2% -7% -16%;
+  transform: translateZ(-16px);
+  background: radial-gradient(closest-side, #0a0f24a6, #0a0f2466 55%, #0a0f2400);
+}
+.gelap .ats {
+  filter: brightness(0.72);
+}
+.gelap .tpi,
+.gelap .blk {
+  filter: brightness(0.6);
+}
+
+/* ---------- project stage ---------- */
+@media (min-width: 761px) {
+  .jdl {
+    --lb: min(50vw, 900px, 84vh);
+    width: var(--lb);
+    margin-left: calc(var(--lb) / -2 + 13.5vw);
+    top: 42%;
+  }
+  .jdl .hpn {
+    opacity: var(--op, 1);
+    /* no wide shadow: the browser cuts it where the phone crosses the deck */
+    box-shadow:
+      inset 0 0 0 1px #e9e4dc,
+      inset 0 0 0 2.5px #8d867d,
+      inset 0 0 2px 3px #2b2927;
+    width: 15%;
+    right: -2.5%;
+    bottom: -25%;
+    padding: 0.55%;
+    transform: translate3d(calc(var(--hx, 0) * 1px), calc(var(--hy, 0) * 1px), calc(var(--lb) * 0.64))
+      rotate(calc(var(--hr, 0) * 1deg));
+  }
+}
+/* upright tablets: laptop above, text below */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .jdl {
+    --lb: 74vw;
+    margin-left: calc(var(--lb) / -2);
+    top: calc(172px + 23vw);
+  }
+  .jdl .hpn {
+    right: -3%;
+  }
+}
+/* a phone on its side */
+@media (max-height: 500px) and (min-width: 561px) {
+  .jdl {
+    --lb: min(46vw, 96vh);
+    width: var(--lb);
+    margin-left: calc(var(--lb) / -2 + 20vw);
+    top: 42%;
+  }
+}
+@media (max-width: 760px) {
+  .jdl.ada > :is(.lyr, .bdn),
+  .mly.ada > :is(.lyr, .bdn) {
+    display: none;
+  }
+  .jdl:not(.ada) {
+    width: 80vw;
+    margin-left: -40vw;
+  }
+}
+
+/* ---------- hero ---------- */
+.mly {
+  aspect-ratio: 1.6;
+}
+.mly .bdn {
+  transform: rotateX(70deg);
+}
+.mly .tpi {
+  height: 3.4%;
+}
+.mly > span {
+  bottom: -34%;
+}
+
+/* ---------- sheet: the same laptop from the front ---------- */
+.glr .dt {
+  position: relative;
+  display: block;
+  height: auto;
+  aspect-ratio: auto;
+  padding: 0 4.5% 0;
+}
+.glr .dt img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  padding: 1.6%;
+  border-radius: 14px 14px 0 0;
+  background: #08080a;
+  box-shadow: 0 0 0 1.5px #b6b9bf;
+}
+.glr .dt i {
+  display: block;
+  height: 13px;
+  margin: 0 -5.2%;
+  border-radius: 2px 2px 14px 14px;
+  background:
+    radial-gradient(60px 7px at 50% 0, #8b8e95 88%, #0000) 0 0/100% 7px no-repeat,
+    linear-gradient(#eceef1, #c9ccd2 40%, #989ba2);
+  box-shadow: 0 9px 14px -4px #0004;
+}
