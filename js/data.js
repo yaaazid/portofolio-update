@@ -13,6 +13,7 @@ const WORK = [
     ],
     s: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
     i: 'escape',
+    m: 1,
     l: [
       [['Visit site', 'Buka situs'], 'https://www.atescape.id/'],
       [['Case page', 'Studi kasus'], PG + 'work/escape/'],

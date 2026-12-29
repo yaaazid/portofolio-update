@@ -22,10 +22,12 @@ const APG = [
     [78, 58, '21vw', -6, 1.1, 'bidik'],
   ],
 ];
+/** On phones these turn into an iPhone. Escape stays a wide iPad there, because it sits above the headline. */
+const hpnya = (k) => k != 'escape' && WORK[kary(k)].m;
 $('#apung').innerHTML = APG[0]
   .map(
     (a) =>
-      `<button type="button" class="mly${WORK[kary(a[5])].m ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><i class="pbk"></i><i class="pad"><img src="img/t/${a[5]}.webp" alt="" loading="lazy"></i>${WORK[kary(a[5])].m ? `<img class="mb" src="img/m/${a[5]}.webp" alt="" loading="lazy">` : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
+      `<button type="button" class="mly${hpnya(a[5]) ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><i class="pbk"></i><i class="pad"><img src="img/t/${a[5]}.webp" alt="" loading="lazy"></i>${hpnya(a[5]) ? `<img class="mb" src="img/m/${a[5]}.webp" alt="" loading="lazy">` : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
   )
   .join('');
 const mly = $$('.mly');
