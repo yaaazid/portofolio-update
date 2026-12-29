@@ -1,0 +1,566 @@
+/* Phone shots next to the laptop shots, the project ruler, and the phone layout. Loaded last. */
+
+/* anything that tilts or slides past the edge must never widen the page */
+main {
+  overflow-x: clip;
+}
+
+/* ---------- a phone frame, used in the hero, in the project stage and in the sheet ---------- */
+.hpn {
+  position: absolute;
+  right: -0.5%;
+  bottom: -9%;
+  width: 21.5%;
+  aspect-ratio: 390/844;
+  padding: 1.1%;
+  border-radius: 26px;
+  background: #0b0b0d;
+  box-shadow:
+    inset 0 0 0 1.5px #ffffff4d,
+    0 26px 60px #0007;
+  z-index: 3;
+  transform: translate(calc(var(--hx, 0) * 1px), calc(var(--hy, 0) * 1px)) rotate(calc(var(--hr, 0) * 1deg));
+}
+.jdl .hpn img,
+.mly .mb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 21px;
+}
+.mly .mb {
+  display: none;
+}
+.mly {
+  transition: scale 0.5s var(--pg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mly:hover {
+    scale: 1.07;
+    z-index: 2;
+  }
+}
+
+/* ---------- the ruler beside the project stage: jump to any project ---------- */
+#pgr {
+  position: absolute;
+  z-index: 5;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+}
+#pgr button {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+}
+#pgr i {
+  width: 15px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--fg);
+  opacity: 0.28;
+  transition:
+    width 0.45s var(--pg),
+    opacity 0.3s,
+    background 0.3s;
+}
+#pgr button:hover i {
+  width: 28px;
+  opacity: 0.7;
+}
+#pgr [aria-current] i {
+  width: 34px;
+  opacity: 1;
+  background: var(--ac);
+}
+#pgr span {
+  position: absolute;
+  right: calc(100% + 4px);
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #1d1d1fe6;
+  color: #fff;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.18s,
+    transform 0.3s var(--pg);
+}
+#pgr button:hover span,
+#pgr button:focus-visible span {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- pictures in the sheet: laptop and phone together ---------- */
+.glr {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+.glr img {
+  height: min(46vh, 420px);
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 22px;
+  background: #0000000f;
+}
+.glr .dt {
+  flex: 1;
+  min-width: 0;
+}
+.glr .mb {
+  aspect-ratio: 390/844;
+  border-radius: 26px;
+  box-shadow:
+    0 0 0 5px #0b0b0d,
+    0 14px 34px #0004;
+  margin: 5px;
+  height: calc(min(46vh, 420px) - 10px);
+}
+#shb::before {
+  display: none;
+}
+
+/* ==================================================================== phones */
+@media (max-width: 760px) {
+  #pgr {
+    display: none;
+  }
+  /* content fades under the top controls instead of running through them */
+  #atasan {
+    position: fixed;
+    z-index: 7;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(84px + env(safe-area-inset-top, 0px));
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    -webkit-mask-image: linear-gradient(#000 52%, #0000);
+    mask-image: linear-gradient(#000 52%, #0000);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .lewat #atasan {
+    opacity: 1;
+  }
+  .ringan #atasan {
+    display: none;
+  }
+  #ip {
+    display: none;
+  }
+  #dock.lg {
+    --tint: rgb(255 255 255 / 0.76);
+  }
+  .gelap #dock.lg {
+    --tint: rgb(28 32 48 / 0.8);
+  }
+
+  /* ---------- hero: real phones rising from the bottom edge ---------- */
+  #home {
+    height: 128vh;
+  }
+  #home .pin {
+    align-content: start;
+    padding: calc(23.5svh + env(safe-area-inset-top, 0px) * 0.5) 0 0;
+  }
+  h1 {
+    font-size: 8.2vw;
+  }
+  #home p {
+    font-size: 1.09em;
+    margin: 14px auto 18px;
+    text-wrap: balance;
+  }
+  .mly {
+    zoom: 1 !important;
+    margin-top: 0 !important;
+  }
+  .mly.ada {
+    padding: 5px;
+    border-radius: 30px;
+    aspect-ratio: 390/844;
+  }
+  .mly.ada .dt {
+    display: none;
+  }
+  .mly.ada .mb {
+    display: block;
+    border-radius: 25px;
+    aspect-ratio: auto;
+  }
+  .mly:nth-child(3) {
+    z-index: 1;
+  }
+
+  /* ---------- work: one big phone, the card rests on its lower edge ---------- */
+  #work {
+    height: 940vh;
+  }
+  #work h2 {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    font-size: 9.4vw;
+  }
+  .jdl.ada {
+    --lh: min(64vw, 30svh);
+    width: var(--lh);
+    margin-left: calc(var(--lh) / -2);
+    top: calc(124px + env(safe-area-inset-top, 0px) + var(--lh) * 1.082);
+    aspect-ratio: 390/844;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 38px;
+  }
+  .jdl.ada > img,
+  .jdl.ada::after {
+    display: none;
+  }
+  .jdl .hpn {
+    display: none;
+  }
+  .jdl.ada .hpn {
+    display: block;
+    inset: 0;
+    width: 100%;
+    padding: 6px;
+    border-radius: 38px;
+    transform: none;
+    box-shadow:
+      inset 0 0 0 1.5px #ffffff40,
+      0 30px 70px #0005;
+  }
+  .jdl.ada .hpn img {
+    border-radius: 32px;
+  }
+  .jdl:not(.ada) {
+    top: calc(170px + 29vw);
+  }
+  #kw {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    padding: 17px 18px 16px;
+    border-radius: 28px;
+    --tint: rgb(255 255 255 / 0.72);
+    --gb: 22px;
+  }
+  .gelap #kw {
+    --tint: rgb(24 27 40 / 0.72);
+  }
+  #kw .s2 {
+    font-size: 14px;
+  }
+  #kw h3 {
+    font-size: 26px;
+    margin: 0 0 4px;
+  }
+  #kw p {
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-line-clamp: 3;
+  }
+  #kw .tg {
+    display: none;
+  }
+  #kw .br {
+    margin-top: 13px;
+  }
+
+  /* ---------- apps: a Home Screen ---------- */
+  #more {
+    padding: 88px 12px 60px;
+  }
+  #more .kpl {
+    margin-bottom: 18px;
+  }
+  #apk {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 4px;
+    padding: 24px 10px 22px;
+    border-radius: 34px;
+  }
+  #apk li {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+  #apk .ap {
+    width: min(64px, 16.4vw);
+    height: min(64px, 16.4vw);
+    margin: 0 auto 7px;
+    border-radius: 27%;
+    transition: scale 0.25s var(--pg);
+  }
+  #apk li:active .ap {
+    scale: 0.88;
+  }
+  #apk .ap .ik {
+    width: 52%;
+    height: 52%;
+  }
+  #apk b {
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  #apk small {
+    display: none;
+  }
+  #apk .tbl {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: transparent;
+    font-size: 0;
+    border-radius: 18px;
+  }
+
+  /* ---------- shorter pinned stretches: less thumb work ---------- */
+  #teach {
+    height: 330vh;
+  }
+  #teach .kiri {
+    top: calc(74px + env(safe-area-inset-top, 0px));
+  }
+  #dmp {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  #stack {
+    height: 175vh;
+  }
+  #kb {
+    top: 31%;
+    scale: 0.58;
+  }
+  #ki {
+    border-radius: 28px;
+  }
+  #journey {
+    height: 850vh;
+  }
+  #cert {
+    height: 200vh;
+  }
+  #about {
+    padding: 84px 12px 40px;
+  }
+  #exp {
+    padding: 84px 12px 30px;
+  }
+  #contact {
+    padding: 84px 12px calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+  #bt a,
+  #jr {
+    min-height: 148px;
+  }
+  #bt .ft {
+    min-height: 306px;
+  }
+  #bt .lb p {
+    font-size: 1.24em;
+  }
+  #cg {
+    margin-top: 22px;
+    gap: 12px;
+  }
+  #cg .br .tbl.isi {
+    flex: 1 1 100%;
+    min-height: 52px;
+  }
+  .ct {
+    top: 53%;
+  }
+
+  /* ---------- sheets come up from the bottom and can be pulled down ---------- */
+  #sh {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 54px);
+    border-radius: 32px 32px 0 0;
+  }
+  #shb {
+    position: relative;
+    padding: 20px 12px 8px 20px;
+    touch-action: none;
+  }
+  #shb::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 40px;
+    height: 5px;
+    margin-left: -20px;
+    border-radius: 5px;
+    background: var(--fg);
+    opacity: 0.25;
+  }
+  #shi {
+    padding: 4px 20px calc(26px + env(safe-area-inset-bottom, 0px));
+  }
+  .glr {
+    gap: 12px;
+    margin: 0 -20px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 20px;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  .glr img {
+    flex: none;
+    scroll-snap-align: start;
+    height: 47svh;
+    max-height: none;
+  }
+  .glr .mb {
+    order: -1;
+    height: calc(47svh - 10px);
+    margin: 5px;
+  }
+  .glr .dt {
+    flex: none;
+    width: 82vw;
+    height: auto;
+    align-self: center;
+    aspect-ratio: 1.6;
+  }
+  #shi .br .tbl {
+    flex: 1;
+    min-height: 52px;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  #home .pin {
+    padding-top: 78px;
+  }
+  .mly:first-child {
+    display: none;
+  }
+  h1 {
+    font-size: 7.6vw;
+  }
+  #home p {
+    margin: 8px auto 14px;
+    font-size: 1em;
+  }
+  .jdl.ada {
+    --lh: min(58vw, 30svh);
+    top: calc(108px + var(--lh) * 1.082);
+  }
+  .jdl:not(.ada) {
+    width: 84vw;
+    margin-left: -42vw;
+    top: calc(118px + 26vw);
+  }
+  #kw p {
+    -webkit-line-clamp: 2;
+  }
+  #work h2 {
+    top: 66px;
+    font-size: 8.4vw;
+  }
+  #kb {
+    scale: 0.5;
+  }
+}
+/* a phone on its side */
+@media (max-height: 500px) and (min-width: 561px) {
+  .hpn {
+    border-radius: 15px;
+  }
+  .jdl .hpn img {
+    border-radius: 12px;
+  }
+  .glr img {
+    height: 52vh;
+  }
+  .glr .mb {
+    height: calc(52vh - 10px);
+  }
+  #pgr {
+    display: none;
+  }
+}
+/* upright tablets: the phone sits closer to the laptop shot */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .hpn {
+    right: -2%;
+  }
+}
+@media (max-width: 760px) {
+  #kb {
+    scale: 0.53;
+  }
+  body .seg button,
+  #ksu,
+  #jr2 {
+    min-height: 44px;
+  }
+}
+
+/* a sideways swipe belongs to the project stage, up and down still scrolls */
+#work .pin {
+  touch-action: pan-y pinch-zoom;
+}
+/* laptop: pointing at an app shows its screen beside the pointer */
+#cpl {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 340px;
+  padding: 6px;
+  border-radius: 20px;
+  background: #0b0b0d;
+  box-shadow:
+    inset 0 0 0 1px #ffffff40,
+    0 30px 70px #0b163a59;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.82;
+  transition:
+    opacity 0.2s,
+    scale 0.5s var(--pg);
+}
+#cpl.ada {
+  opacity: 1;
+  scale: 1;
+}
+#cpl img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 14px;
+}
+@media (max-width: 760px) {
+  #ki .seg button,
+  #fc.seg button,
+  #ap .seg button {
+    min-height: 44px;
+  }
+}

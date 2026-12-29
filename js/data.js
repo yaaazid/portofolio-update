@@ -28,6 +28,7 @@ const WORK = [
     ],
     s: ['JavaScript', 'WebGL', 'PWA', 'Blender'],
     i: 'beduk',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'Beduk/'],
       [['Code', 'Kode'], GH + 'Beduk'],
@@ -43,6 +44,7 @@ const WORK = [
     ],
     s: ['HTML', 'CSS', 'JavaScript', 'three.js', 'Blender'],
     i: 'renyah',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'Renyah-Boulangerie/'],
       [['Code', 'Kode'], GH + 'Renyah-Boulangerie'],
@@ -58,6 +60,7 @@ const WORK = [
     ],
     s: ['Flutter', 'Dart', 'GLSL', 'Python'],
     i: 'lembar',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'News-App-Flutter/'],
       [['Code', 'Kode'], GH + 'News-App-Flutter'],
@@ -73,6 +76,7 @@ const WORK = [
     ],
     s: ['Flutter', 'Dart', 'Firebase', 'Blender'],
     i: 'hadirin',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'attendance-app/'],
       [['Code', 'Kode'], GH + 'attendance-app'],
@@ -88,6 +92,7 @@ const WORK = [
     ],
     s: ['HTML', 'CSS', 'JavaScript', 'three.js', 'Blender'],
     i: 'teduh',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'Cluster-Teduh/'],
       [['Code', 'Kode'], GH + 'Cluster-Teduh'],
@@ -103,6 +108,7 @@ const WORK = [
     ],
     s: ['Flutter', 'Dart', 'Blender'],
     i: 'quran',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'Quran-App-Flutter/'],
       [['Code', 'Kode'], GH + 'Quran-App-Flutter'],
@@ -118,6 +124,7 @@ const WORK = [
     ],
     s: ['Flutter', 'Dart', 'Gemini API'],
     i: 'schedule',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'Schedule-Generator-WithGemini/'],
       [['Code', 'Kode'], GH + 'Schedule-Generator-WithGemini'],
@@ -133,6 +140,7 @@ const WORK = [
     ],
     s: ['HTML', 'CSS', 'JavaScript', 'three.js'],
     i: 'fajar',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'Fajar-Boarding-School-Profile/'],
       [['Code', 'Kode'], GH + 'Fajar-Boarding-School-Profile'],
@@ -148,6 +156,7 @@ const WORK = [
     ],
     s: ['HTML', 'CSS', 'JavaScript', 'WebGL', 'three.js'],
     i: 'bidik',
+    m: 1,
     l: [
       [['Open it', 'Buka'], PG + 'Bidik/'],
       [['Code', 'Kode'], GH + 'Bidik'],

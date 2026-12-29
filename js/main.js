@@ -258,6 +258,13 @@ const frame = (nw, force) => {
         ed = (Math.sign(d) * Math.max(0, Math.abs(d) - 0.24)) / 0.76,
         o = d < 0 ? 1 - ss(0.1, 0.62, -ed) : ss(1.7, 0.2, ed);
       e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)${i || lid === 1 ? '' : ` translateY(50%) rotateX(${(lid - 1) * 82}deg) translateY(-50%)`}`;
+      if (wd && e.lastElementChild.className == 'hpn' && Math.abs(d) < 1.6) {
+        // the phone floats in front of the laptop and arrives a little later
+        const q = e.lastElementChild.style;
+        q.setProperty('--hx', (-mx * 16 - ed * 40).toFixed(1));
+        q.setProperty('--hy', (-my * 10 + Math.max(0, ed) * 130 - Math.max(0, -ed) * 70).toFixed(1));
+        q.setProperty('--hr', (4 + ed * 9 + mx * 1.5).toFixed(2));
+      }
       if (!i && lid !== lidS) e.style.setProperty('--md', 1 - ss(0.55, 1, (lidS = lid)));
       e.style.zIndex = 20 - i;
       e.style.opacity = o;
@@ -294,6 +301,7 @@ const frame = (nw, force) => {
   }
   terang();
   koreo();
+  hpF();
   // keyboard
   if (Y > box.stack[0] - H && Y < box.stack[0] + box.stack[1]) {
     const s = ss(0, 0.42, cl((Y - box.stack[0] + H * 0.6) / (box.stack[1] - H * 0.6))),
@@ -362,7 +370,7 @@ const frame = (nw, force) => {
   if (!$('#cert').classList.contains('dft') && Y > box.cert[0] - H && Y < box.cert[0] + box.cert[1]) {
     const e = prog('cert'),
       N = CERT.length,
-      u = e * (N - 1) + cp,
+      u = singgah(e * (N - 1) + cp),
       en = ss(box.cert[0] - H * 0.8, box.cert[0] + H * 0.1, Y),
       R = W > 760 ? Math.min(W * (W < H ? 0.62 : 0.5), 740) : W * 1.08;
     ct.forEach((c, i) => {

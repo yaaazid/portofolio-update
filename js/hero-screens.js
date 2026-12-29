@@ -10,10 +10,10 @@ const APG = [
     [75.5, 54, 'min(23.5vw,460px)', -6, 1.1, 'bidik'],
   ],
   [
-    [-7, 9.5, '41vw', -9, 1, 'escape'],
-    [62, 9.5, '39vw', 8, 0.8, 'fajar'],
-    [-9, 75, '38vw', 8, 0.65, 'teduh'],
-    [68, 73, '40vw', -8, 1.1, 'bidik'],
+    [29, 9, '42vw', -4, 0.7, 'escape'],
+    [-5, 74, '36vw', -9, 0.8, 'fajar'],
+    [31, 69.5, '38vw', 0, 1.1, 'teduh'],
+    [69, 74, '36vw', 9, 0.8, 'bidik'],
   ],
   [
     [9, 9, '21vw', -8, 1, 'escape'],
@@ -25,7 +25,7 @@ const APG = [
 $('#apung').innerHTML = APG[0]
   .map(
     (a) =>
-      `<button type="button" class="mly" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><img src="img/${a[5]}.webp" alt=""><span>${WORK[kary(a[5])].n}</span></button>`,
+      `<button type="button" class="mly${WORK[kary(a[5])].m ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><img class="dt" src="img/${a[5]}.webp" alt="" loading="lazy">${WORK[kary(a[5])].m ? `<img class="mb" src="img/m/${a[5]}.webp" alt="" loading="lazy">` : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
   )
   .join('');
 const mly = $$('.mly');
@@ -54,7 +54,7 @@ const apung = (p) =>
     const a = e._a;
     if (!a) return;
     const k = calm ? 0 : ss(0, 0.75, p),
-      ki = a[0] < 40 ? -1 : 1,
+      ki = a[0] < 25 ? -1 : a[0] > 45 ? 1 : 0,
       b = calm ? 0 : Math.sin(clk * 0.8 + i * 1.7) * 7;
     e.style.transform = `translate3d(${-mx * 26 * a[4] + ki * k * W * 0.22}px,${-my * 18 * a[4] + b - k * H * (0.1 + a[4] * 0.2)}px,${k * 420 * a[4]}px) rotateZ(${a[3] * (1 + k)}deg) rotateY(${mx * 9 - ki * 14}deg) rotateX(${-my * 7}deg)`;
     e.style.opacity = 1 - ss(0.3, 0.8, p);
