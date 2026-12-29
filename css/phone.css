@@ -564,3 +564,134 @@ main {
     min-height: 44px;
   }
 }
+
+/* ==================================================================== the iPhone body
+   One look for every phone: titanium edge, black bezel, side buttons. All sizes are percentages, so it
+   stays true from a thumbnail to a full stage. The status bar and Dynamic Island are part of the shots. */
+.jdl .hpn,
+.glr .mb {
+  box-sizing: border-box;
+  aspect-ratio: 393/838;
+  border-radius: 16.4% / 7.7%;
+  background: #08080a;
+  box-shadow:
+    inset 0 0 0 1px #e9e4dc,
+    inset 0 0 0 2.5px #8d867d,
+    inset 0 0 2px 3px #2b2927,
+    0 26px 60px #0007;
+}
+.jdl .hpn {
+  padding: 0.82%;
+}
+.jdl .hpn img,
+.glr .mb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13.6% / 6.3%;
+  background: none;
+}
+/* action and volume on the left, power on the right */
+.hpn::before,
+.hpn::after,
+.glr .mb::before,
+.glr .mb::after,
+.mly.ada::before,
+.mly.ada::after {
+  content: '';
+  position: absolute;
+  width: 2.5px;
+  pointer-events: none;
+}
+.hpn::before,
+.glr .mb::before,
+.mly.ada::before {
+  left: -2px;
+  top: 18%;
+  height: 21%;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(#a29b91 17%, #0000 0 32%, #a29b91 0 62%, #0000 0 70%, #a29b91 0);
+}
+.hpn::after,
+.glr .mb::after,
+.mly.ada::after {
+  right: -2px;
+  top: 27%;
+  height: 12%;
+  border-radius: 0 2px 2px 0;
+  background: #a29b91;
+}
+.glr {
+  align-items: center;
+}
+.glr .mb {
+  position: relative;
+  flex: none;
+  height: min(46vh, 420px);
+  margin: 0 3px;
+  padding: 6px;
+}
+@media (min-width: 761px) {
+  .mly.ada::before,
+  .mly.ada::after {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .mly.ada {
+    padding: 4px;
+    aspect-ratio: 393/838;
+    border-radius: 16.4% / 7.7%;
+    background: #08080a;
+    box-shadow:
+      inset 0 0 0 1px #e9e4dc,
+      inset 0 0 0 2px #8d867d,
+      0 22px 44px #0b163a4d;
+  }
+  .mly.ada .mb {
+    border-radius: 13.6% / 6.3%;
+  }
+  .jdl.ada {
+    aspect-ratio: 393/838;
+  }
+  .jdl.ada .hpn {
+    padding: 3.6%;
+    border-radius: 16.4% / 7.7%;
+    box-shadow:
+      inset 0 0 0 1px #e9e4dc,
+      inset 0 0 0 3px #8d867d,
+      inset 0 0 2px 3.5px #2b2927,
+      0 30px 70px #0005;
+  }
+  .jdl.ada .hpn img {
+    border-radius: 13.6% / 6.3%;
+  }
+  .glr .mb {
+    height: 47svh;
+    margin: 0 3px;
+  }
+  .glr .mb img {
+    height: 100%;
+  }
+}
+@media (max-height: 500px) and (min-width: 561px) {
+  .glr .mb {
+    height: 52vh;
+  }
+  .jdl .hpn img,
+  .glr .mb img {
+    height: 100%;
+    border-radius: 13.6% / 6.3%;
+  }
+}
+/* inside the sheet the row scrolls sideways, so the shadow has to fit in it */
+#shi .glr .mb {
+  box-shadow:
+    inset 0 0 0 1px #e9e4dc,
+    inset 0 0 0 2.5px #8d867d,
+    0 5px 12px #0003;
+}
+#shi .glr {
+  padding-bottom: 18px;
+}
