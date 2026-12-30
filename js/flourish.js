@@ -1,4 +1,4 @@
-/* Apple style flourishes: app zoom, Face ID, pointer, tilting tiles, Haptic Touch menu.
+/* Apple style flourishes: app zoom, pointer, tilting tiles, Haptic Touch menu.
    All of them stay still when the visitor asks for less motion. */
 const halus = matchMedia('(hover:hover) and (pointer:fine)').matches && !calm;
 const getar = (p) => navigator.vibrate?.(p);
@@ -109,27 +109,6 @@ sh.addEventListener('cancel', (e) => {
   tutupS();
 });
 $('#sx').onclick = tutupS;
-
-/* ---------- Face ID in the island ---------- */
-const wajah = (a, b) => {
-  if (calm || getComputedStyle(isl).display == 'none') return kabar(a, b);
-  clearTimeout(isl._f);
-  isl.querySelector('.fd')?.remove();
-  islB(false);
-  notT = performance.now() + 4000;
-  isl.insertAdjacentHTML(
-    'beforeend',
-    '<svg class="fd" viewBox="0 0 100 100" aria-hidden="true"><g class="wj"><path d="M12 30V22a10 10 0 0 1 10-10h8M70 12h8a10 10 0 0 1 10 10v8M88 70v8a10 10 0 0 1-10 10h-8M30 88h-8a10 10 0 0 1-10-10v-8"/><g class="mk"><path d="M34 38v8M66 38v8M51 38v15h-5M36 65q14 11 28 0"/></g></g><circle class="lg2" cx="50" cy="50" r="38" pathLength="1"/><path class="ck" pathLength="1" d="M34 51l11 11l21-23"/></svg>',
-  );
-  isl.classList.add('fid');
-  lebar();
-  isl._f = setTimeout(() => {
-    isl.classList.remove('fid');
-    isl.querySelector('.fd')?.remove();
-    getar(12);
-    kabar(a, b);
-  }, 1850);
-};
 
 /* ---------- dock icons bounce like an app that is opening ---------- */
 $('#dock').addEventListener('click', (e) => {

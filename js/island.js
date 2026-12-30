@@ -3,11 +3,7 @@ const isl = $('#isl');
 let notT = 0;
 const lebar = () => {
     isl.style.width =
-      (isl.classList.contains('fid')
-        ? 132
-        : isl.classList.contains('buka')
-          ? Math.min(360, W - 24)
-          : Math.max(130, $('#isl .kcl').offsetWidth)) + 'px';
+      (isl.classList.contains('buka') ? Math.min(360, W - 24) : Math.max(130, $('#isl .kcl').offsetWidth)) + 'px';
   },
   tulis = (a, b) => {
     const k = a + '|' + b;
@@ -41,8 +37,7 @@ const salin = async () => {
   try {
     await navigator.clipboard.writeText(MAIL);
     const p = t('Email copied', 'Email disalin');
-    if (W > 760) return wajah(p);
-    // phones: no animation, the button and the island just say it
+    // no animation, the button and the island just say it
     notT = performance.now() + 1900;
     tulis(p, '');
     const b = $('#sl span:last-child');
