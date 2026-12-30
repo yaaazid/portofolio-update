@@ -15,6 +15,34 @@ const BLOK = [
   ['#ff9214', '#ffffff'],
   ['#3d9a45', '#ffffff'],
 ];
+/** The raised logo as a solid shape. Kept, so it can be made ahead of time. */
+const HRF = [],
+  huruf = (n) => {
+    if (HRF[n]) return HRF[n];
+    const T = THREE,
+      d = Object.values(LOGO)[n];
+    const X = [],
+      Y2 = [];
+    d.forEach((s) => s[0].forEach((v, i) => (i % 2 ? Y2 : X).push(v)));
+    const x0 = Math.min(...X),
+      x1 = Math.max(...X),
+      y0 = Math.min(...Y2),
+      y1 = Math.max(...Y2),
+      k = 0.82 / Math.max(x1 - x0, y1 - y0),
+      jalur = (a, o) => {
+        for (let i = 0; i < a.length; i += 2)
+          o[i ? 'lineTo' : 'moveTo']((a[i] - (x0 + x1) / 2) * k, ((y0 + y1) / 2 - a[i + 1]) * k);
+        return o;
+      };
+    return (HRF[n] = new T.ExtrudeGeometry(
+      d.map((s) => {
+        const h = jalur(s[0], new T.Shape());
+        h.holes = s.slice(1).map((a) => jalur(a, new T.Path()));
+        return h;
+      }),
+      { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.006, bevelOffset: -0.004, bevelSegments: 2 },
+    ));
+  };
 let A3 = null;
 const balok = () => {
   const T = THREE,
@@ -105,38 +133,15 @@ const balok = () => {
         n.setXYZ(c + h, x / j, y / j, 0);
       }
       return g;
-    })(),
-    huruf = (d) => {
-      const X = [],
-        Y2 = [];
-      d.forEach((s) => s[0].forEach((v, i) => (i % 2 ? Y2 : X).push(v)));
-      const x0 = Math.min(...X),
-        x1 = Math.max(...X),
-        y0 = Math.min(...Y2),
-        y1 = Math.max(...Y2),
-        k = 0.82 / Math.max(x1 - x0, y1 - y0),
-        jalur = (a, o) => {
-          for (let i = 0; i < a.length; i += 2)
-            o[i ? 'lineTo' : 'moveTo']((a[i] - (x0 + x1) / 2) * k, ((y0 + y1) / 2 - a[i + 1]) * k);
-          return o;
-        };
-      return new T.ExtrudeGeometry(
-        d.map((s) => {
-          const h = jalur(s[0], new T.Shape());
-          h.holes = s.slice(1).map((a) => jalur(a, new T.Path()));
-          return h;
-        }),
-        { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.006, bevelOffset: -0.004, bevelSegments: 2 },
-      );
-    };
+    })();
   const abu = new T.Color('#aeb4c2'),
-    B = Object.values(LOGO).map((d, i) => {
+    B = Object.values(LOGO).map((_, i) => {
       const [c, h] = BLOK[i],
         g = new T.Group(),
         mb = new T.MeshPhysicalMaterial({ color: c, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.06 }),
         mh = new T.MeshPhysicalMaterial({ color: h, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.1 }),
         b = new T.Mesh(badan, mb),
-        f = new T.Mesh(huruf(d), mh),
+        f = new T.Mesh(huruf(i), mh),
         a = i * 2.39996,
         q = 0.9 + Math.sqrt(i) * 0.95,
         z = ((i * 7) % 12) / 12;
@@ -428,10 +433,10 @@ const balok = () => {
   cv.addEventListener('pointerleave', () => tarik || pergi());
   ukur();
   r.shadowMap.enabled = !hemat;
+  r.debug.checkShaderErrors = false; // asking for the result would stop everything until the card has answered
   r.compile(sc, cam); // so the first look does not stutter
   return O;
 };
-let antre = false;
 const buatA = () => {
   if (A3 !== null || !window.THREE) return;
   try {
@@ -442,15 +447,25 @@ const buatA = () => {
     $('#papan').classList.add('datar');
   }
 };
-/** Called every frame. The scene is built in a quiet moment well before the section arrives. */
+/** Builds the scene ahead of time in small steps, each in a moment without scrolling, and draws it once out of sight. */
+const siapkanA = async () => {
+  for (let i = 0; i < 12 && !A3; i++) {
+    await tenang();
+    huruf(i);
+  }
+  await tenang();
+  buatA();
+  await tenang();
+  const a = Y - box.stack[0];
+  if (A3 && (a < -H || a > box.stack[1])) {
+    A3.tik(0, 0.97, 0);
+    A3.tik(0, 0, 0);
+  }
+};
+/** Called every frame. */
 const alatF = (dt, v) => {
   const a = Y - box.stack[0];
-  if (A3 === false || a < -H * 8 || a > box.stack[1]) return;
-  if (!A3 && !antre) {
-    antre = true;
-    muat3().then(tenang).then(buatA);
-  }
-  if (a < -H) return;
+  if (A3 === false || a < -H || a > box.stack[1]) return;
   buatA();
   if (A3) A3.tik(dt, ss(0, 0.42, cl((a + H * 0.6) / (box.stack[1] - H * 0.6))), v);
 };

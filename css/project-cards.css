@@ -207,6 +207,17 @@
     min-height: 46px;
   }
 }
+@media (max-width: 760px) and (max-height: 610px) {
+  #kpj {
+    --ph: 176px;
+  }
+  .kpp {
+    height: calc(var(--ph) + 34px);
+  }
+  .kpx p {
+    -webkit-line-clamp: 1;
+  }
+}
 @media (max-width: 345px) {
   .kpx h3 {
     font-size: 21px;

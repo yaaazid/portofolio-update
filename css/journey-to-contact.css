@@ -349,6 +349,9 @@
     grid-column: 2;
   }
 }
+#contact > h2 {
+  font-size: clamp(38px, 5vw, 84px);
+}
 #contact {
   min-height: 100vh;
   padding: 16vh var(--g) 110px;

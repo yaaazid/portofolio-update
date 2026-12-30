@@ -452,7 +452,7 @@
   }
   #dmp {
     left: auto;
-    right: 70px;
+    right: 122px; /* clear of the search and settings buttons */
     width: 440px;
     margin-top: -250px;
     transform-origin: 100% 50%;
@@ -570,5 +570,28 @@
   }
   #shi > img.pn {
     aspect-ratio: 21/9;
+  }
+}
+/* very short phones */
+@media (max-width: 760px) and (max-height: 610px) {
+  .ps {
+    height: 146px;
+  }
+  #dmp {
+    height: 302px;
+  }
+  .kpx p {
+    -webkit-line-clamp: 1;
+  }
+}
+/* smallest phones: the five names under the tab bar icons keep their distance */
+@media (max-width: 345px) {
+  #dock a span {
+    font-size: 11px;
+    letter-spacing: -0.03em;
+  }
+  .ps .tj {
+    font-size: 18.5px;
+    white-space: nowrap;
   }
 }

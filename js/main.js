@@ -273,7 +273,7 @@ const frame = (nw, force) => {
   if (Y > box.teach[0] - H && Y < box.teach[0] + box.teach[1]) {
     const wd = W > 760,
       u = prog('teach') * 4.5 + 0.35,
-      sp2 = wd ? 58 : 45,
+      sp2 = wd ? 58 : H < 610 ? 39 : 45,
       sk = Math.min(1, (H - (wd ? (H <= 500 ? 24 : 190) : 0)) / (wd ? 510 : 1));
     let sw = 0,
       hr = 0;

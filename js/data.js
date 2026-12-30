@@ -475,7 +475,7 @@ const EDU = [
     1,
   ],
   [
-    ['Junior high school', 'SMP'],
+    ['Junior high school, 2021 to 2024', 'SMP, 2021 sampai 2024'],
     'Babussalam Boarding School',
     ['Islamic boarding school in Cimanggis, Depok.', 'Pondok pesantren di Cimanggis, Depok.'],
     'babussalam',

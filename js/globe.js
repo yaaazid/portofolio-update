@@ -43,6 +43,7 @@ const muat3 = () =>
       G3 = bola();
       G3.size();
       segar();
+      siapkanA(); // the blocks of the tools section, one at a time
     })
     .catch((e) => console.warn(e)));
 const bola = () => {
@@ -108,18 +109,22 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
   gb.add(bumi);
 
   // country shapes and borders
-  const kv = document.createElement('canvas'),
-    kx2 = kv.getContext('2d'),
-    KZ = kecil ? 768 : 1280,
+  // two pictures take turns: one is shown, the next country is drawn into the other while nothing moves
+  const KZ = kecil ? 640 : 1024,
+    LP = [0, 1].map(() => {
+      const kv = document.createElement('canvas');
+      kv.width = kv.height = KZ;
+      return { x: kv.getContext('2d'), q: new T.CanvasTexture(kv), i: -1, mr: new T.Vector4(0, 1, 0, 1) };
+    }),
     garisM = new T.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false });
-  kv.width = kv.height = KZ;
   let NGR = null,
-    msk = -1;
+    msk = 0; // the picture on show
   const luas = TRIP.map(() => 12), // height of each country in degrees, sets how close the camera goes
-    topeng = (i) => {
-      if (!NGR || msk === i) return;
-      msk = i;
-      const R = NGR.c[TRIP[i][0]];
+    /** Draws country `i` into picture `n` and hands it to the graphics card. */
+    lukis = (i, n) => {
+      const R = NGR.c[TRIP[i][0]],
+        kx2 = LP[n].x;
+      LP[n].i = i;
       if (!R) return;
       let a = 999,
         b = -999,
@@ -137,7 +142,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
         s = Math.max((b - a) * ky, e - d) * 1.16,
         x0 = (a + b) / 2 - s / ky / 2,
         y0 = (d + e) / 2 - s / 2;
-      eU.mr.value.set(x0, x0 + s / ky, y0, y0 + s);
+      LP[n].mr.set(x0, x0 + s / ky, y0, y0 + s);
       kx2.globalCompositeOperation = 'source-over';
       kx2.fillStyle = '#000';
       kx2.fillRect(0, 0, KZ, KZ);
@@ -165,10 +170,21 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
         kx2.lineWidth = ((l * KZ) / (Math.max(0.12, z) * 900)) * (kecil ? 1.5 : 1);
         kx2.stroke();
       });
-      eU.mask.value.needsUpdate = true;
+      LP[n].q.needsUpdate = true;
+      r.initTexture(LP[n].q);
+    },
+    /** Shows country `i`; `lalu` is the one that comes next, prepared when `diam`. */
+    topeng = (i, lalu, diam) => {
+      if (!NGR) return;
+      if (LP[msk].i !== i) {
+        msk ^= 1;
+        if (LP[msk].i !== i) lukis(i, msk);
+        eU.mask.value = LP[msk].q;
+        eU.mr.value.copy(LP[msk].mr);
+      } else if (diam && TRIP[lalu] && LP[msk ^ 1].i !== lalu) lukis(lalu, msk ^ 1);
     },
     dekat = (i) => cl(1 + (luas[i] * 2.05 + 20) / 30.7, 2.2, 3.35);
-  eU.mask.value = new T.CanvasTexture(kv);
+  eU.mask.value = LP[0].q;
   const muatB = async () => {
     const L = new T.TextureLoader(),
       an = Math.min(8, r.capabilities.getMaxAnisotropy()),
@@ -228,7 +244,10 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       console.warn(e);
     }
   };
-  tenang().then(muatB);
+  tenang()
+    .then(muatB)
+    .then(() => G3.panas())
+    .catch((e) => console.warn(e));
   const hl = new T.Mesh(
     new T.SphereGeometry(1.17, 48, 32),
     new T.ShaderMaterial({
@@ -524,18 +543,38 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
     v1.project(c);
     const x = ((v1.x + 1) * W) / 2,
       y = ((1 - v1.y) * H) / 2,
-      on = dpn && o > 0.02 && y > 60 && y < H - 60 && x > (W > 760 && W > H ? 330 : 30) && x < W - 30 && !(W <= 760 && y < 165 && x > W * 0.3); // phones: not under the distance box
+      on = dpn && o > 0.02 && y > 60 && y < H - 60 && x > (W > 760 && W > H ? 330 : 30) && x < W - 30 && !(!k && W <= 760 && y < 165 && x > W * 0.3); // phones: the small ones not under the distance box
     e.style.opacity = on ? o : 0;
     e.style.visibility = on ? '' : 'hidden';
     if (!on) return;
     isiN(e, i, k);
     e.style.transform = `translate(${x + (k ? 0 : ar * ax[0] * 74)}px,${y + (k ? 0 : ar * ax[1] * 32)}px)`;
   };
+  let naik = 0.17,
+    uL = 0,
+    arahU = 1;
+  /** Draws every kind of scene once while it is hidden, so nothing has to be prepared on the first look. */
+  const panas = async (G) => {
+    for (const k of ['plane', 'bus', 'train']) {
+      const i = TRIP.findIndex((a, j) => j && a[5] == k) - 1;
+      await tenang();
+      if (i >= 0 && $('#gl').style.visibility == 'hidden') G.draw({ u: i + 0.5, t: 0, force: true, mx: 0, my: 0, putar: 0, masuk: 1, keluar: 0 });
+    }
+    if ($('#gl').style.visibility == 'hidden') G.draw({ u: 0, t: 0, force: true, mx: 0, my: 0, putar: 0, masuk: 0, keluar: 0 });
+  };
+  r.debug.checkShaderErrors = false; // asking for the result would stop everything until the card has answered
   return {
+    panas() {
+      return panas(this);
+    },
     size() {
       r.setPixelRatio(dp);
       r.setSize(W, H, false);
       c.aspect = W / H;
+      // free space between the distance box and the card, 70 px kept for the name above the pin
+      const a = $('#km'),
+        b = $('#jk');
+      naik = cl(0.5 - (a.offsetTop + a.offsetHeight + 70 + b.offsetTop - 14) / 2 / H, -0.05, 0.2);
     },
     slow() {
       if (dp > 0.8) {
@@ -577,10 +616,12 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       eU.dkt.value = o.masuk;
       garisM.opacity = 0.3 * ss(0.75, 1, o.masuk);
       // highlighted country fades out on departure and in on arrival
-      topeng(n);
+      if (o.u !== uL) arahU = o.u < uL ? -1 : 1;
+      uL = o.u;
+      topeng(n, n + arahU, k < 0.01 || k > 0.99);
       eU.mo.value = NGR ? (tiba ? ss(0.62, 0.95, k) : 1 - ss(0.06, 0.45, k)) * ss(0.7, 1, o.masuk) * (1 - o.keluar) : 0;
       // while the title is on screen the Earth rises below it like a horizon
-      c.setViewOffset(W, H, -(wd ? 0.16 * o.masuk : 0) * W, ((wd ? 0 : 0.17 * o.masuk) - (1 - o.masuk) * 0.62) * H, W, H);
+      c.setViewOffset(W, H, -(wd ? 0.16 * o.masuk : 0) * W, ((wd ? 0 : naik * o.masuk) - (1 - o.masuk) * 0.62) * H, W, H);
       c.updateMatrixWorld();
       arc.forEach((a, j) => {
         const z = j < i ? 1 : j === i ? k : 0;
