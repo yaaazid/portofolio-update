@@ -21,12 +21,8 @@ $('#lorong').innerHTML = WORK.map(
     `<div class="jdl${w.m ? ' ada' : ''}" data-i="${i}" style="--gl:${w.p[1]}">${mac(`<img src="img/${w.i}.webp" alt="Screenshot of ${w.n}" ${i ? 'loading="lazy"' : ''}>`)}${w.m ? ipon(w, 'st') : ''}</div>`,
 ).join('');
 const jd = $$('.jdl');
-$('#kb').innerHTML = KEYS.map(
-  (k, i) =>
-    `<button type="button" class="tb" data-i="${i}" aria-label="${k[0]}" style="--c:${k[1]};left:${(i % 4) * 157}px;top:${((i / 4) | 0) * 157}px"><i class="by"></i>${[9, 20, 30].map((z) => `<i class="sm" style="transform:translateZ(${z}px)"></i>`).join('')}<i class="at" style="transform:translateZ(41px)">${k[0]}</i></button>`,
-).join('');
-const tb = $$('.tb'),
-  tz = KEYS.map(() => ({ z: 0, v: 0, d: 0 }));
+$('#kb').innerHTML = KEYS.map((k, i) => `<button type="button" class="tb" data-i="${i}">${k[0]}</button>`).join('');
+const tb = $$('.tb');
 let ka = 2,
   wa = -1,
   ja = -1,
@@ -38,21 +34,21 @@ const tK = () => {
     $('#kn').textContent = KEYS[ka][0];
     $('#kp').textContent = l(KEYS[ka][3]);
   },
-  pilK = (i) => {
-    tz[i].d = 0.25;
-    klik(i);
+  /** Brings tool `i` forward. `oto` is set when the tour does it, not the visitor. */
+  pilK = (i, oto) => {
+    if (A3 && !oto) A3.sentuh = true;
+    if (!oto) klik(i);
     segar();
-    if (i === ka) return;
+    const sama = i === ka;
     ka = i;
+    $('#pdr').style.setProperty('--c', KEYS[i][1]);
+    if (A3) A3.pilih(i);
+    if (sama) return;
     tK();
     muncul(['#kn', '#kp']);
   };
-tb.forEach((b, i) => {
-  b.onclick = () => pilK(i);
-  b.onpointerenter = (e) => {
-    if (e.pointerType != 'touch') pilK(i);
-  };
-});
+$('#pdr').style.setProperty('--c', KEYS[ka][1]);
+tb.forEach((b, i) => (b.onclick = b.onfocus = () => pilK(i)));
 const link = (l1, j) => `<a class="tbl${j ? '' : ' isi'}" href="${l1[1]}" target="_blank" rel="noopener">${l(l1[0])}</a>`;
 const tW = (i, f) => {
   if (i === wa && !f) return;
@@ -206,9 +202,6 @@ const bangun = () => {
       fk = v;
       tb.forEach((b, i) => b.classList.toggle('redup', v != 'all' && KEYS[i][2] != v));
       const i = KEYS.findIndex((k) => v == 'all' || k[2] == v);
-      KEYS.forEach((k, j) => {
-        if (v != 'all' && k[2] == v) tz[j].d = 0.12;
-      });
       pilK(i);
     },
     'Filter',

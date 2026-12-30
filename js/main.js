@@ -121,6 +121,7 @@ const frame = (nw, force) => {
   if (Math.abs(scrollY - Y) < 0.4) Y = scrollY;
   const live = S.fx == 'full' && !calm && S.wall != 'plain',
     diam = Y === lastY && !baru && !force;
+  if (!calm || !diam) alatF(dt, (Y - lastY) / Math.max(dt, 0.001)); // the 3D tools move on their own
   if (diam && !live && sec != 'journey') return;
   baru = false;
   const vel = (Y - lastY) / Math.max(dt, 0.001);
@@ -305,33 +306,6 @@ const frame = (nw, force) => {
   terang();
   koreo();
   hpF();
-  // keyboard
-  if (Y > box.stack[0] - H && Y < box.stack[0] + box.stack[1]) {
-    const s = ss(0, 0.42, cl((Y - box.stack[0] + H * 0.6) / (box.stack[1] - H * 0.6))),
-      e = prog('stack'),
-      wd = W > 760;
-    $('#kb').style.transform =
-      `rotateX(${mix(20, 48, s) - my * 6}deg) rotateZ(${mix(-60, wd ? -28 : -22, s) + mx * 7 + e * 8}deg)`;
-    tb.forEach((b, i) => {
-      const q = tz[i],
-        r = ((i * 7) % 12) / 12,
-        a = ss(r * 0.5, r * 0.5 + 0.5, s),
-        rd = b.classList.contains('redup');
-      q.d = Math.max(0, q.d - dt);
-      const g = (q.d > 0 ? 1 : 0) + (i === ka ? 0.42 : 0) + (rd ? 0.75 : 0);
-      q.v += ((Math.min(1.1, g) - q.z) * 420 - q.v * 24) * dt;
-      q.z = force ? g : q.z + q.v * dt;
-      if (Math.abs(g - q.z) > 0.004 || Math.abs(q.v) > 0.01) baru = true;
-      b.style.transform = `translate3d(${(1 - a) * (i % 2 ? 1 : -1) * 600}px,${(1 - a) * (r - 0.5) * 800}px,${(1 - a) * 800}px) rotateZ(${(1 - a) * (r - 0.5) * 300}deg)`;
-      b.style.opacity = a;
-      if (q._z !== q.z) {
-        q._z = q.z;
-        [...b.children].forEach((c, j) => {
-          if (j) c.style.transform = `translateZ(${j * 10.3 * (1 - q.z * 0.62)}px)`;
-        });
-      }
-    });
-  }
   // journey
   const inJ = Y > box.journey[0] - H && Y < box.journey[0] + box.journey[1];
   if (inJ) {

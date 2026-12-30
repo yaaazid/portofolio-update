@@ -134,16 +134,8 @@
   #bt .ft {
     min-height: 330px;
   }
-  /* bigger keys with readable names */
-  #kb {
-    left: 50%;
-    top: 30%;
-    scale: 0.54;
-  }
-  .tb .at {
-    font-size: 24px;
-    letter-spacing: -0.04em;
-  }
+  
+
   #ki p {
     min-height: 3em;
   }
@@ -225,10 +217,7 @@
   #teach .ag b {
     font-size: 27px;
   }
-  #kb {
-    top: 28%;
-    scale: 0.47;
-  }
+
   #kw p {
     -webkit-line-clamp: 2;
   }
@@ -279,11 +268,7 @@
   #jk .is {
     padding: 8px 12px 8px 22px;
   }
-  #kb {
-    left: 50%;
-    top: 34%;
-    scale: 1.05;
-  }
+
   #ki {
     left: 50%;
     top: auto;
@@ -507,14 +492,7 @@
   #ksu {
     margin-top: 2px;
   }
-  #kb {
-    left: 68%;
-    top: 50%;
-    scale: 0.58;
-  }
-  .tb .at {
-    font-size: 22px;
-  }
+
   #journey h2 {
     font-size: 48px;
   }

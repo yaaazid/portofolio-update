@@ -324,10 +324,10 @@ const koreo = () => {
       d = cl((r.top + r.height / 2 - H / 2) / H, -1, 1);
     if (d !== fotoY) f.firstElementChild.style.transform = `scale(1.1) translateY(${(fotoY = d) * -4}%)`;
   }
-  // one quiet wave runs across the keys when the keyboard has assembled
+  // the blocks spread once when they have all arrived
   if (!ombak && sec == 'stack' && prog('stack') > 0.3) {
     ombak = true;
-    KEYS.forEach((k, i) => setTimeout(() => ((tz[i].d = 0.13), segar()), ((i % 4) + ((i / 4) | 0)) * 95));
+    if (A3) A3.dorong(6);
   }
   // phones: the tab bar gets out of the way on the way down and returns on the way up
   if (W <= 760) {

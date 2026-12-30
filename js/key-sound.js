@@ -1,31 +1,24 @@
-/* Keyboard sound, off until the visitor asks for it */
+/* A soft glass note for each tool, off until the visitor asks for it. `kuat` is the loudness: a tap, or a small bump */
 let kAc = null,
   kSu = false;
-const klik = (i) => {
+const NADA = [523, 587, 659, 784, 880, 1047, 1175, 1319, 698, 988, 440, 1568];
+const klik = (i, kuat = 0.5) => {
   if (!kSu || !kAc) return;
-  const s = kAc.currentTime,
-    n = kAc.sampleRate * 0.05,
-    b = kAc.createBuffer(1, n, kAc.sampleRate),
-    d = b.getChannelData(0);
-  for (let j = 0; j < n; j++) d[j] = (Math.random() * 2 - 1) * Math.exp(-j / (n * 0.12));
-  const q = kAc.createBufferSource(),
-    f = kAc.createBiquadFilter(),
-    g = kAc.createGain(),
-    o = kAc.createOscillator(),
-    h = kAc.createGain();
-  q.buffer = b;
-  f.type = 'bandpass';
-  f.frequency.value = 1500 + (i % 5) * 170;
-  g.gain.value = 0.5;
-  q.connect(f).connect(g).connect(kAc.destination);
-  q.start(s);
-  o.frequency.setValueAtTime(190 + (i % 4) * 14, s);
-  o.frequency.exponentialRampToValueAtTime(80, s + 0.07);
-  h.gain.setValueAtTime(0.16, s);
-  h.gain.exponentialRampToValueAtTime(0.0001, s + 0.09);
-  o.connect(h).connect(kAc.destination);
-  o.start(s);
-  o.stop(s + 0.1);
+  const s = kAc.currentTime;
+  [
+    [1, 0.3, 0.55],
+    [2.76, 0.09, 0.22],
+    [5.4, 0.04, 0.09],
+  ].forEach(([f, g, d]) => {
+    const o = kAc.createOscillator(),
+      v = kAc.createGain();
+    o.frequency.value = NADA[i] * f;
+    v.gain.setValueAtTime(g * kuat, s);
+    v.gain.exponentialRampToValueAtTime(0.0001, s + d);
+    o.connect(v).connect(kAc.destination);
+    o.start(s);
+    o.stop(s + d);
+  });
 };
 $('#ksu').onclick = () => {
   try {

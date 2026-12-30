@@ -284,10 +284,7 @@ main {
   #stack {
     height: 175vh;
   }
-  #kb {
-    top: 31%;
-    scale: 0.58;
-  }
+
   #ki {
     border-radius: 28px;
   }
@@ -416,9 +413,6 @@ main {
     top: 66px;
     font-size: 8.4vw;
   }
-  #kb {
-    scale: 0.5;
-  }
 }
 /* a phone on its side */
 @media (max-height: 500px) and (min-width: 561px) {
@@ -433,9 +427,7 @@ main {
 /* upright tablets: the phone sits closer to the laptop shot */
 
 @media (max-width: 760px) {
-  #kb {
-    scale: 0.53;
-  }
+
   body .seg button,
   #ksu,
   #jr2 {
