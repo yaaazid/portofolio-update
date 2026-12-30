@@ -35,10 +35,62 @@ const kpKe = (i) => {
   const e = kpA[i];
   if (e) kpt.scrollTo({ left: e.offsetLeft - (kpt.clientWidth - e.offsetWidth) / 2, behavior: calm ? 'instant' : 'smooth' });
 };
-$('#kpn').onclick = (e) => {
-  const b = e.target.closest('[data-w]');
-  if (b) kpKe(+b.dataset.w);
-};
+/* the icon row: tap one to jump, or hold and slide along it and the cards follow the finger */
+let kpP = null; // the finger on the row: pointer id, start, target scroll
+{
+  const r = $('#kpn');
+  let ditarik = false,
+    pulih = 0;
+  const ikut = () => {
+      if (!kpP?.jalan) return;
+      const d = kpP.ke - kpt.scrollLeft;
+      if (Math.abs(d) > 0.6) kpt.scrollLeft += calm || Math.abs(d) < 3 ? d : d * 0.34;
+      requestAnimationFrame(ikut);
+    },
+    arah = (x) => {
+      const a = kpN[0].getBoundingClientRect(),
+        // rests on a card while the finger is over its icon, moves on in between
+        u = singgah(cl((x - a.left - a.width / 2) / a.width, 0, WORK.length - 1));
+      kpP.u = u;
+      kpP.ke = u * (kpA[1].offsetLeft - kpA[0].offsetLeft);
+    },
+    lepas = (e) => {
+      if (!kpP || e.pointerId != kpP.id) return;
+      const p = kpP;
+      kpP = null;
+      if (!p.jalan) return;
+      r.classList.remove('tahan');
+      kpK = '';
+      segar();
+      kpKe(Math.round(p.u));
+      // snapping comes back once the card has settled
+      pulih = setTimeout(() => (kpt.style.scrollSnapType = ''), 520);
+    };
+  r.addEventListener('pointerdown', (e) => {
+    if (kpP) return;
+    ditarik = false;
+    kpP = { id: e.pointerId, x: e.clientX };
+  });
+  r.addEventListener('pointermove', (e) => {
+    if (!kpP || e.pointerId != kpP.id) return;
+    if (!kpP.jalan) {
+      if (Math.abs(e.clientX - kpP.x) < 7) return;
+      kpP.jalan = ditarik = true;
+      r.setPointerCapture(e.pointerId);
+      r.classList.add('tahan');
+      clearTimeout(pulih);
+      kpt.style.scrollSnapType = 'none';
+      requestAnimationFrame(ikut);
+    }
+    arah(e.clientX);
+  });
+  ['pointerup', 'pointercancel'].forEach((k) => r.addEventListener(k, lepas));
+  r.onclick = (e) => {
+    const b = e.target.closest('[data-w]');
+    if (b && !ditarik) kpKe(+b.dataset.w);
+    ditarik = false;
+  };
+}
 kpt.addEventListener('scroll', () => segar(), { passive: true });
 /** Per frame: which card is in the middle, how each device leans, and the icon row that follows the finger. */
 const kpF = () => {
@@ -69,8 +121,12 @@ const kpF = () => {
     n == i ? e.classList.add('kini') : e.classList.remove('kini');
   });
   kpN.forEach((b, n) => {
-    const z = Math.max(0, 1 - Math.abs(n - u));
-    b.firstElementChild.style.scale = (1 + z * 0.42).toFixed(3);
+    // held: a wave like the dock, the icon under the finger rises and its neighbours make room
+    const h = kpP?.jalan,
+      z = Math.max(0, 1 - Math.abs(n - u)),
+      g = h ? Math.max(0, 1 - Math.abs(n - u) / 2.6) ** 2 : z;
+    b.firstElementChild.style.scale = (1 + g * (h ? 0.7 : 0.42)).toFixed(3);
+    b.firstElementChild.style.translate = h ? `${(cl(n - u, -1, 1) * 6).toFixed(1)}px ${(-18 * g).toFixed(1)}px` : '';
     b.firstElementChild.style.opacity = (0.62 + z * 0.38).toFixed(2);
     n == i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
   });
