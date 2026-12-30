@@ -18,7 +18,7 @@ const WORK = [
       [['Visit site', 'Buka situs'], 'https://www.atescape.id/'],
       [['Case page', 'Studi kasus'], PG + 'work/escape/'],
     ],
-    p: ['#4a0a12', '#c11d2c', '#2ec7b4', '#12040a'],
+    p: ['#451a10', '#c11d2c', '#e3a53a', '#140805'],
   },
   {
     n: 'Beduk',
