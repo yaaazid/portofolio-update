@@ -128,6 +128,22 @@
   gap: 4px 30px;
   padding: 22px 0;
 }
+/* schools: logo first, the level above the name */
+#edl li {
+  grid-template-columns: 60px 1fr;
+  gap: 2px 20px;
+  align-items: start;
+}
+#edl img {
+  grid-row: span 2;
+  width: 60px;
+  height: 60px;
+  border-radius: 27%;
+  box-shadow: 0 2px 8px #0002;
+}
+#edl h3 {
+  margin-top: 1px;
+}
 :is(#edl, #exl) li + li {
   border-top: 1px solid var(--garis);
 }
@@ -245,7 +261,15 @@
     margin-top: 14px;
     padding: 18px 18px 4px;
   }
-  :is(#edl, #exl) li {
+  #edl li {
+    grid-template-columns: 52px 1fr;
+    gap: 2px 15px;
+  }
+  #edl img {
+    width: 52px;
+    height: 52px;
+  }
+  #exl li {
     grid-template-columns: 1fr;
     padding: 17px 0;
   }
