@@ -272,6 +272,7 @@ const APPS = [
     '#3f38e8',
     ['Spotify lyrics, word by word', 'Lirik Spotify kata per kata'],
     PG + 'lyric-visualizer/',
+    'lyric', // its own preview, because it has no entry in WORK
   ],
 ];
 // Set to true to show the classroom photos again (Teaching, the SMAN 8 sheet and the photo gallery)

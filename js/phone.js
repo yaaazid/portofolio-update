@@ -133,12 +133,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const sembunyi = () => k.classList.remove('ada');
   $('#apk').addEventListener('pointermove', (e) => {
     const l = e.target.closest('li'),
-      w = l && WORK[APPS.findIndex((q) => q[0] == l.dataset.k)];
-    if (!w || hpL() || e.pointerType != 'mouse') return sembunyi();
+      n = l ? APPS.findIndex((q) => q[0] == l.dataset.k) : -1,
+      f = n < 0 ? '' : WORK[n] ? WORK[n].i : APPS[n][6];
+    if (!f || hpL() || e.pointerType != 'mouse') return sembunyi();
     const kanan = e.clientX + 390 > innerWidth;
     tx = kanan ? e.clientX - 366 : e.clientX + 26;
     ty = Math.max(76, Math.min(innerHeight - 236, e.clientY - 108));
-    const u = `img/${w.i}.webp`;
+    const u = `img/${f}.webp`;
     if (g.getAttribute('src') != u) g.src = u;
     if (!k.classList.contains('ada')) ((x = tx), (y = ty), (r = 0), k.classList.add('ada'));
     if (!jalan) jalan = requestAnimationFrame(maju);
