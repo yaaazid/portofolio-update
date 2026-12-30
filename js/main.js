@@ -248,6 +248,8 @@ const frame = (nw, force) => {
       const d = i - u,
         ed = (Math.sign(d) * Math.max(0, Math.abs(d) - 0.24)) / 0.76,
         o = d < 0 ? 1 - ss(0.1, 0.62, -ed) : ss(1.7, 0.2, ed);
+      if (o < 0.01 && e._jauh && !force) return; // out of sight and already put away
+      e._jauh = o < 0.01;
       e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)`;
       // every laptop opens its lid as it arrives
       const bk = i ? (calm ? 1 : ss(1.05, 0.22, ed)) : lid;
@@ -378,13 +380,18 @@ addEventListener('resize', () => {
 document.addEventListener('visibilitychange', () => {
   segar();
 });
-const mulai = () => {
+const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Builds the page behind the opening screen, in pieces, while the pictures are still on their way. */
+const rakit = async () => {
   pakai();
   bangun();
   layout();
+  await Promise.race([document.fonts.load('750 100px Inter').catch(() => {}), tunggu(1600)]);
   hrf = [kataK(t('obvious', 'mudah'))];
   layout();
   pasM();
+  $('#home').getAnimations({ subtree: true }).forEach((a) => a.pause()); // the entrance waits for mulai()
+  await tunggu(0);
   try {
     BG = latar();
   } catch (e) {
@@ -397,19 +404,31 @@ const mulai = () => {
   if (matchMedia('(hover:hover)').matches) kaca(krK, { tepi: 40, kuat: 40, blur: 0, jen: 1.2, pelangi: 0.1 });
   $$('h2').forEach((h) => io.observe(h));
   io.observe($('#gnt'));
+  await tunggu(0);
+  frame(performance.now(), true); // the first picture is the slowest one, so it is drawn out of sight
+};
+const mulai = () => {
   if (!calm) {
     muncul(['h1 .a'], 0, 30);
     muncul(['h1 .c', '.baw'], 0, 30);
+    $('#home')
+      .getAnimations({ subtree: true })
+      .forEach((a) => {
+        a.currentTime = 0;
+        a.play();
+      });
   }
   pembuka();
   requestAnimationFrame(loop);
 };
-/* the opening screen leaves when the letters can be drawn in the right font and the screens around them are decoded */
-const siapA = Promise.all([document.fonts.load('750 100px Inter'), ...$$('#apung img')
+/* the opening screen leaves when the page is built and the screens around the headline are decoded */
+const gambarA = Promise.all(
+  $$('#apung img')
     .filter((e) => e.offsetParent) // the tablet or the phone picture, whichever this screen shows
-    .map((e) => ((e.loading = 'eager'), e.decode().catch(() => {})))]);
-Promise.all([Promise.race([siapA, new Promise((r) => setTimeout(r, 1600))]), new Promise((r) => setTimeout(r, calm ? 0 : MUAT - performance.now()))])
-  .catch(() => {})
+    .map((e) => ((e.loading = 'eager'), e.decode().catch(() => {}))),
+);
+Promise.all([rakit(), Promise.race([gambarA, tunggu(1600)]), tunggu(calm ? 0 : MUAT - performance.now())])
+  .catch((e) => console.warn(e))
   .then(() => {
     mulai();
     requestAnimationFrame(() => requestAnimationFrame(lepasMuat));

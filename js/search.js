@@ -1,7 +1,7 @@
 /* Search (Ctrl or Cmd + K) */
 const yS = (k) =>
     box[k][0] +
-    ({ work: hpL() ? 0 : H * 0.2, journey: H * 0.05, teach: 2, cert: hpL() || $('#cert').classList.contains('dft') ? 0 : H * 0.35, stack: H * 0.8 }[
+    ({ work: hpL() ? 0 : H * 0.2, journey: H * 0.05, teach: 2, cert: hpL() || $('#cert').classList.contains('dft') ? 0 : H * 0.35, stack: Math.min(H * 0.8, (box.stack[1] - H) * 0.62) }[
       k
     ] || 0),
   yW = (i) => box.work[0] + ((i + 0.42) / WORK.length) * (box.work[1] - H),

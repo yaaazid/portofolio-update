@@ -416,10 +416,6 @@
 #tx::placeholder {
   color: var(--fg2);
 }
-.gelap #cg .tbl.isi {
-  background: #fff;
-  color: #111a33;
-}
 #cg ul {
   width: 100%;
   margin-bottom: auto;

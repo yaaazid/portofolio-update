@@ -153,20 +153,13 @@ const hurufKaca = (wadah, teks, O) => {
       const R = Math.max(3, (fs * 0.036) | 0),
         T = kab(al, R),
         T2 = kab(al, Math.max(2, (R / 3) | 0)),
-        m = x.createImageData(a, b),
         s = x.createImageData(a, b);
       for (let j = 1; j < b - 1; j++)
         for (let i = 1; i < a - 1; i++) {
           const o = j * a + i,
-            gx = (T[o + 1] - T[o - 1]) * R,
-            gy = (T[o + a] - T[o - a]) * R,
             hx1 = (T2[o + 1] - T2[o - 1]) * R * 0.5,
             hy1 = (T2[o + a] - T2[o - a]) * R * 0.5,
             p = o * 4;
-          m.data[p] = 128 + cl(gx * 1.15, -1, 1) * 127;
-          m.data[p + 1] = 128 + cl(gy * 1.15, -1, 1) * 127;
-          m.data[p + 2] = 128;
-          m.data[p + 3] = 255;
           const nx = -hx1 * 2.4,
             ny = -hy1 * 2.4,
             l = Math.hypot(nx, ny, 1),
@@ -177,19 +170,33 @@ const hurufKaca = (wadah, teks, O) => {
           s.data[p] = s.data[p + 1] = s.data[p + 2] = 255;
           s.data[p + 3] = 255 * cl(sp - dk);
         }
-      x.putImageData(m, 0, 0);
-      const um = k.toDataURL();
       x.putImageData(s, 0, 0);
       const us = k.toDataURL(),
         [by, kc] = e.children;
       by.style.backgroundImage = `url(${mask})`;
       kc.style.webkitMaskImage = kc.style.maskImage = `url(${mask})`;
       kc.firstChild.style.backgroundImage = `url(${us})`;
-      if (CHR) {
-        g.innerHTML = saring(id, w, h, um, O.k, 1.2, 0.09);
+      if (!CHR) return;
+      kc._f = '';
+      // bends what is behind the letter; only Full shows it, so the other settings leave it unmade
+      kc._bias = () => {
+        kc._bias = null;
+        const m = x.createImageData(a, b);
+        for (let j = 1; j < b - 1; j++)
+          for (let i = 1; i < a - 1; i++) {
+            const o = j * a + i,
+              p = o * 4;
+            m.data[p] = 128 + cl((T[o + 1] - T[o - 1]) * R * 1.15, -1, 1) * 127;
+            m.data[p + 1] = 128 + cl((T[o + a] - T[o - a]) * R * 1.15, -1, 1) * 127;
+            m.data[p + 2] = 128;
+            m.data[p + 3] = 255;
+          }
+        x.putImageData(m, 0, 0);
+        g.innerHTML = saring(id, w, h, k.toDataURL(), O.k, 1.2, 0.09);
         kc._f = `url(#${id}) saturate(1.45) brightness(1.13)`;
-        if (!hemat) kc.style.backdropFilter = kc._f;
-      }
+        kc.style.backdropFilter = kc._f;
+      };
+      if (S.fx == 'full') kc._bias();
     };
   KC.push(e.lastElementChild);
   bikin();

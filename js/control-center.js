@@ -92,6 +92,7 @@ const pakai = () => {
     hemat = S.fx == 'lite';
     document.body.classList.toggle('ringan', hemat);
     document.body.classList.toggle('awal', S.fx == 'mid'); // Balanced: the first screen is as light as Lite
+    if (S.fx == 'full') KC.forEach((e) => e._bias?.());
     KC.forEach((e) => (e.style.backdropFilter = hemat || !e._f ? '' : e._f));
     segar();
   },

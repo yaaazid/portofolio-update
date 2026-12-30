@@ -6,7 +6,7 @@ const G0 = 2024 * 12 + 8,
     [[['Student at IDN Boarding School', 'Siswa IDN Boarding School'], '#565a68', 0, GN, () => ke(yS('exp')), 4, 'awal']],
     [
       [
-        ['IT Trainer', 'IT Trainer'],
+        ['Volunteer IT Trainer', 'Relawan IT Trainer'],
         '#1f9d5b',
         bln(2024, 9),
         bln(2025, 6),

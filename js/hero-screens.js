@@ -27,7 +27,7 @@ const hpnya = (k) => k != 'escape' && WORK[kary(k)].m;
 $('#apung').innerHTML = APG[0]
   .map(
     (a) =>
-      `<button type="button" class="mly${hpnya(a[5]) ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><i class="pbk"></i><i class="pad"><img src="img/t/${a[5]}.webp" alt="" fetchpriority="high"></i>${hpnya(a[5]) ? ipon(WORK[kary(a[5])], 'hro') : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
+      `<button type="button" class="mly${hpnya(a[5]) ? ' ada' : ''}" data-pj="${kary(a[5])}" aria-label="${WORK[kary(a[5])].n}"><i class="pbk"></i><i class="pad"><img src="img/t/${a[5]}.webp" alt=""${hpnya(a[5]) ? ' loading="lazy"' : ''}></i>${hpnya(a[5]) ? ipon(WORK[kary(a[5])], 'hro') : ''}<span>${WORK[kary(a[5])].n}</span></button>`,
   )
   .join('');
 const mly = $$('.mly');

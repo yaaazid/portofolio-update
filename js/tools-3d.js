@@ -175,6 +175,8 @@ const balok = () => {
     h0 = 0,
     cx = 0,
     cy = 0,
+    cyA = 0, // the middle while the address bar shows
+    bilah = 0, // height of that bar where the page can grow under it
     u = 100, // pixels per unit
     D = 16,
     lx = 1, // how wide and how tall the cloud settles
@@ -191,6 +193,15 @@ const balok = () => {
     bunyi = 0,
     siap = false,
     gl = null;
+  const layarK = () => {
+    // the smallest height of the screen, with every bar of the browser showing
+    const e = document.createElement('i');
+    e.style.cssText = 'position:fixed;top:0;visibility:hidden;height:100svh';
+    document.body.append(e);
+    const t = e.offsetHeight;
+    e.remove();
+    return t || H;
+  };
   const ukur = () => {
     w0 = cv.clientWidth;
     h0 = cv.clientHeight;
@@ -198,14 +209,15 @@ const balok = () => {
     const k = $('#ki').getBoundingClientRect(),
       pr = $('#papan').getBoundingClientRect(),
       sisi = k.right - pr.left < w0 * 0.72, // card beside the blocks, otherwise below them
-      a = sisi ? k.right - pr.left : 0,
-      t0 = sisi ? 60 : 78,
-      b = sisi ? h0 - (h0 > 560 ? 104 : 16) : Math.min($('#ki').offsetTop - (W <= 760 ? 60 : 0), k.top - pr.top), // 60: room for the address bar
+      a = sisi ? k.right - pr.left : 0;
+    bilah = sisi ? 0 : Math.max(0, h0 - layarK());
+    const t0 = sisi ? 60 : h0 > 620 ? 98 : 80, // clear of the round buttons in the corners
+      b = sisi ? h0 - (h0 > 560 ? 104 : 16) : $('#ki').offsetTop - bilah,
       lw = w0 - a,
       th = b - t0,
       rs = cl(lw / th, 0.8, 2.1); // the cloud takes the shape of its room
     cx = a + lw / 2;
-    cy = t0 + th / 2;
+    cy = cyA = t0 + th / 2;
     u = Math.min(lw / (6.9 * Math.sqrt(rs) + 0.5), th / (6.9 / Math.sqrt(rs) + 0.4), 150);
     bx = lw / 2 / u;
     by = th / 2 / u;
@@ -351,6 +363,11 @@ const balok = () => {
       }
       if (!siap || cv.clientWidth !== w0 || cv.clientHeight !== h0) ukur();
       if (!siap) return;
+      const ct = cyA + cl(H - h0 + bilah, 0, bilah) / 2;
+      if (Math.abs(ct - cy) > 0.3) {
+        cy += (ct - cy) * (1 - Math.exp(-dt * 7));
+        cam.setViewOffset(w0, h0, w0 / 2 - cx, h0 / 2 - cy, w0, h0);
+      }
       sG = s;
       jam2 += dt;
       if (calm) for (let i = 0; i < 240; i++) langkah(1 / 90); // no motion wanted: straight to rest
