@@ -493,3 +493,8 @@ main {
 #shi .glr {
   padding-bottom: 18px;
 }
+@media (max-width: 345px) {
+  #bt b.gd {
+    font-size: 36px;
+  }
+}
