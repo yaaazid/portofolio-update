@@ -325,11 +325,4 @@ main .tbl.isi {
     inset: 6px;
     border-radius: 13px;
   }
-  #dock {
-    transform-origin: 50% 100%;
-    transition: scale 0.5s var(--pg);
-  }
-  #dock.kecil {
-    scale: 0.82;
-  }
 }

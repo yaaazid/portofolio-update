@@ -275,6 +275,22 @@ const APPS = [
     'lyric', // its own preview, because it has no entry in WORK
   ],
 ];
+// what the app list opens in a sheet: every project, plus the one that is not in Selected work
+const PJ = [
+  ...WORK,
+  {
+    n: 'Lyric Visualizer',
+    t: ['Web app', 'Aplikasi web'],
+    d: [
+      'Play a song on Spotify and the screen shows its lyrics word by word, in time with the music. There are 11 animated designs, and a demo that needs no login.',
+      'Putar lagu di Spotify, lalu layar menampilkan liriknya kata per kata, pas dengan musiknya. Ada 11 desain animasi, dan demo yang bisa dicoba tanpa login.',
+    ],
+    s: [],
+    i: 'lyric',
+    m: 1,
+    l: [[['Open it', 'Buka'], PG + 'lyric-visualizer/']],
+  },
+];
 // Set to true to show the classroom photos again (Teaching, the SMAN 8 sheet and the photo gallery)
 const CLASS_PHOTOS = false;
 const TEACH = [

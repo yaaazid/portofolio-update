@@ -209,14 +209,14 @@ const bangun = () => {
   seg(
     $('#fc'),
     [
-      ['ring', t('Ring', 'Cincin')],
+      ['ring', hpL() ? t('Cards', 'Kartu') : t('Ring', 'Cincin')],
       ['list', t('List', 'Daftar')],
     ],
     $('#cert').classList.contains('dft') ? 'list' : 'ring',
     (v) => {
       $('#cert').classList.toggle('dft', v == 'list');
       layout();
-      ke(box.cert[0] + (v == 'list' ? 0 : H * 0.3), 0);
+      ke(box.cert[0] + (v == 'list' || hpL() ? 0 : H * 0.3), 0);
       segar();
     },
     'View',
@@ -274,6 +274,7 @@ const bangun = () => {
       `<button type="button" class="ct" data-ce="${i}" style="--c:${c[4]}"><b>${c[0]}</b><h3>${c[1]}</h3><small>${c[2]}<br>${sah(c[3])}</small></button>`,
   ).join('');
   ct = $$('.ct');
+  sfTeks();
   $('#cl').innerHTML = CERT.map(
     (c, i) =>
       `<li><button type="button" data-ce="${i}"><i style="--c:${c[4]}"></i><span><b>${c[1]}</b><small>${c[0]}</small></span><small>${sah(c[3])}</small></button></li>`,

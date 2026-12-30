@@ -1,0 +1,181 @@
+/* Phones: certificates as passes you swipe */
+#sfj {
+  display: none;
+}
+@media (max-width: 760px) {
+  #cert:not(.dft) {
+    height: auto;
+  }
+  #cert:not(.dft) .pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding: calc(72px + env(safe-area-inset-top, 0px)) 0 40px;
+  }
+  #cert:not(.dft) .kpl {
+    position: static;
+    margin: 0 20px 14px;
+  }
+  #cr {
+    display: none;
+  }
+  #cert:not(.dft) #sfj {
+    display: block;
+    --kw: min(100vw - 72px, 340px);
+    --sh: clamp(160px, 100svh - 505px, 300px);
+  }
+  #sft {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0 calc((100% - var(--kw)) / 2) 16px;
+    list-style: none;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  #sft::-webkit-scrollbar {
+    display: none;
+  }
+  .sf {
+    flex: none;
+    width: var(--kw);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .sf > button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 30px;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--fg);
+    background: #fff;
+    box-shadow: 0 6px 14px #0b163a24;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gelap .sf > button {
+    background: #1c1f2c;
+    box-shadow:
+      inset 0 0 0 1px #ffffff1f,
+      0 6px 14px #0005;
+  }
+  .sfa {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: var(--sh);
+    padding-top: 26px;
+    overflow: hidden;
+    color: #14161f;
+    background:
+      radial-gradient(70% 70% at 50% 58%, #ffffff80, #fff0),
+      linear-gradient(165deg, color-mix(in srgb, var(--c) 42%, #fff), color-mix(in srgb, var(--c) 88%, #fff));
+  }
+  .sfb {
+    position: absolute;
+    inset: 16px 20px auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+  }
+  .sfb b {
+    font-weight: 650;
+  }
+  .sfm {
+    display: block;
+    width: calc(var(--sh) * 0.62);
+    height: calc(var(--sh) * 0.62);
+  }
+  .sfm svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 6px 9px color-mix(in srgb, var(--c) 55%, #0007));
+  }
+  .sfm path {
+    fill: #fff;
+  }
+  .sfm circle {
+    fill: color-mix(in srgb, var(--c) 86%, #000);
+  }
+  .sfm .ctg {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sfg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, #fff0 38%, #ffffff8c 50%, #fff0 62%) var(--kl, 50%) 0/300% 100% no-repeat;
+    opacity: 0.55;
+  }
+  .ringan .sfg {
+    display: none;
+  }
+  .sfx {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 20px;
+  }
+  .sfx strong {
+    font-size: 23px;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    min-height: 2.28em;
+    margin-bottom: 13px;
+  }
+  .sfd {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed color-mix(in srgb, var(--fg) 26%, #0000);
+    font-size: 14.5px;
+    font-weight: 550;
+    line-height: 1.35;
+  }
+  .sfd small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--fg2);
+  }
+  /* one colour bar per certificate: shows where you are, tap to jump */
+  #sfn {
+    display: flex;
+    justify-content: center;
+    width: min(100% - 40px, 360px);
+    margin: 0 auto;
+  }
+  #sfn button {
+    flex: 1;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    display: grid;
+    place-items: center;
+    background: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #sfn i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--c) 86%, #000);
+  }
+}

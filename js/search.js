@@ -1,7 +1,7 @@
 /* Search (Ctrl or Cmd + K) */
 const yS = (k) =>
     box[k][0] +
-    ({ work: hpL() ? 0 : H * 0.2, journey: H * 0.05, teach: 2, cert: $('#cert').classList.contains('dft') ? 0 : H * 0.35, stack: H * 0.8 }[
+    ({ work: hpL() ? 0 : H * 0.2, journey: H * 0.05, teach: 2, cert: hpL() || $('#cert').classList.contains('dft') ? 0 : H * 0.35, stack: H * 0.8 }[
       k
     ] || 0),
   yW = (i) => box.work[0] + ((i + 0.42) / WORK.length) * (box.work[1] - H),
@@ -12,7 +12,7 @@ const indeks = () => {
   IDX = [
     ...SE.map((k) => [l(NS[k]), t('Section', 'Bagian'), () => ke(yS(k))]),
     ...WORK.map((w, i) => [w.n, t('Project', 'Proyek'), () => lembar(WORK, i, rPj)]),
-    ...APPS.slice(WORK.length).map((a) => [a[0], t('App', 'Aplikasi'), () => buka(a[5])]),
+    ...PJ.slice(WORK.length).map((a, i) => [a.n, t('App', 'Aplikasi'), () => lembar(PJ, WORK.length + i, rPj)]),
     ...TEACH.map((s, i) => [s.n, t('Teaching', 'Mengajar'), () => lembar(TEACH, i, rTc)]),
     ...KEYS.map((k, i) => [
       k[0],

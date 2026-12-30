@@ -288,8 +288,7 @@ hm.onclose = () => !sh.open && len?.start();
 
 /* ---------- choreography: one family of moves, tied to the scroll position ---------- */
 const RE = ['#apk', '#gnt', '#exl', '#cg>:first-child', '#cg>:last-child'].map((q) => ({ e: $(q), y: 0, p: -1 })),
-  PIN = ['work', 'teach', 'stack', 'cert'].map((s) => ({ s, e: $(`#${s} .pin`), x: 0 })),
-  dokS = { y: 0, k: false };
+  PIN = ['work', 'teach', 'stack', 'cert'].map((s) => ({ s, e: $(`#${s} .pin`), x: 0 }));
 let ombak = false,
   fotoY = null;
 /** Resting positions, measured without the tilt. Called after every layout. */
@@ -300,21 +299,7 @@ const ukurK = () =>
     r.y = y;
     r.p = -1;
   });
-/** Phones: the tab bar gets out of the way on the way down and returns on the way up. */
-const dokF = () => {
-  if (W <= 760) {
-    const d = Y - dokS.y;
-    if (Math.abs(d) > 60 || Y < H * 0.3) {
-      const k = d > 0 && Y > H * 0.5;
-      if (k !== dokS.k) dk.classList.toggle('kecil', (dokS.k = k));
-      dokS.y = Y;
-    }
-    const g = dokS.k && Y > box.work[0] - H * 0.3 && Y < box.work[0] + box.work[1] - H * 0.55;
-    if (g !== dokS.g) dk.classList.toggle('minggir', (dokS.g = g));
-  } else if (dokS.k) (dk.classList.remove('kecil', 'minggir'), (dokS.k = dokS.g = false));
-};
 const koreo = () => {
-  dokF();
   if (calm) return;
   // panels lie back and stand up as they come in
   for (const r of RE) {
@@ -326,7 +311,7 @@ const koreo = () => {
   }
   // a pinned section steps back while the next one slides over it
   for (const q of PIN) {
-    const x = (q.s == 'cert' && $('#cert').classList.contains('dft')) || (q.s == 'work' && W <= 760) ? 0 : cl((Y - box[q.s][0] - box[q.s][1] + H) / H);
+    const x = (q.s == 'cert' && $('#cert').classList.contains('dft')) || (/work|cert/.test(q.s) && W <= 760) ? 0 : cl((Y - box[q.s][0] - box[q.s][1] + H) / H);
     if (x === q.x) continue;
     q.x = x;
     q.e.style.transform = x ? `scale(${1 - 0.1 * x})` : '';

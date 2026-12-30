@@ -345,7 +345,8 @@ const frame = (nw, force) => {
   }
   $('#gl').style.visibility = inJ ? '' : 'hidden';
   // certificates
-  if (!$('#cert').classList.contains('dft') && Y > box.cert[0] - H && Y < box.cert[0] + box.cert[1]) {
+  if (hpL()) sfF();
+  else if (!$('#cert').classList.contains('dft') && Y > box.cert[0] - H && Y < box.cert[0] + box.cert[1]) {
     const e = prog('cert'),
       N = CERT.length,
       u = singgah(e * (N - 1) + cp),

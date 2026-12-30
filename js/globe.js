@@ -480,7 +480,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
     v1.project(c);
     const x = ((v1.x + 1) * W) / 2,
       y = ((1 - v1.y) * H) / 2,
-      on = dpn && o > 0.02 && y > 60 && y < H - 60 && x > (W > 760 && W > H ? 330 : 30) && x < W - 30;
+      on = dpn && o > 0.02 && y > 60 && y < H - 60 && x > (W > 760 && W > H ? 330 : 30) && x < W - 30 && !(W <= 760 && y < 165 && x > W * 0.3); // phones: not under the distance box
     e.style.opacity = on ? o : 0;
     e.style.visibility = on ? '' : 'hidden';
     if (!on) return;
@@ -565,6 +565,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
         const s =
           Math.min(ud ? 0.09 : 0.05, (ud ? 0.014 : 0.022) + JR[i + 1] * (ud ? 0.5 : 0.28)) *
           cl(dkt * 1.45, 0.6, 1.5) *
+          (wd ? 1 : 0.55) * // smaller on phones, where the map itself is small
           ss(0, 0.07, k) *
           ss(1, 0.93, k);
         pl.scale.setScalar(Math.max(0.0001, s));

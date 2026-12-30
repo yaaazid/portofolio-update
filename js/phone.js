@@ -41,14 +41,14 @@ addEventListener('keydown', (e) => {
   );
 }
 
-/* ---------- Home Screen icons open the sheet, the ones without a sheet open their site ---------- */
+/* ---------- Home Screen icons open the sheet ---------- */
 $('#apk').addEventListener('click', (e) => {
   const a = e.target.closest('a'),
     i = a && APPS.findIndex((q) => q[0] == a.closest('li').dataset.k);
-  if (!a || !hpL() || i >= WORK.length) return;
+  if (!a || !hpL() || i < 0) return;
   e.preventDefault();
   asal = a.closest('li').querySelector('.ap');
-  lembar(WORK, i, rPj);
+  lembar(PJ, i, rPj);
 });
 
 /* ---------- sheet: pull the bar down to close ---------- */

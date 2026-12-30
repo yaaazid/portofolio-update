@@ -349,6 +349,21 @@
     height: 47svh;
     scroll-snap-align: start;
   }
+  /* a project without a phone shot: the laptop alone, centred and as wide as the text */
+  .glr .dt:only-child {
+    width: 100%;
+    margin: 0 auto;
+    padding: 6px 2% 0;
+  }
+}
+/* short phones: the button of the sheet stays in view */
+@media (max-width: 760px) and (max-height: 700px) {
+  .glr .ipn {
+    height: 38svh;
+  }
+  .glr .dt:only-child {
+    width: 90%;
+  }
 }
 @media (max-height: 500px) and (min-width: 561px) {
   .glr .ipn {
