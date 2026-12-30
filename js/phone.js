@@ -1,5 +1,4 @@
 /* Phone behaviour (sheet that can be pulled down, swipe between projects, Home Screen icons) and the project ruler */
-const hpL = () => W <= 760;
 document.body.insertAdjacentHTML('beforeend', '<div id="atasan" aria-hidden="true"></div>');
 
 /* ---------- moving between projects ---------- */
@@ -7,7 +6,7 @@ const yPj = (i) => box.work[0] + ((i + 0.42) / WORK.length) * (box.work[1] - H),
   keW = (d) => {
     const i = wa + d;
     if (i < 0 || i >= WORK.length) return false;
-    ke(yPj(i));
+    hpL() ? kpKe(i) : ke(yPj(i));
     return true;
   };
 $('#work .pin').insertAdjacentHTML(
@@ -27,12 +26,14 @@ addEventListener('keydown', (e) => {
   let x = 0,
     y = 0;
   const s = $('#work .pin');
+  // (tablets; on phones the cards scroll by themselves)
   s.addEventListener('touchstart', (e) => ((x = e.touches[0].clientX), (y = e.touches[0].clientY)), { passive: true });
   s.addEventListener(
     'touchend',
     (e) => {
       const dx = e.changedTouches[0].clientX - x,
         dy = e.changedTouches[0].clientY - y;
+      if (hpL()) return;
       // waits a moment: the smooth scroller drops any jump started before it has handled the same touch
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) setTimeout(() => keW(dx < 0 ? 1 : -1) && getar(8), 40);
     },

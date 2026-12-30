@@ -60,8 +60,8 @@ let asal = null;
 addEventListener(
   'click',
   (e) => {
-    const b = e.target.closest?.('.jdl,.mly,.ps,.ct,#ft,#gr button,#wl [data-pj],#cl button,[data-cv]');
-    if (b && !sh.open) asal = b.closest('#wl') ? jd[wa] : b;
+    const b = e.target.closest?.('.jdl,.mly,.ps,.ct,#ft,#gr button,#wl [data-pj],.kp [data-pj],#cl button,[data-cv]');
+    if (b && !sh.open) asal = b.closest('#wl') ? jd[wa] : b.closest('.kp')?.querySelector('.ipn,.kpl2') || b;
     else if (!sh.open) asal = null;
   },
   true,
@@ -300,7 +300,21 @@ const ukurK = () =>
     r.y = y;
     r.p = -1;
   });
+/** Phones: the tab bar gets out of the way on the way down and returns on the way up. */
+const dokF = () => {
+  if (W <= 760) {
+    const d = Y - dokS.y;
+    if (Math.abs(d) > 60 || Y < H * 0.3) {
+      const k = d > 0 && Y > H * 0.5;
+      if (k !== dokS.k) dk.classList.toggle('kecil', (dokS.k = k));
+      dokS.y = Y;
+    }
+    const g = dokS.k && Y > box.work[0] - H * 0.3 && Y < box.work[0] + box.work[1] - H * 0.55;
+    if (g !== dokS.g) dk.classList.toggle('minggir', (dokS.g = g));
+  } else if (dokS.k) (dk.classList.remove('kecil', 'minggir'), (dokS.k = dokS.g = false));
+};
 const koreo = () => {
+  dokF();
   if (calm) return;
   // panels lie back and stand up as they come in
   for (const r of RE) {
@@ -312,7 +326,7 @@ const koreo = () => {
   }
   // a pinned section steps back while the next one slides over it
   for (const q of PIN) {
-    const x = q.s == 'cert' && $('#cert').classList.contains('dft') ? 0 : cl((Y - box[q.s][0] - box[q.s][1] + H) / H);
+    const x = (q.s == 'cert' && $('#cert').classList.contains('dft')) || (q.s == 'work' && W <= 760) ? 0 : cl((Y - box[q.s][0] - box[q.s][1] + H) / H);
     if (x === q.x) continue;
     q.x = x;
     q.e.style.transform = x ? `scale(${1 - 0.1 * x})` : '';
@@ -329,15 +343,6 @@ const koreo = () => {
     ombak = true;
     if (A3) A3.dorong(6);
   }
-  // phones: the tab bar gets out of the way on the way down and returns on the way up
-  if (W <= 760) {
-    const d = Y - dokS.y;
-    if (Math.abs(d) > 60 || Y < H * 0.3) {
-      const k = d > 0 && Y > H * 0.5;
-      if (k !== dokS.k) dk.classList.toggle('kecil', (dokS.k = k));
-      dokS.y = Y;
-    }
-  } else if (dokS.k) (dk.classList.remove('kecil'), (dokS.k = false));
 };
 /** The lid of the first screen: 0 closed, 1 open. */
 const tutupL = () => (calm ? 1 : ss(box.work[0] - H * 0.78, box.work[0] + H * 0.12, Y));

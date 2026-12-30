@@ -224,6 +224,7 @@ const bangun = () => {
   tA();
   tK();
   if (wa >= 0) tW(wa, 1);
+  kpTeks();
   if (ja >= 0) tJ(ja, 1);
   $('#dmp').innerHTML = TEACH.map(
     (s, i) =>

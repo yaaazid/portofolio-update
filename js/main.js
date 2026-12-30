@@ -173,7 +173,7 @@ const frame = (nw, force) => {
         : tulis(l(NS[sec]), Math.round(pt * 100) + '%');
   // wallpaper: only redrawn when colour, scroll or style changed
   const pw = prog('work'),
-    wi = Math.min(WORK.length - 1, (pw * WORK.length) | 0);
+    wi = hpL() ? kpI : Math.min(WORK.length - 1, (pw * WORK.length) | 0);
   if (sec == 'work' || wa < 0) tW(wi);
   const tg = sec == 'work' ? WORK[wi][gelapS ? 'p' : 'pl'] : PAL[sec],
     kf = force ? 1 : 1 - Math.exp(-dt * 4.5);
@@ -247,7 +247,8 @@ const frame = (nw, force) => {
     });
   }
   // work
-  if (Y > box.work[0] - H && Y < box.work[0] + box.work[1]) {
+  if (hpL()) kpF();
+  else if (Y > box.work[0] - H && Y < box.work[0] + box.work[1]) {
     const u = pw * WORK.length - 0.42,
       wd = W > 760,
       lid = tutupL();
