@@ -37,7 +37,7 @@ const isiS = () => {
   };
 $('#sl1').onclick = () => gsr(-1);
 $('#sr1').onclick = () => gsr(1);
-sh.onclose = () => len?.start();
+sh.onclose = () => !sp.open && len?.start();
 sh.onkeydown = (e) => {
   if (e.key == 'ArrowLeft') gsr(-1);
   if (e.key == 'ArrowRight') gsr(1);

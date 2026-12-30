@@ -17,8 +17,6 @@ let Y = scrollY,
   cpV = 0,
   col = null,
   slow = 0.016,
-  lam = 0.016,
-  berat = 0,
   bgL = 0,
   gelap = null,
   bgT = 0,
@@ -388,17 +386,6 @@ const frame = (nw, force) => {
       c.style.pointerEvents = ca > 0.3 ? '' : 'none';
     });
   }
-  lam = mix(lam, Math.min(raw, 0.1), 0.03);
-  // slow for 2.5 s in a row, and the visitor has not picked a level: drop to Lite once
-  berat = clk > 6 && lam > 0.036 && !document.hidden ? berat + dt : 0;
-  if (berat > 2.5 && S.fx == 'mid' && !S.fxm) {
-    berat = 0;
-    S.fx = 'lite';
-    simpan();
-    pakai();
-    tCC();
-    kabar(l(FX[S.fx]), t('effects, to stay smooth', 'efek, biar tetap lancar'));
-  }
 };
 const loop = (n) => {
   len?.raf(n);
@@ -421,7 +408,6 @@ addEventListener('resize', () => {
   }, 60);
 });
 document.addEventListener('visibilitychange', () => {
-  lam = 0.016;
   segar();
 });
 $('#ilj').onclick = () => {

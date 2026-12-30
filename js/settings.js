@@ -26,7 +26,7 @@ try {
   S = { ...DEF, ...JSON.parse(localStorage.getItem('ydt-os') || '{}') };
 } catch {}
 if (!ACC[S.acc]) S.acc = 'blue';
-if (S.fx == 'full') S.fxm = 1; // fxm: the visitor picked the effect level, so it is never lowered automatically
+if (!S.fxm && S.fx == 'lite') S.fx = 'mid'; // everyone starts on Balanced, fxm: the visitor picked the level themselves
 const simpan = () => {
     try {
       localStorage.setItem('ydt-os', JSON.stringify(S));
@@ -39,7 +39,8 @@ const simpan = () => {
   ang = (n) => n.toLocaleString(ID() ? 'id-ID' : 'en-US');
 let len = null;
 try {
-  if (!calm) len = new Lenis({ lerp: 0.13 });
+  // boxes with their own scroll keep the wheel and the finger, the page behind them does not move
+  if (!calm) len = new Lenis({ lerp: 0.13, prevent: (e) => /^(shi|su|cc|tmo)$/.test(e.id) && e.scrollHeight > e.clientHeight + 1 });
 } catch {}
 const ke = (y, h = 1) => {
   if (h && putarR) rute(false); // going somewhere else stops the route player
