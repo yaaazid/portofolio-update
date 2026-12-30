@@ -462,7 +462,7 @@ const NEG = {
     Macau: 'Makau',
   },
   NAIK = { plane: 'pesawat', bus: 'bus', train: 'kereta' };
-// schools, newest first: [level, name, what, logo in img/s/]
+// schools, newest first: [level, name, what, logo in img/s/, 1 while still studying there]
 const EDU = [
   [
     ['Vocational school, since 2024', 'SMK, sejak 2024'],
@@ -472,6 +472,7 @@ const EDU = [
       'Program kejuruan software engineering, pengembangan web dan aplikasi.',
     ],
     'idn',
+    1,
   ],
   [
     ['Junior high school', 'SMP'],
