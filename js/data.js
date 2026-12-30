@@ -497,10 +497,10 @@ const EXP = [
   ],
   [
     ['Since 2024', 'Sejak 2024'],
-    ['Software engineering student', 'Siswa Software Engineering'],
+    ['Student at IDN Boarding School', 'Siswa IDN Boarding School'],
     [
-      'Vocational program in web and application development at IDN Boarding School.',
-      'Program kejuruan pengembangan web dan aplikasi di IDN Boarding School.',
+      'Vocational program in software engineering, web and application development.',
+      'Program kejuruan software engineering, pengembangan web dan aplikasi.',
     ],
   ],
 ];
