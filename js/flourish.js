@@ -315,13 +315,6 @@ const tutupL = () => (calm ? 1 : ss(box.work[0] - H * 0.78, box.work[0] + H * 0.
 const pembuka = () => {
   if (calm) return;
   const o = (d, t = 900) => ({ duration: t, delay: d, fill: 'backwards', easing: 'cubic-bezier(.2,1,.25,1)' });
-  dk.animate(
-    [
-      { opacity: 0, transform: 'translateY(90px)' },
-      { opacity: 1, transform: 'none' },
-    ],
-    o(420, 1000),
-  );
   $$('#nama,#kanan button').forEach((e, i) =>
     e.animate(
       [

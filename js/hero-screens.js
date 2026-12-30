@@ -58,7 +58,7 @@ const apung = (p) =>
     if (!a) return;
     const k = calm ? 0 : ss(0, 0.75, p),
       ki = a[0] < 25 ? -1 : a[0] > 45 ? 1 : 0,
-      b = calm ? 0 : Math.sin(clk * 0.8 + i * 1.7) * 7;
+      b = calm || S.fx != 'full' ? 0 : Math.sin(clk * 0.8 + i * 1.7) * 7; // they only float on Full, otherwise they rest in the middle
     e.style.transform = `translate3d(${-mx * 26 * a[4] + ki * k * W * 0.22}px,${-my * 18 * a[4] + b - k * H * (0.1 + a[4] * 0.2)}px,${k * 420 * a[4]}px) rotateZ(${a[3] * (1 + k)}deg) rotateY(${mx * 9 - ki * 14}deg) rotateX(${-my * 7}deg)`;
     const o = 1 - ss(0.3, 0.8, p);
     e.style.setProperty('--op', o);

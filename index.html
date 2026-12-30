@@ -26,7 +26,8 @@
       } catch (e) {}
     </script>
     <style>
-      /* the opening screen: same colours as the wallpaper behind it, gone once the first screen is ready */
+      /* The opening screen: the dock icons circle a glossy ball in real 3D, then fly down and become the dock (js/opening.js).
+         Only transforms and opacity move, so it stays smooth while the scripts load. */
       #muat {
         position: fixed;
         inset: 0;
@@ -34,49 +35,130 @@
         display: grid;
         place-content: center;
         justify-items: center;
-        gap: 18px;
-        font: 600 19px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        letter-spacing: -0.02em;
         color: #1d1d1f;
+        font: 600 17px/26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        letter-spacing: -0.015em;
+      }
+      #muat::before {
+        content: '';
+        position: absolute;
+        inset: 0;
         background: linear-gradient(150deg, #e8f0fd, #dee9fd 52%, #bfd5fb);
-        animation: muatH 0.4s 9s forwards; /* never in the way for long, even if a script fails */
       }
       .mg #muat {
         color: #f5f5f7;
+      }
+      .mg #muat::before {
         background: linear-gradient(150deg, #0c2a5c, #08132a 50%, #091c40);
       }
-      #muat > * {
-        opacity: 0;
-        animation: muatM 0.35s 0.2s forwards; /* a quick load never shows it */
+      #muat {
+        animation: muatH 0.4s 9s forwards; /* never in the way for long, even if a script fails */
       }
-      #muat i {
-        width: 132px;
-        height: 4px;
-        border-radius: 4px;
-        overflow: hidden;
-        background: rgb(127 140 170 / 0.32);
+      .mo {
+        --r: 118px;
+        position: relative;
+        width: 300px;
+        height: 200px;
+        perspective: 760px;
+        animation: moM 0.7s 0.06s cubic-bezier(0.2, 1.25, 0.35, 1) backwards;
       }
-      #muat i::before {
+      .mo > div,
+      .mo > div > div {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform-style: preserve-3d;
+      }
+      .mo > div {
+        transform: rotateX(-20deg);
+      }
+      .mo > div > div {
+        animation: moP 7s linear infinite;
+      }
+      .mo b {
+        position: absolute;
+        transform-style: preserve-3d;
+        transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--r));
+      }
+      .mo u {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        margin: -23px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        color: #fff;
+        background: linear-gradient(160deg, color-mix(in srgb, var(--c) 72%, #fff), var(--c) 60%);
+        box-shadow: inset 0 1px 1px #ffffffa6, inset 0 -6px 10px #0000001a;
+        animation: moT 7s linear infinite;
+      }
+      .mo svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      /* the ball sits in the same space, so the icons really pass behind it */
+      .mo s {
+        position: absolute;
+        width: 92px;
+        height: 92px;
+        margin: -46px;
+        border-radius: 50%;
+        transform: rotateX(20deg);
+        background:
+          radial-gradient(38% 26% at 36% 19%, #fffffff2, #fff0),
+          radial-gradient(70% 60% at 52% 104%, #a9c9ff99, #fff0),
+          radial-gradient(circle at 42% 32%, #6ea3ff, #2b6ff2 52%, #1a4fc4 88%);
+      }
+      .mo::after {
         content: '';
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        top: 82%;
+        width: 260px;
+        height: 60px;
+        margin: -30px -130px;
+        background: radial-gradient(closest-side, #1b52c93d, #0000);
+      }
+      .mg .mo::after {
+        background: radial-gradient(closest-side, #3f82ff57, #0000);
+      }
+      /* one short word at a time */
+      .mk {
+        position: relative;
+        height: 26px;
+        margin-top: 14px;
+        overflow: hidden;
+        animation: moM 0.4s 0.16s ease-out backwards;
+      }
+      .mk span {
         display: block;
-        height: 100%;
-        border-radius: 4px;
-        background: currentColor;
-        transform-origin: 0 50%;
-        animation: muatB 3.2s 0.2s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+        text-align: center;
+        animation: mkG 2.7s 0.3s cubic-bezier(0.7, 0, 0.2, 1) both;
       }
       #muat.pergi {
-        opacity: 0;
         pointer-events: none;
-        transition: opacity 0.36s 0.1s ease;
       }
-      #muat.pergi > * {
-        animation: muatK 0.12s forwards; /* the name goes first, so it never lies over the page */
+      #muat.pergi::before {
+        opacity: 0;
+        transition: opacity 0.36s 0.3s ease; /* the icons leave first, then the page shows */
       }
-      @keyframes muatK {
-        from {
-          opacity: 1;
-        }
+      #muat.pergi .mk {
+        animation: none;
+        opacity: 0;
+      }
+      #muat.pergi .mo::after {
+        opacity: 0;
+      }
+      #muat.pergi s {
+        scale: 0;
+        transition: scale 0.3s cubic-bezier(0.6, -0.3, 0.7, 0.4);
       }
       @keyframes muatH {
         to {
@@ -84,24 +166,84 @@
           visibility: hidden;
         }
       }
-      @keyframes muatM {
-        to {
-          opacity: 1;
+      @keyframes moM {
+        from {
+          opacity: 0;
+          transform: scale(0.4);
         }
       }
-      @keyframes muatB {
+      @keyframes moP {
+        to {
+          transform: rotateY(-360deg);
+        }
+      }
+      @keyframes moT {
         from {
-          transform: scaleX(0.04);
+          transform: rotateY(calc(var(--i) * -45deg)) rotateX(20deg);
         }
         to {
-          transform: scaleX(0.94);
+          transform: rotateY(calc(var(--i) * -45deg + 360deg)) rotateX(20deg);
+        }
+      }
+      @keyframes mkG {
+        0%, 22% {
+          transform: translateY(0);
+        }
+        30%, 52% {
+          transform: translateY(-26px);
+        }
+        60%, 82% {
+          transform: translateY(-52px);
+        }
+        90%, 100% {
+          transform: translateY(-78px);
+        }
+      }
+      @media (max-width: 760px) {
+        .mo {
+          --r: 104px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mo, .mo div, .mo u, .mk, .mk span {
+          animation-play-state: paused !important;
+          animation-delay: -0.01s !important;
+        }
+        .mo, .mk {
+          animation: none !important;
         }
       }
     </style>
     <noscript><style>#muat { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="muat" aria-hidden="true"><span>Yazid Denny Troya</span><i></i></div>
+    <div id="muat" aria-hidden="true">
+      <div class="mo">
+        <div>
+          <s></s>
+          <div>
+            <b style="--i: 0; --c: #2f7cf6"><u><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4Z" /></svg></u></b>
+            <b style="--i: 1; --c: #f0701e"><u><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3ZM8 8V5h8v3M3 13h18" /></svg></u></b>
+            <b style="--i: 2; --c: #1f9d5b"><u><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5ZM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6" /></svg></u></b>
+            <b style="--i: 3; --c: #8b54e8"><u><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c0-5 3.500-7 8-7s8 2 8 7" /></svg></u></b>
+            <b style="--i: 4; --c: #1797c4"><u><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg></u></b>
+            <b style="--i: 5; --c: #dba017"><u><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12M8.500 14L7 22l5-3 5 3-1.500-8" /></svg></u></b>
+            <b style="--i: 6; --c: #e5416f"><u><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3ZM3 7l9 7 9-7" /></svg></u></b>
+            <b style="--i: 7; --c: #30343f"><u><svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 18h7" /></svg></u></b>
+          </div>
+        </div>
+      </div>
+      <div class="mk"><span>Sketching</span><span>Building</span><span>Polishing</span><span>Almost there</span></div>
+    </div>
+    <script>
+      // the opening words follow the saved language
+      try {
+        if (JSON.parse(localStorage.getItem('ydt-os') || '{}').lang == 'id')
+          document.querySelectorAll('.mk span').forEach(function (e, i) {
+            e.textContent = ['Merancang', 'Membangun', 'Merapikan', 'Sebentar lagi'][i];
+          });
+      } catch (e) {}
+    </script>
     <!-- stylesheets sit below the opening screen on purpose, so it does not wait for them -->
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/ui.css" />
@@ -362,6 +504,7 @@
     <script src="js/cert-cards.js"></script>
     <script src="js/phone.js"></script>
     <script src="js/cv.js"></script>
+    <script src="js/opening.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

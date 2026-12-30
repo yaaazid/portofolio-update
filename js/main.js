@@ -363,6 +363,7 @@ let rs;
 addEventListener('resize', () => {
   clearTimeout(rs);
   rs = setTimeout(() => {
+    if (!hrf.length) return; // not started yet, the start measures everything itself
     layout();
     hrf.forEach((h) => h.bikin());
     pasM();
@@ -406,17 +407,11 @@ const mulai = () => {
 const siapA = Promise.all([document.fonts.load('750 100px Inter'), ...$$('#apung img')
     .filter((e) => e.offsetParent) // the tablet or the phone picture, whichever this screen shows
     .map((e) => ((e.loading = 'eager'), e.decode().catch(() => {})))]);
-Promise.race([siapA, new Promise((r) => setTimeout(r, 1600))])
+Promise.all([Promise.race([siapA, new Promise((r) => setTimeout(r, 1600))]), new Promise((r) => setTimeout(r, calm ? 0 : MUAT - performance.now()))])
   .catch(() => {})
   .then(() => {
     mulai();
-    const m = $('#muat');
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        m.classList.add('pergi');
-        setTimeout(() => m.remove(), calm ? 0 : 460);
-      }),
-    );
+    requestAnimationFrame(() => requestAnimationFrame(lepasMuat));
     document.fonts.ready.then(() => {
       layout();
       $$('.seg').forEach((s) => s._p?.());
