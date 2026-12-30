@@ -97,13 +97,14 @@ dk.onpointermove = (e) => {
     L = dk.getBoundingClientRect().left,
     s = A.map((a) => {
       const d = Math.abs(e.clientX - L - a.offsetLeft - 26);
-      return d > 130 ? 0 : Math.cos(((d / 130) * PI) / 2) ** 2 * 0.5;
-    });
-  const tot = s.reduce((a, b) => a + b, 0) * 26;
+      return d > 130 ? 0 : Math.cos(((d / 130) * PI) / 2) ** 2;
+    }),
+    besar = 0.34; // the icon under the pointer: this much bigger, and 16px up
+  const tot = s.reduce((a, b) => a + b, 0) * besar * 26;
   let ac = 0;
   A.forEach((a, i) => {
-    a.style.transform = `translateX(${(ac + s[i] * 26 - tot) * 0.62}px) scale(${1 + s[i]})`;
-    ac += s[i] * 52;
+    a.style.transform = `translate(${(ac + s[i] * besar * 26 - tot) * 0.42}px,${-16 * s[i]}px) scale(${1 + s[i] * besar})`;
+    ac += s[i] * besar * 52;
   });
 };
 dk.onpointerleave = () => [...dk.children].forEach((a) => (a.style.transform = ''));
