@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/phone.css" />
     <link rel="stylesheet" href="css/laptop.css" />
+    <link rel="stylesheet" href="css/cv.css" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs id="fk"></defs></svg>
@@ -106,7 +107,7 @@
             </p>
             <div class="br">
               <a class="tbl isi" href="#work" data-id="Lihat karya">View my work</a
-              ><a class="tbl" href="#contact" data-id="Kirim pesan">Say hello</a>
+              ><a class="tbl" href="media/resume.pdf" data-cv data-id="Unduh CV saya">Download my CV</a>
             </div>
           </div>
         </div>
@@ -225,6 +226,8 @@
     <dialog id="sh" class="lg" aria-label="Details">
       <div id="shb">
         <b id="sht" tabindex="-1" autofocus></b
+        ><button type="button" id="shz" aria-label="Zoom" aria-pressed="false">
+          <svg class="ik" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4M8 11h6M11 8v6" /></svg></button
         ><button type="button" id="sl1" aria-label="Previous">
           <svg class="ik" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button
         ><button type="button" id="sr1" aria-label="Next">
@@ -234,6 +237,10 @@
         </button>
       </div>
       <div id="shi"></div>
+      <div id="shk">
+        <button type="button" class="tbl" data-id="Tutup">Close</button
+        ><a class="tbl isi" href="media/resume.pdf" download="Yazid-Denny-Troya-CV.pdf" data-id="Unduh CV">Download CV</a>
+      </div>
     </dialog>
 
     <script src="vendor/three.min.js"></script>
@@ -256,6 +263,7 @@
     <script src="js/search.js"></script>
     <script src="js/flourish.js"></script>
     <script src="js/phone.js"></script>
+    <script src="js/cv.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

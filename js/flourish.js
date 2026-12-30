@@ -60,7 +60,7 @@ let asal = null;
 addEventListener(
   'click',
   (e) => {
-    const b = e.target.closest?.('.jdl,.mly,.ps,.ct,#ft,#gr button,#wl [data-pj],#cl button');
+    const b = e.target.closest?.('.jdl,.mly,.ps,.ct,#ft,#gr button,#wl [data-pj],#cl button,[data-cv]');
     if (b && !sh.open) asal = b.closest('#wl') ? jd[wa] : b;
     else if (!sh.open) asal = null;
   },

@@ -3,6 +3,7 @@ const sh = $('#sh');
 let SL = null;
 const isiS = () => {
     const { a, i, r, j } = SL;
+    sh.classList.toggle('cv', r == rCv);
     $('#shi').innerHTML = r(a[i], i);
     $('#shi').scrollTop = 0;
     $('#sht').textContent = a.length > 1 ? `${i + 1} / ${a.length}` : j || '';

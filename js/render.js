@@ -156,7 +156,7 @@ const LNK = [
   ['GitHub', GH],
   ['LinkedIn', 'https://www.linkedin.com/in/yazid-denny-troya-399805394/'],
   ['Instagram', 'https://www.instagram.com/yazedtroyaa'],
-  ['CV', PG + 'media/resume.pdf'],
+  ['CV', 'media/resume.pdf'],
 ];
 const rad = (i) => ([7, 8, 1, 2, 4, 5, 10, 11].includes(i) ? 1.6 : 2.6);
 const bangun = () => {
@@ -287,7 +287,7 @@ const bangun = () => {
   $('#tx').placeholder = t('Hi Yazid, I would like to…', 'Halo Yazid, saya mau…');
   $('#tl').innerHTML =
     `<li><button type="button" id="sl"><span>${MAIL}</span><span>${t('Copy', 'Salin')}</span></button></li>` +
-    LNK.map((x) => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}<span aria-hidden="true">↗</span></a></li>`).join(
+    LNK.map((x) => `<li><a href="${x[1]}"${x[0] == 'CV' ? ' data-cv' : ''} target="_blank" rel="noopener">${x[0]}<span aria-hidden="true">↗</span></a></li>`).join(
       '',
     );
   $('#sl').onclick = salin;

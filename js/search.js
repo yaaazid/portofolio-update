@@ -48,7 +48,7 @@ const indeks = () => {
     [t('Play route', 'Putar rute'), t('Action', 'Aksi'), AK.rute],
     [t('Photos', 'Foto'), t('Action', 'Aksi'), () => galeri()],
     [t('Copy email', 'Salin email'), t('Action', 'Aksi'), salin],
-    ...LNK.map((x) => [x[0], 'Link', () => buka(x[1])]),
+    ...LNK.map((x) => [x[0], 'Link', () => (x[0] == 'CV' ? bukaCv() : buka(x[1]))]),
   ];
 };
 const sp = $('#sp'),

@@ -112,7 +112,7 @@ const PRT = {
   },
   cv: () => {
     cet(t('Opening my CV', 'Membuka CV saya'));
-    buka(LNK.at(-1)[1]);
+    bukaCv();
   },
   clear: () => (tmo.textContent = ''),
   exit: () => tmB(false),
