@@ -388,12 +388,6 @@ const mulai = () => {
   } catch (e) {
     console.warn(e);
   }
-  try {
-    G3 = bola();
-    G3.size();
-  } catch (e) {
-    console.warn(e);
-  }
   kaca($('#dock'), { tepi: 26, kuat: 40, blur: 3, pelangi: 0.08 });
   $$('#kanan button').forEach((e) => kaca(e, { tepi: 20, kuat: 30, blur: 3, pelangi: 0.08 }));
   kaca(cc, { tepi: 34, kuat: 54, blur: 12 });
@@ -408,12 +402,24 @@ const mulai = () => {
   pembuka();
   requestAnimationFrame(loop);
 };
-Promise.race([document.fonts.load('750 100px Inter'), new Promise((r) => setTimeout(r, 2500))])
+/* the opening screen leaves when the letters can be drawn in the right font and the screens around them are decoded */
+const siapA = Promise.all([document.fonts.load('750 100px Inter'), ...$$('#apung img')
+    .filter((e) => e.offsetParent) // the tablet or the phone picture, whichever this screen shows
+    .map((e) => ((e.loading = 'eager'), e.decode().catch(() => {})))]);
+Promise.race([siapA, new Promise((r) => setTimeout(r, 1600))])
   .catch(() => {})
   .then(() => {
     mulai();
+    const m = $('#muat');
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        m.classList.add('pergi');
+        setTimeout(() => m.remove(), calm ? 0 : 460);
+      }),
+    );
     document.fonts.ready.then(() => {
       layout();
       $$('.seg').forEach((s) => s._p?.());
     });
+    setTimeout(muat3, 1800); // after the entrance has played
   });

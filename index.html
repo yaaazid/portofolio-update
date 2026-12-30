@@ -16,6 +16,93 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <link rel="canonical" href="https://yazidtroya.my.id/" />
     <link rel="icon" href="data:," />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="vendor/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // the right theme from the very first paint
+      try {
+        var s = JSON.parse(localStorage.getItem('ydt-os') || '{}').tema || 'auto';
+        if (s == 'dark' || (s == 'auto' && matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.className = 'mg';
+      } catch (e) {}
+    </script>
+    <style>
+      /* the opening screen: same colours as the wallpaper behind it, gone once the first screen is ready */
+      #muat {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 18px;
+        font: 600 19px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        letter-spacing: -0.02em;
+        color: #1d1d1f;
+        background: linear-gradient(150deg, #e8f0fd, #dee9fd 52%, #bfd5fb);
+        animation: muatH 0.4s 9s forwards; /* never in the way for long, even if a script fails */
+      }
+      .mg #muat {
+        color: #f5f5f7;
+        background: linear-gradient(150deg, #0c2a5c, #08132a 50%, #091c40);
+      }
+      #muat > * {
+        opacity: 0;
+        animation: muatM 0.35s 0.2s forwards; /* a quick load never shows it */
+      }
+      #muat i {
+        width: 132px;
+        height: 4px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: rgb(127 140 170 / 0.32);
+      }
+      #muat i::before {
+        content: '';
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+        background: currentColor;
+        transform-origin: 0 50%;
+        animation: muatB 3.2s 0.2s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+      }
+      #muat.pergi {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.36s 0.1s ease;
+      }
+      #muat.pergi > * {
+        animation: muatK 0.12s forwards; /* the name goes first, so it never lies over the page */
+      }
+      @keyframes muatK {
+        from {
+          opacity: 1;
+        }
+      }
+      @keyframes muatH {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      @keyframes muatM {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes muatB {
+        from {
+          transform: scaleX(0.04);
+        }
+        to {
+          transform: scaleX(0.94);
+        }
+      }
+    </style>
+    <noscript><style>#muat { display: none; }</style></noscript>
+  </head>
+  <body>
+    <div id="muat" aria-hidden="true"><span>Yazid Denny Troya</span><i></i></div>
+    <!-- stylesheets sit below the opening screen on purpose, so it does not wait for them -->
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/ui.css" />
     <link rel="stylesheet" href="css/home-work.css" />
@@ -31,8 +118,6 @@
     <link rel="stylesheet" href="css/search.css" />
     <link rel="stylesheet" href="css/cv.css" />
     <link rel="stylesheet" href="css/tools-3d.css" />
-  </head>
-  <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs id="fk"></defs></svg>
     <canvas class="lay" id="bg" aria-hidden="true"></canvas><canvas class="lay" id="gl" aria-hidden="true"></canvas>
     <a id="nama" href="#home">Yazid Denny Troya</a>
@@ -253,7 +338,6 @@
       </div>
     </dialog>
 
-    <script src="vendor/three.min.js"></script>
     <script src="vendor/lenis.min.js"></script>
     <script src="js/data.js"></script>
     <script src="js/settings.js"></script>

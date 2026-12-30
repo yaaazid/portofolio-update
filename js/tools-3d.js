@@ -433,7 +433,7 @@ const balok = () => {
 };
 let antre = false;
 const buatA = () => {
-  if (A3 !== null) return;
+  if (A3 !== null || !window.THREE) return;
   try {
     A3 = balok();
   } catch {
@@ -448,7 +448,7 @@ const alatF = (dt, v) => {
   if (A3 === false || a < -H * 8 || a > box.stack[1]) return;
   if (!A3 && !antre) {
     antre = true;
-    (window.requestIdleCallback || setTimeout)(buatA, window.requestIdleCallback ? { timeout: 1500 } : 200);
+    muat3().then(tenang).then(buatA);
   }
   if (a < -H) return;
   buatA();

@@ -12,7 +12,39 @@ const RD = PI / 180,
     return Math.acos(cl(p[0] * q[0] + p[1] * q[1] + p[2] * q[2], -1, 1));
   }),
   KM = JR.reduce((a, v) => (a.push((a.at(-1) || 0) + v * 6371), a), []);
-let G3 = null;
+let G3 = null,
+  gulirT = 0;
+addEventListener('scroll', () => (gulirT = performance.now()), { passive: true });
+/** Waits until the visitor is not scrolling, so heavy work never lands in the middle of a movement. Not when the globe is close. */
+const tenang = () =>
+  new Promise((ok) => {
+    const c = () =>
+      Y > box.journey[0] - H * 1.5 && Y < box.journey[0] + box.journey[1]
+        ? ok()
+        : performance.now() - gulirT < 400
+          ? setTimeout(c, 120)
+          : window.requestIdleCallback
+            ? requestIdleCallback(ok, { timeout: 900 })
+            : setTimeout(ok, 60);
+    c();
+  });
+/** The 3D library is not needed for the first screen: it arrives after it, then the globe is built. */
+let p3 = null;
+const muat3 = () =>
+  (p3 ??= new Promise((ok, gagal) => {
+    const e = document.createElement('script');
+    e.src = 'vendor/three.min.js';
+    e.onload = ok;
+    e.onerror = gagal;
+    document.head.append(e);
+  })
+    .then(tenang)
+    .then(() => {
+      G3 = bola();
+      G3.size();
+      segar();
+    })
+    .catch((e) => console.warn(e)));
 const bola = () => {
   const T = THREE,
     kecil = Math.min(W, H) < 600,
@@ -142,10 +174,22 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       an = Math.min(8, r.capabilities.getMaxAnisotropy()),
       s = kecil ? '-small' : '',
       A = ['day', 'lights', 'height', 'water', 'clouds'],
-      siap = (k, q) => {
+      // Chromium can decode pictures away from the main thread and hand them over the right way up
+      B = CHR && new T.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }),
+      ambil = (u) =>
+        B
+          ? B.loadAsync(u).then((x) => {
+              const q = new T.Texture(x);
+              q.flipY = false;
+              q.needsUpdate = true;
+              return q;
+            })
+          : L.loadAsync(u),
+      siap = async (k, q) => {
+        await tenang(); // one upload at a time
         q.anisotropy = an;
-        eU[k].value = q;
         r.initTexture(q);
+        eU[k].value = q;
       };
     fetch('data/route.json')
       .then((x) => x.json())
@@ -168,23 +212,23 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       })
       .catch((e) => console.warn(e));
     try {
-      const x = await Promise.all(A.map((k) => L.loadAsync(`img/earth/${k == 'day' ? k + s : k}.webp`)));
-      x.forEach((q, i) => {
+      const x = await Promise.all(A.map((k) => ambil(`img/earth/${k == 'day' ? k + s : k}.webp`)));
+      for (const [i, q] of x.entries()) {
         q.wrapS = T.RepeatWrapping;
-        siap(A[i], q);
-      });
+        await siap(A[i], q);
+      }
       eU.ada.value = 1;
       segar();
-      const y = await Promise.all(['west', 'east'].map((k) => L.loadAsync(`img/earth/${k + s}.webp`)));
-      siap('west', y[0]);
-      siap('east', y[1]);
+      const y = await Promise.all(['west', 'east'].map((k) => ambil(`img/earth/${k + s}.webp`)));
+      await siap('west', y[0]);
+      await siap('east', y[1]);
       eU.hd.value = 1;
       segar();
     } catch (e) {
       console.warn(e);
     }
   };
-  setTimeout(muatB, 1500);
+  tenang().then(muatB);
   const hl = new T.Mesh(
     new T.SphereGeometry(1.17, 48, 32),
     new T.ShaderMaterial({

@@ -18,7 +18,7 @@ let box = {},
 const segar = () => (baru = true);
 $('#lorong').innerHTML = WORK.map(
   (w, i) =>
-    `<div class="jdl${w.m ? ' ada' : ''}" data-i="${i}" style="--gl:${w.p[1]}">${mac(`<img src="img/${w.i}.webp" alt="Screenshot of ${w.n}" ${i ? 'loading="lazy"' : ''}>`)}${w.m ? ipon(w, 'st') : ''}</div>`,
+    `<div class="jdl${w.m ? ' ada' : ''}" data-i="${i}" style="--gl:${w.p[1]}">${mac(`<img src="img/${w.i}.webp" alt="Screenshot of ${w.n}" loading="lazy">`)}${w.m ? ipon(w, 'st') : ''}</div>`,
 ).join('');
 const jd = $$('.jdl');
 $('#kb').innerHTML = KEYS.map((k, i) => `<button type="button" class="tb" data-i="${i}">${k[0]}</button>`).join('');
