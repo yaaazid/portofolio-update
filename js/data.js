@@ -483,7 +483,7 @@ const EDU = [
 const EXP = [
   [
     ['Jul to Nov 2026', 'Jul sampai Nov 2026'],
-    ['IT Intern, BPK RI', 'Magang IT, BPK RI'],
+    ['Intern at BPK RI', 'Magang di BPK RI'],
     [
       'Four months at the Information Technology Bureau of the Audit Board of the Republic of Indonesia. Final score 92.3 out of 100.',
       'Empat bulan di Biro Teknologi Informasi BPK RI. Nilai akhir 92,3 dari 100.',
