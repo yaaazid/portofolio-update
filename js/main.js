@@ -171,6 +171,8 @@ const frame = (nw, force) => {
       : sec == 'work' && wa >= 0
         ? tulis(l(NS.work), `${wa + 1}/${WORK.length}`)
         : tulis(l(NS[sec]), Math.round(pt * 100) + '%');
+  // Balanced keeps the wallpaper still behind the first screen, like Lite
+  const yBg = hemat ? 0 : S.fx == 'mid' ? Math.max(0, Y - box.work[0]) : Y;
   // wallpaper: only redrawn when colour, scroll or style changed
   const pw = prog('work'),
     wi = hpL() ? kpI : Math.min(WORK.length - 1, (pw * WORK.length) | 0);
@@ -198,7 +200,7 @@ const frame = (nw, force) => {
     const pol = S.wall == 'plain',
       k = [
         beda > 0.001 ? col[0].map((v) => (v * 500) | 0) + '' : sec + wi + S.acc + gelapS,
-        pol || hemat ? 0 : Math.round(Y / 3),
+        pol ? 0 : Math.round(yBg / 3),
         S.wall,
         W,
         H,
@@ -213,14 +215,14 @@ const frame = (nw, force) => {
     } else if (k !== bgS || force || (live && nw - bgL > 45)) {
       bgL = nw;
       $('#bg').style.visibility = '';
-      BG.gambar(col, bgT + 3, hemat ? 0 : (Y / H) * 0.17, { flow: 0, wave: 1, glow: 2 }[S.wall] || 0);
+      BG.gambar(col, bgT + 3, (yBg / H) * 0.17, { flow: 0, wave: 1, glow: 2 }[S.wall] || 0);
     }
     bgS = k;
   }
   // hero
   if (Y < H * 1.8) {
     apung(prog('home'));
-    if (!calm && !hemat && Y < H * 0.4) baru = true;
+    if (!calm && S.fx == 'full' && Y < H * 0.4) baru = true; // the screens only float by themselves on Full
   }
   if (Y < H * 1.8 && !calm) {
     const p = prog('home'),
