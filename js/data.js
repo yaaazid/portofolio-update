@@ -517,7 +517,7 @@ const ACC = {
 // position of a project by its image name
 const kary = (k) => WORK.findIndex((w) => w.i == k);
 /** The 3D laptop around a screenshot: lid (metal sheets, display, outside), then shadow, deck and front edge. See css/laptop.css. */
-const layarM = (img) => `<i class="dpn"><i class="mnb"></i>${img}</i>`;
+const layarM = (img) => `<i class="dpn">${img}</i>`;
 const mac = (img) =>
   `<i class="lyr"><i class="tep"></i><i class="tep"></i><i class="tep"></i>${layarM(img)}<i class="blk"></i></i><i class="bdn" aria-hidden="true"><i class="byg"></i><i class="ats"></i><i class="tpi"></i></i>`;
 /** An iPhone around a phone shot; `kelas` says where it stands. */
