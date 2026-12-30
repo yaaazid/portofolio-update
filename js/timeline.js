@@ -3,7 +3,7 @@ const G0 = 2024 * 12 + 8,
   GN = 28,
   bln = (y, m) => y * 12 + m - 1 - G0,
   GNT = [
-    [[['Software engineering student', 'Siswa Software Engineering'], '#565a68', 0, GN, () => ke(yS('exp')), 4, 'awal']],
+    [[['Student at IDN Boarding School', 'Siswa IDN Boarding School'], '#565a68', 0, GN, () => ke(yS('exp')), 4, 'awal']],
     [
       [
         ['IT Trainer', 'IT Trainer'],
