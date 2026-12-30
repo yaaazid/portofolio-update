@@ -40,7 +40,15 @@ $('#itu').onclick = () => islB(false);
 const salin = async () => {
   try {
     await navigator.clipboard.writeText(MAIL);
-    wajah(t('Email copied', 'Email disalin'));
+    const p = t('Email copied', 'Email disalin');
+    if (W > 760) return wajah(p);
+    // phones: no animation, the button and the island just say it
+    notT = performance.now() + 1900;
+    tulis(p, '');
+    const b = $('#sl span:last-child');
+    b.textContent = t('Copied', 'Disalin');
+    clearTimeout(b._t);
+    b._t = setTimeout(() => ((b.textContent = t('Copy', 'Salin')), segar()), 1950);
   } catch {
     const r = document.createRange(),
       e = $('#sl span');
