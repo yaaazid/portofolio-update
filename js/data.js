@@ -508,10 +508,10 @@ const EXP = [
   ],
   [
     ['Sep 2024 to May 2025', 'Sep 2024 sampai Mei 2025'],
-    ['IT Trainer, five schools', 'IT Trainer, lima sekolah'],
+    ['Volunteer as IT Trainer', 'Relawan IT Trainer'],
     [
-      'Web development training for more than 350 students around Jakarta.',
-      'Pelatihan web development untuk lebih dari 350 siswa di sekitar Jakarta.',
+      'Web development training in five schools, for more than 350 students around Jakarta.',
+      'Pelatihan web development di lima sekolah, untuk lebih dari 350 siswa di sekitar Jakarta.',
     ],
   ],
 ];
