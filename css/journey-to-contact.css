@@ -519,6 +519,9 @@ dialog::backdrop {
   border-radius: 22px;
   background: #0000000f;
 }
+#shi > img + img {
+  margin-top: 12px;
+}
 #shi > img.pn {
   object-fit: cover;
   object-position: 50% 0;

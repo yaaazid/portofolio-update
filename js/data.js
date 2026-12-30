@@ -518,7 +518,7 @@ const EXP = [
   ],
 ];
 const CERT = [
-  ['BPK RI', 'Industrial Internship', 'Grade A, 92.3 / 100', 'Jul 2026', '#5b86ff'],
+  ['BPK RI', 'Industrial Internship', 'Grade A, 92.3 / 100', 'Nov 2026', '#5b86ff'],
   ['Dicoding', 'Data Processing Fundamentals', '4EXG19VDDPRL', 'Valid to Mar 2029', '#38bdf0'],
   ['Dicoding', 'Data Science with Microsoft Fabric', '53XE1WV9VZRN', 'Valid to Feb 2029', '#2fc4a0'],
   ['Dicoding', 'AI Gen Applications with Microsoft Azure', 'GRX5WLNVKZ0M', 'Valid to Feb 2029', '#5b86ff'],
@@ -533,11 +533,17 @@ const CERT = [
   ['Dicoding', 'Web Programming Basics', '53XEQQR1KXRN', 'Valid to Oct 2027', '#2fc4c9'],
 ];
 const CIMG = {
+  0: 'bpk',
+  1: 'dicoding-4exg19vddprl',
   2: 'dicoding-53xe1wv9vzrn',
   3: 'dicoding-grx5wlnvkz0m',
   4: 'dicoding-grx5j22gkx0m',
   5: 'dicoding-kexl2l400zg2',
   6: 'dicoding-jlx15dnvnz72',
+  7: 'dicoding-81p2o45yyzoy',
+  8: 'dicoding-mrzm6k2lrpyq',
+  9: 'skilvul-bootstrap',
+  10: 'skilvul-react',
   11: 'google-play-academy',
   12: 'dicoding-53xeqqr1kxrn',
 };

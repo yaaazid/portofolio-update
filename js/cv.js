@@ -4,7 +4,7 @@
 const CVL = [
   [
     ['mailto:yazid234g@gmail.com', 62.7, 6.6, 16.2, 1.3],
-    ['https://yaaazid.github.io/', 62.7, 8.5, 12.1, 1.3],
+    ['https://yazidtroya.my.id/', 62.7, 8.5, 11.5, 1.3],
     ['https://www.bpk.go.id/', 6.7, 35.0, 34.3, 1.3],
     ['https://psb.idn.sch.id/', 6.7, 44.1, 16.5, 1.3],
     ['https://www.cedargate.com/', 6.7, 53.3, 17.7, 1.3],
@@ -21,6 +21,7 @@ const CVL = [
     ['https://www.dicoding.com/certificates/MRZM6K2LRPYQ', 6.7, 66.1, 34.1, 1.3],
     ['https://skilvul.com/courses/bootstrap-5-membuat-website-landing-page/student/cma26xbre00xj01nx0pbjafxb/', 6.7, 70.7, 16.4, 1.3],
     ['https://skilvul.com/courses/react-dasar/student/cma26xbre00xj01nx0pbjafxb/', 6.7, 75.3, 13.5, 1.3],
+    ['https://www.credential.net/81f0e3c4-9ab7-4eb8-8e4c-160426d7400a#acc.ZpnKC7YR', 6.7, 79.8, 15.6, 1.3],
   ],
   [],
 ];
