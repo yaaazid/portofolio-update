@@ -595,3 +595,21 @@
     white-space: nowrap;
   }
 }
+/* Phones: the cards above the tab bar go down with it when the browser hides its address bar.
+   The pinned box is as tall as the screen without that bar, the card is lifted by what the bar takes. */
+@supports (height: 100dvh) {
+  @media (max-width: 760px) and (orientation: portrait) {
+    :is(#teach, #stack, #journey) .pin {
+      height: 100lvh;
+    }
+    :is(#dmp, #ki, #jk) {
+      translate: 0 calc(100dvh - 100lvh);
+      transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#dmp, #ki, #jk) {
+    transition: none;
+  }
+}

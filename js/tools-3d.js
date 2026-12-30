@@ -200,7 +200,7 @@ const balok = () => {
       sisi = k.right - pr.left < w0 * 0.72, // card beside the blocks, otherwise below them
       a = sisi ? k.right - pr.left : 0,
       t0 = sisi ? 60 : 78,
-      b = sisi ? h0 - (h0 > 560 ? 104 : 16) : k.top - pr.top,
+      b = sisi ? h0 - (h0 > 560 ? 104 : 16) : Math.min($('#ki').offsetTop - (W <= 760 ? 60 : 0), k.top - pr.top), // 60: room for the address bar
       lw = w0 - a,
       th = b - t0,
       rs = cl(lw / th, 0.8, 2.1); // the cloud takes the shape of its room

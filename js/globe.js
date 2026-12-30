@@ -574,7 +574,9 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       // free space between the distance box and the card, 70 px kept for the name above the pin
       const a = $('#km'),
         b = $('#jk');
-      naik = cl(0.5 - (a.offsetTop + a.offsetHeight + 70 + b.offsetTop - 14) / 2 / H, -0.05, 0.2);
+      // on phones the box behind them can be taller than what is visible
+      const atasB = b.offsetTop - Math.max(0, b.offsetParent.offsetHeight - H);
+      naik = cl(0.5 - (a.offsetTop + a.offsetHeight + 70 + atasB - 14) / 2 / H, -0.05, 0.2);
     },
     slow() {
       if (dp > 0.8) {
