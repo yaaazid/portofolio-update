@@ -142,7 +142,6 @@ const jarum = () => {
   r('#j1', ((h % 12) + m / 60) * 30);
   r('#j2', (m + s / 60) * 6);
   r('#j3', s * 6);
-  odo($('#jam'), String(h).padStart(2, '0') + '.' + String(m).padStart(2, '0'));
 };
 setInterval(() => {
   if (!document.hidden) jarum();
@@ -292,7 +291,6 @@ const bangun = () => {
   mainT();
   jarum();
   indeks();
-  isl._s = '';
   $$('a[href^="#"]').forEach(
     (a) =>
       (a.onclick = (e) => {

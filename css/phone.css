@@ -126,9 +126,6 @@ main {
   .ringan #atasan {
     display: none;
   }
-  #ip {
-    display: none;
-  }
   #dock.lg {
     --tint: rgb(255 255 255 / 0.76);
   }

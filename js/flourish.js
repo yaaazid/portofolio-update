@@ -315,13 +315,6 @@ const tutupL = () => (calm ? 1 : ss(box.work[0] - H * 0.78, box.work[0] + H * 0.
 const pembuka = () => {
   if (calm) return;
   const o = (d, t = 900) => ({ duration: t, delay: d, fill: 'backwards', easing: 'cubic-bezier(.2,1,.25,1)' });
-  isl.animate(
-    [
-      { opacity: 0, scale: '.3 .6' },
-      { opacity: 1, scale: '1' },
-    ],
-    o(250),
-  );
   dk.animate(
     [
       { opacity: 0, transform: 'translateY(90px)' },

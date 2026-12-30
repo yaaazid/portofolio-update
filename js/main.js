@@ -158,19 +158,6 @@ const frame = (nw, force) => {
       on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
     });
   }
-  const pt = cl(Y / Math.max(1, document.documentElement.scrollHeight - H));
-  $('#lk').setAttribute('stroke-dasharray', `${pt * 100} 100`);
-  const nx2 = SE[SE.indexOf(sec) + 1];
-  const lj = nx2 ? t('Next', 'Lanjut') : t('To top', 'Ke atas');
-  if ($('#ilj').textContent !== lj) $('#ilj').textContent = lj;
-  const ix = nx2 ? t('Up next: ', 'Berikutnya: ') + l(NS[nx2]) : t('You reached the end', 'Sudah sampai akhir');
-  if ($('#inx').textContent !== ix) $('#inx').textContent = ix;
-  if (nw > notT)
-    sec == 'journey' && ja > 0
-      ? tulis(neg(TRIP[ja][0]), `${ja}/21`)
-      : sec == 'work' && wa >= 0
-        ? tulis(l(NS.work), `${wa + 1}/${WORK.length}`)
-        : tulis(l(NS[sec]), Math.round(pt * 100) + '%');
   // Balanced keeps the wallpaper still behind the first screen, like Lite
   const yBg = hemat ? 0 : S.fx == 'mid' ? Math.max(0, Y - box.work[0]) : Y;
   // wallpaper: only redrawn when colour, scroll or style changed
@@ -381,18 +368,12 @@ addEventListener('resize', () => {
     BG?.uk();
     bgS = '';
     $$('.seg').forEach((s) => s._p?.());
-    lebar();
     segar();
   }, 60);
 });
 document.addEventListener('visibilitychange', () => {
   segar();
 });
-$('#ilj').onclick = () => {
-  const n = SE[SE.indexOf(sec) + 1];
-  ke(n ? yS(n) : 0);
-  islB(false);
-};
 const mulai = () => {
   pakai();
   bangun();
@@ -418,7 +399,6 @@ const mulai = () => {
   if (matchMedia('(hover:hover)').matches) kaca(krK, { tepi: 40, kuat: 40, blur: 0, jen: 1.2, pelangi: 0.1 });
   $$('h2').forEach((h) => io.observe(h));
   io.observe($('#gnt'));
-  lebar();
   if (!calm) {
     muncul(['h1 .a'], 0, 30);
     muncul(['h1 .c', '.baw'], 0, 30);

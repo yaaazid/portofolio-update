@@ -261,7 +261,7 @@ h1 {
     border-radius: 17px;
   }
 }
-/* Short laptop screens: keep the headline clear of the island and the dock */
+/* Short laptop screens: keep the headline clear of the top bar and the dock */
 @media (max-height: 700px) and (min-width: 761px) {
   h1 {
     font-size: min(4.6vw, 6.8vh);

@@ -123,7 +123,6 @@ addEventListener('keydown', (e) => {
   }
   if (e.key == 'Escape') {
     ccB(false);
-    islB(false);
     tmB(false);
   }
   if (

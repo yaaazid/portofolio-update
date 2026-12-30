@@ -20,7 +20,6 @@
 #dock {
   margin-bottom: env(safe-area-inset-bottom, 0px);
 }
-#isl,
 #kanan,
 #nama {
   margin-top: env(safe-area-inset-top, 0px);
@@ -307,8 +306,7 @@
   :root {
     --g: max(78px, calc(env(safe-area-inset-left, 0px) + 66px));
   }
-  #nama,
-  #isl {
+  #nama {
     display: none;
   }
   #kanan {

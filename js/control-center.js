@@ -35,8 +35,6 @@ const tCC = () => {
     S.tema,
     (v) => {
       atur('tema', v);
-      const g = v == 'dark' || (v == 'auto' && mq.matches);
-      kabar(g ? t('Dark mode', 'Mode gelap') : t('Light mode', 'Mode terang'));
     },
   );
   seg(
@@ -46,7 +44,6 @@ const tCC = () => {
     (v) => {
       S.fxm = 1;
       atur('fx', v);
-      kabar(l(FX[v]), t('effects', 'efek'));
     },
   );
   seg(
@@ -131,7 +128,6 @@ const AK = {
     pakai();
     bangun();
     hrf[0]?.ganti('obvious');
-    kabar('Reset');
   },
 };
 cc.onclick = (e) => {
@@ -144,5 +140,4 @@ cc.onclick = (e) => {
 };
 addEventListener('pointerdown', (e) => {
   if (!e.target.closest('#cc,#cb')) ccB(false);
-  if (!e.target.closest('#isl')) islB(false);
 });
