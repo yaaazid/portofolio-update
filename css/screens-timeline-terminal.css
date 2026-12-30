@@ -527,3 +527,10 @@
 .gelap #km.lg {
   --tint: rgb(16 21 40 / calc(0.46 + var(--ga) * 0.5));
 }
+/* smallest phones: the long label sits centred over its bar */
+@media (max-width: 372px) {
+  #gnt .bl.tgh span {
+    left: 50%;
+    translate: -50% 0;
+  }
+}

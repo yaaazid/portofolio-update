@@ -18,11 +18,11 @@ const G0 = 2024 * 12 + 8,
       [['Intern at BPK RI', 'Magang di BPK RI'], '#2f7cf6', bln(2026, 7), bln(2026, 12), () => lembar(CERT, 0, rCe), 0, 'kr2'],
     ],
     [
-      [['21 stops', '21 persinggahan'], '#1797c4', bln(2025, 7), bln(2026, 5), () => ke(yS('journey')), 2],
-      [['MAPEL', 'MAPEL'], '#1f6f96', (bln(2026, 7) + bln(2026, 12)) / 2, bln(2026, 12), () => lembar(WORK, kary('mapel'), rPj), -1, 'kr2'],
+      [['Backpacking to 21 Countries', 'Backpacking ke 21 Negara'], '#1797c4', bln(2025, 7), bln(2026, 5), () => ke(yS('journey')), 2, 'tgh'],
     ],
     [
       [['Escape', 'Escape'], '#c11d2c', bln(2026, 1), bln(2026, 2), () => lembar(WORK, kary('escape'), rPj), -1, 'lr'],
+      [['MAPEL', 'MAPEL'], '#1f6f96', (bln(2026, 7) + bln(2026, 12)) / 2, bln(2026, 12), () => lembar(WORK, kary('mapel'), rPj), -1, 'kr2'],
     ],
   ];
 const tG = () => {
