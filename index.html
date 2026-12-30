@@ -17,12 +17,16 @@
     <link rel="canonical" href="https://yazidtroya.my.id/" />
     <link rel="icon" href="data:," />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="wtema" content="#e8f0fd" />
     <link rel="preload" href="vendor/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // the right theme from the very first paint
       try {
         var s = JSON.parse(localStorage.getItem('ydt-os') || '{}').tema || 'auto';
-        if (s == 'dark' || (s == 'auto' && matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.className = 'mg';
+        if (s == 'dark' || (s == 'auto' && matchMedia('(prefers-color-scheme:dark)').matches)) {
+          document.documentElement.className = 'mg';
+          document.getElementById('wtema').content = '#08132a';
+        }
       } catch (e) {}
     </script>
     <style>

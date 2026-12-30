@@ -269,7 +269,13 @@ const bangun = () => {
     ['#edl', EDU],
     ['#exl', EXP],
   ].forEach(([q, a]) => {
-    $(q).innerHTML = a.map((e) => `<li>${e[3] ? `<img src="img/s/${e[3]}.webp" alt="" width="60" height="60" loading="lazy">` : ''}<time>${l(e[0])}</time><div><h3>${l(e[1])}${e[4] ? ` <span class="kini2">${t('Current', 'Saat ini')}</span>` : ''}</h3><p>${l(e[2])}</p></div></li>`).join('');
+    // the green label stands beside the name, on phones beside the level, where there is room
+    $(q).innerHTML = a
+      .map((e) => {
+        const kini = (k) => (e[5] ? ` <span class="kini2 ${k}">${t('Current', 'Saat ini')}</span>` : '');
+        return `<li>${e[3] ? `<img src="img/s/${e[3]}.webp" alt="" width="60" height="60" loading="lazy">` : ''}<time>${l(e[0])}${e[4] ? `<span class="thn">, ${l(e[4])}</span>` : ''}${kini('hp')}</time><div><h3>${l(e[1])}${kini('lp')}</h3><p>${l(e[2])}</p></div></li>`;
+      })
+      .join('');
   });
   $('#cr').innerHTML = CERT.map(
     (c, i) =>

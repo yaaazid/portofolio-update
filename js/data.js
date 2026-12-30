@@ -462,23 +462,25 @@ const NEG = {
     Macau: 'Makau',
   },
   NAIK = { plane: 'pesawat', bus: 'bus', train: 'kereta' };
-// schools, newest first: [level, name, what, logo in img/s/, 1 while still studying there]
+// schools, newest first: [level, name, what, logo in img/s/, years (not on phones), 1 while still studying there]
 const EDU = [
   [
-    ['Vocational school, since 2024', 'SMK, sejak 2024'],
+    ['Vocational school', 'SMK'],
     'IDN Boarding School',
     [
       'Vocational program in software engineering, web and application development.',
       'Program kejuruan software engineering, pengembangan web dan aplikasi.',
     ],
     'idn',
+    ['since 2024', 'sejak 2024'],
     1,
   ],
   [
-    ['Junior high school, 2021 to 2024', 'SMP, 2021 sampai 2024'],
+    ['Junior high school', 'SMP'],
     'Babussalam Boarding School',
     ['Islamic boarding school in Cimanggis, Depok.', 'Pondok pesantren di Cimanggis, Depok.'],
     'babussalam',
+    ['2021 to 2024', '2021 sampai 2024'],
   ],
 ];
 const EXP = [

@@ -50,6 +50,7 @@ body {
 }
 body.gelap {
   color-scheme: dark;
+  background: #08132a; /* seen behind the gesture bar of phones */
   --ac: color-mix(in srgb, var(--acc) 48%, #fff);
   --fg: #f5f5f7;
   --fg2: #c9cad3;

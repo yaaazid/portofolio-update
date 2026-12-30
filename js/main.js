@@ -184,6 +184,7 @@ const frame = (nw, force) => {
   if (g2 !== gelap) {
     gelap = g2;
     document.body.classList.toggle('gelap', g2);
+    $('#wtema').content = g2 ? '#08132a' : '#e8f0fd'; // the browser's own bars follow
   }
   {
     const pol = S.wall == 'plain',

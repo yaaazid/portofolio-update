@@ -187,6 +187,9 @@
     animation: none;
   }
 }
+.kini2.hp {
+  display: none;
+}
 #edl h3 {
   margin-top: 1px;
 }
@@ -306,6 +309,24 @@
   .rwy {
     margin-top: 14px;
     padding: 18px 18px 4px;
+  }
+  .thn,
+  .kini2.lp {
+    display: none;
+  }
+  .kini2.hp {
+    display: inline-flex;
+    margin: 0;
+  }
+  #edl time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 9px;
+  }
+  /* the longest school name fills exactly one line, only the smallest phones break it */
+  #edl h3 {
+    font-size: clamp(17px, calc((100vw - 130px) / 13.8), 23px);
   }
   #edl li {
     grid-template-columns: 52px 1fr;
