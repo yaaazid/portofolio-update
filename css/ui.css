@@ -9,6 +9,13 @@
   align-items: center;
   font-weight: 650;
   text-decoration: none;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+#nama.sembunyi {
+  opacity: 0;
+  visibility: hidden;
 }
 #kanan {
   position: fixed;

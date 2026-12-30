@@ -153,6 +153,7 @@ const frame = (nw, force) => {
   if (nk !== navA) {
     navA = nk;
     kr.classList.remove('on');
+    $('#nama').classList.toggle('sembunyi', nv != 'home'); // headings scroll through that corner
     [...dk.children].forEach((a) => {
       const on = a.hash == '#' + nv;
       a.classList.toggle('on', on);
