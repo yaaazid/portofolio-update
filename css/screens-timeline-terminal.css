@@ -168,10 +168,10 @@
   border-radius: 9px;
   background: var(--ac);
 }
-#exl li {
+:is(#edl, #exl) li {
   transition: opacity 0.3s;
 }
-#exl.pilih li:not(.on) {
+#exp.pilih :is(#edl, #exl) li:not(.on) {
   opacity: 0.35;
 }
 /* Terminal window */

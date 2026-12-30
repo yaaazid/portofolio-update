@@ -462,6 +462,17 @@ const NEG = {
     Macau: 'Makau',
   },
   NAIK = { plane: 'pesawat', bus: 'bus', train: 'kereta' };
+// schools, newest first: [when, name, what]. The same shape as EXP, shown in the list above it
+const EDU = [
+  [
+    ['Since 2024', 'Sejak 2024'],
+    ['Student at IDN Boarding School', 'Siswa IDN Boarding School'],
+    [
+      'Vocational program in software engineering, web and application development.',
+      'Program kejuruan software engineering, pengembangan web dan aplikasi.',
+    ],
+  ],
+];
 const EXP = [
   [
     ['Jul to Nov 2026', 'Jul sampai Nov 2026'],
@@ -493,14 +504,6 @@ const EXP = [
     [
       'Web development training for more than 350 students around Jakarta.',
       'Pelatihan web development untuk lebih dari 350 siswa di sekitar Jakarta.',
-    ],
-  ],
-  [
-    ['Since 2024', 'Sejak 2024'],
-    ['Student at IDN Boarding School', 'Siswa IDN Boarding School'],
-    [
-      'Vocational program in software engineering, web and application development.',
-      'Program kejuruan software engineering, pengembangan web dan aplikasi.',
     ],
   ],
 ];

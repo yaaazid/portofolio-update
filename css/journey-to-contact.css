@@ -113,24 +113,29 @@
 #exp {
   padding: 15vh var(--g) 6vh;
 }
-#exl {
-  margin-top: 30px;
-  padding: 6px 28px;
+.rwy {
+  margin-top: 18px;
+  padding: 22px 28px 6px;
 }
-#exl li {
+.jdf {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+:is(#edl, #exl) li {
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 4px 30px;
   padding: 22px 0;
 }
-#exl li + li {
+:is(#edl, #exl) li + li {
   border-top: 1px solid var(--garis);
 }
-#exl time {
+:is(#edl, #exl) time {
   color: var(--ac);
   font-weight: 600;
 }
-#exl p {
+:is(#edl, #exl) p {
   margin-top: 4px;
   color: var(--fg2);
 }
@@ -236,10 +241,11 @@
   #exp {
     padding: 100px 12px 40px;
   }
-  #exl {
-    padding: 4px 18px;
+  .rwy {
+    margin-top: 14px;
+    padding: 18px 18px 4px;
   }
-  #exl li {
+  :is(#edl, #exl) li {
     grid-template-columns: 1fr;
     padding: 17px 0;
   }

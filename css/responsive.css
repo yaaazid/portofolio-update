@@ -151,7 +151,7 @@
   .ct h3 {
     font-size: 25px;
   }
-  #exl p,
+  :is(#edl, #exl) p,
   #apk small {
     font-size: 0.95em;
   }

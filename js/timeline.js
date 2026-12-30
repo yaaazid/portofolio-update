@@ -50,8 +50,8 @@ const tG = () => {
     const [y, x] = e.dataset.gn.split(',').map(Number),
       b = GNT[y][x],
       s = (v) => {
-        $('#exl').classList.toggle('pilih', v && b[5] >= 0);
-        $('#exl').children[b[5]]?.classList.toggle('on', v);
+        $('#exp').classList.toggle('pilih', v && b[5] >= 0);
+        [...$('#exl').children, ...$('#edl').children][b[5]]?.classList.toggle('on', v); // numbers go through EXP, then EDU
       };
     e.onclick = () => b[4]();
     e.onpointerenter = (q) => q.pointerType != 'touch' && s(true);

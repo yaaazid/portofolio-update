@@ -74,7 +74,7 @@ const PRT = {
       ),
     ),
   teach: () => TEACH.forEach((s) => cet(`**${s.n}**\n${l(s.w)}, ${s.h} ${t('days', 'hari')}, ${s.s}+ ${t('students', 'siswa')}`)),
-  exp: () => EXP.forEach((e) => cet(`**${l(e[1])}**\n${l(e[0])}`)),
+  exp: () => [...EDU, ...EXP].forEach((e) => cet(`**${l(e[1])}**\n${l(e[0])}`)),
   trip: (q) => {
     const i = cari(TRIP, q, (a) => a[0] + ' ' + neg(a[0]));
     if (i < 0)

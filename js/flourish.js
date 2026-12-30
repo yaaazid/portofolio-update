@@ -266,7 +266,7 @@ hm.onclose = () => !sh.open && len?.start();
 }
 
 /* ---------- choreography: one family of moves, tied to the scroll position ---------- */
-const RE = ['#apk', '#gnt', '#exl', '#cg>:first-child', '#cg>:last-child'].map((q) => ({ e: $(q), y: 0, p: -1 })),
+const RE = ['#apk', '#gnt', '#edk', '#exk', '#cg>:first-child', '#cg>:last-child'].map((q) => ({ e: $(q), y: 0, p: -1 })),
   PIN = ['work', 'teach', 'stack', 'cert'].map((s) => ({ s, e: $(`#${s} .pin`), x: 0 }));
 let ombak = false,
   fotoY = null;

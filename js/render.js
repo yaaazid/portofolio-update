@@ -265,9 +265,12 @@ const bangun = () => {
     ]
       .map((p) => `<div class="lg pp${p[2] ? ' lb' : ''}"><h3>${l(p[0])}</h3><span class="s2">${l(p[1])}</span></div>`)
       .join('')}`;
-  $('#exl').innerHTML = EXP.map((e) => `<li><time>${l(e[0])}</time><div><h3>${l(e[1])}</h3><p>${l(e[2])}</p></div></li>`).join(
-    '',
-  );
+  [
+    ['#edl', EDU],
+    ['#exl', EXP],
+  ].forEach(([q, a]) => {
+    $(q).innerHTML = a.map((e) => `<li><time>${l(e[0])}</time><div><h3>${l(e[1])}</h3><p>${l(e[2])}</p></div></li>`).join('');
+  });
   $('#cr').innerHTML = CERT.map(
     (c, i) =>
       `<button type="button" class="ct" data-ce="${i}" style="--c:${c[4]}"><b>${c[0]}</b><h3>${c[1]}</h3><small>${c[2]}<br>${sah(c[3])}</small></button>`,
