@@ -151,10 +151,6 @@
   .ct h3 {
     font-size: 25px;
   }
-  #si {
-    font-size: 18px !important;
-    padding: 0 20px !important;
-  }
   #exl p,
   #apk small {
     font-size: 0.95em;
@@ -571,12 +567,6 @@
   }
   #trm header {
     height: 46px;
-  }
-  #sp {
-    margin-top: 8px;
-  }
-  #su {
-    max-height: calc(100vh - 92px);
   }
   #shi > img.pn {
     aspect-ratio: 21/9;

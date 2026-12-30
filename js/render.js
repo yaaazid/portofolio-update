@@ -285,7 +285,7 @@ const bangun = () => {
       '',
     );
   $('#sl').onclick = salin;
-  $('#si').placeholder = t('Search projects, places, settings', 'Cari proyek, tempat, pengaturan');
+  $('#si').placeholder = t('Search', 'Cari');
   $('#cari').setAttribute('aria-label', t('Search', 'Cari'));
   tCC();
   mainT();

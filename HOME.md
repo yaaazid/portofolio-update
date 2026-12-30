@@ -23,6 +23,7 @@ vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
 | Motion: tilting panels, laptop lid, menus | `js/flourish.js`, `css/flourish.css` |
 | Phone layout, swipes, project ruler, app preview (`img/m/` holds the phone shots) | `js/phone.js`, `css/phone.css` |
 | Selected work on phones: swipe cards and the icon row | `js/project-cards.js`, `css/project-cards.css` |
+| Search: what it finds, suggestions, ranking | `indeks` in `js/search.js`, `css/search.css` |
 | Certificates on phones: swipe passes | `js/cert-cards.js`, `css/cert-cards.css` |
 | The 3D laptop, the iPhone and the hero iPads (`img/t/`) | `mac()` in `js/data.js`, `css/laptop.css`, `img/d/` |
 | The CV sheet (`media/resume.pdf`, its pages as pictures in `img/cv/`) | `js/cv.js`, `css/cv.css` |

@@ -202,6 +202,11 @@ const IK = {
     term: 'M5 7l5 5-5 5M12 18h7',
     ulang: 'M4 12a8 8 0 1 0 3-6.200M4 4v5h5',
     jeda: 'M8 5v14M16 5v14',
+    bulan: 'M20 14.500A8.500 8.500 0 0 1 9.500 4A8.500 8.500 0 1 0 20 14.500Z',
+    surya: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5',
+    tautan: 'M10 14l10-10M14 4h6v6M18 14v6H4V6h6',
+    aksara: 'M4 6h10M9 3v3M12 6c-1 4-4 7-8 9M6 9c1 3 4 5 7 6M13 21l4-10 4 10M14.500 17.500h5',
+    berkas: 'M6 3h8l5 5v13H6ZM14 3v5h5M9 13h7M9 17h5',
   },
   ik = (k) => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const APPS = [

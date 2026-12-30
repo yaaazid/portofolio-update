@@ -84,14 +84,6 @@
   }
 }
 
-/* ---------- Spotlight: a soft glow in the accent colour ---------- */
-#sp[open] {
-  box-shadow:
-    0 0 0 1.5px color-mix(in srgb, var(--ac) 55%, #0000),
-    0 0 60px 6px color-mix(in srgb, var(--acc) 34%, #0000),
-    0 30px 90px #0b163a40;
-}
-
 /* ---------- Haptic Touch menu ---------- */
 #apk li {
   -webkit-touch-callout: none;

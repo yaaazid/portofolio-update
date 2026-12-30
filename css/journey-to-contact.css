@@ -371,57 +371,12 @@ dialog.lg {
 dialog::backdrop {
   background: #0b0f1e5c;
 }
-#sp {
-  margin: 13vh auto auto;
-  width: min(620px, calc(100vw - 24px));
-  border-radius: 32px;
-  overflow: visible;
-}
-#sp.lg,
 #sh.lg {
   --tint: #ffffffdb;
   --gb: 26px;
 }
-.gelap #sp.lg,
 .gelap #sh.lg {
   --tint: #171a29e0;
-}
-#sp input {
-  width: 100%;
-  height: 66px;
-  border: 0;
-  background: none;
-  padding: 0 26px;
-  font-size: 21px;
-  outline: 0;
-}
-#sp input::placeholder {
-  color: var(--fg2);
-}
-#su {
-  overscroll-behavior: contain;
-  padding: 0 10px 10px;
-  max-height: 46vh;
-  overflow: auto;
-}
-#su button {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
-  min-height: 46px;
-  padding: 0 16px;
-  border-radius: 17px;
-  font-weight: 550;
-}
-#su button[aria-selected='true'] {
-  background: var(--acc);
-  color: #fff;
-}
-#su button[aria-selected='true'] small {
-  color: #fff;
 }
 #sh {
   margin: auto;

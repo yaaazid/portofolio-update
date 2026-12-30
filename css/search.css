@@ -1,0 +1,370 @@
+/* Search, after Spotlight: a glass capsule, and the results on their own panel below it */
+#sp {
+  --lp: 60px;
+  margin: 13vh auto auto;
+  width: min(640px, calc(100vw - 24px));
+  overflow: visible;
+  background: none;
+}
+#sp::backdrop {
+  background: #0b0f1e2e;
+  animation: nyala 0.25s;
+}
+#sp.tutup::backdrop {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#sp .lg {
+  --tint: #fafbfeee;
+  --gb: 34px;
+  box-shadow:
+    inset 0 0 0 0.5px #0000001f,
+    0 24px 70px #0b163a47,
+    0 3px 12px #0b163a1f;
+}
+.gelap #sp .lg {
+  --tint: #1f2230ec;
+  box-shadow:
+    inset 0 0 0 0.5px #ffffff2e,
+    0 24px 70px #0009;
+}
+#spk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#spl {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: var(--lp);
+  padding: 0 12px 0 20px;
+  border-radius: 99px;
+}
+#spl > .ik {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  margin-right: 12px;
+  color: var(--fg2);
+}
+#spi {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+}
+#si,
+#sg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 23px/60px inherit;
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: var(--lp);
+  letter-spacing: -0.02em;
+  white-space: pre;
+}
+#si {
+  color: var(--fg);
+  outline: 0;
+  caret-color: var(--ac);
+}
+#si::placeholder {
+  color: var(--fg2);
+  opacity: 0.85;
+}
+/* what Enter would open, written on from what was typed */
+#sg {
+  pointer-events: none;
+  color: var(--fg2);
+  opacity: 0.75;
+}
+#sg i {
+  font-style: normal;
+  visibility: hidden;
+}
+#shp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+#shp i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+  background: color-mix(in srgb, var(--fg) 42%, #0000);
+}
+#shp svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#shp[hidden],
+#sb {
+  display: none;
+}
+#sph {
+  margin-top: 10px;
+  border-radius: 30px;
+  overflow: hidden;
+  transition: height 0.34s var(--pg);
+}
+#su {
+  max-height: min(54vh, 480px);
+  padding: 8px 10px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#su::-webkit-scrollbar {
+  display: none;
+}
+#su h4 {
+  margin: 0;
+  padding: 12px 10px 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--fg2);
+}
+#su button {
+  -webkit-tap-highlight-color: transparent;
+}
+/* a result */
+#su .sr {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 50px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 16px;
+  text-align: left;
+}
+#su .sr > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+#su b,
+#su small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#su b {
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.28;
+}
+#su b mark {
+  color: inherit;
+  background: none;
+  font-weight: 700;
+}
+#su small {
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+#su [aria-selected='true'] {
+  background: color-mix(in srgb, var(--fg) 9%, #0000);
+}
+#su .ent {
+  flex: none;
+  display: none;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--fg2);
+  background: color-mix(in srgb, var(--fg) 9%, #0000);
+}
+/* the best match gets a bigger row */
+#su .sr.top {
+  min-height: 78px;
+  gap: 16px;
+}
+#su .sr.top b {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+#su .sr.top small {
+  font-size: 14.5px;
+}
+/* icon tiles */
+.sk {
+  --s: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 27%;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c, #7b8194) 70%, #fff), var(--c, #7b8194) 62%);
+  box-shadow: 0 1px 3px #0003;
+}
+.top .sk {
+  --s: 56px;
+}
+.sk svg {
+  width: 56%;
+  height: 56%;
+}
+.sk svg.lgo {
+  width: 62%;
+  height: 62%;
+  fill: #fff;
+}
+.sk.trg {
+  color: #14161f;
+}
+.sk.trg svg.lgo {
+  fill: #14161f;
+}
+.sk img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sk.putih {
+  background: #fff;
+}
+.sk.putih img {
+  padding: 9%;
+  object-fit: contain;
+}
+/* nothing typed yet: apps, then quick actions */
+#su .kis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+#su .kis button {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 7px;
+  padding: 11px 2px 9px;
+  border-radius: 18px;
+}
+#su .kis .sk {
+  --s: 56px;
+}
+#su .kis b {
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+#su .aks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 6px;
+}
+#su .kos {
+  padding: 30px 20px 26px;
+  text-align: center;
+  color: var(--fg2);
+}
+#su .kos b {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--fg);
+}
+@media (hover: hover) and (pointer: fine) {
+  #su .top[aria-selected='true'] .ent {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  #sp {
+    --lp: 50px;
+    margin-top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+  #sp::backdrop {
+    background: #eef1f88c;
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+  .gelap #sp::backdrop {
+    background: #0b0f1e8c;
+  }
+  #spl {
+    padding: 0 3px 0 15px;
+  }
+  #spl > .ik {
+    width: 21px;
+    height: 21px;
+    margin-right: 9px;
+  }
+  #si,
+  #sg {
+    font-size: 18px;
+  }
+  #sb {
+    display: block;
+    min-height: 44px;
+    padding: 0 6px;
+    font-weight: 550;
+    color: var(--ac);
+  }
+  #sph {
+    border-radius: 28px;
+  }
+  #su {
+    /* --vv: what the keyboard leaves of the screen */
+    max-height: calc(var(--vv, 100dvh) - 96px - env(safe-area-inset-top, 0px));
+    padding: 6px 8px 10px;
+  }
+  #su .kis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #su .kis .sk {
+    --s: 54px;
+  }
+  #su .aks {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 500px) and (min-width: 561px) {
+  #sp {
+    --lp: 48px;
+    margin-top: 8px;
+  }
+  #su {
+    max-height: calc(var(--vv, 100dvh) - 80px);
+  }
+}
+.ringan #sp::backdrop {
+  background: #0b0f1e66;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ringan #sp .lg {
+  --tint: #fafbfe;
+}
+.ringan.gelap #sp .lg {
+  --tint: #1f2230;
+}

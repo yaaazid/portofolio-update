@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="css/laptop.css" />
     <link rel="stylesheet" href="css/project-cards.css" />
     <link rel="stylesheet" href="css/cert-cards.css" />
+    <link rel="stylesheet" href="css/search.css" />
     <link rel="stylesheet" href="css/cv.css" />
     <link rel="stylesheet" href="css/tools-3d.css" />
   </head>
@@ -210,9 +211,19 @@
         <footer><span>© 2026 Yazid Denny Troya</span></footer>
       </section>
     </main>
-    <dialog id="sp" class="lg" aria-label="Search">
-      <input id="si" type="text" autocomplete="off" aria-label="Search" />
-      <ul id="su" role="listbox"></ul>
+    <dialog id="sp" aria-label="Search">
+      <div id="spk">
+        <div class="lg" id="spl">
+          <svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4" /></svg>
+          <div id="spi">
+            <div id="sg" aria-hidden="true"></div>
+            <input id="si" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="su" aria-label="Search" />
+          </div>
+          <button type="button" id="shp" aria-label="Clear" tabindex="-1" hidden><i><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" /></svg></i></button>
+        </div>
+        <button type="button" id="sb" data-id="Batal">Cancel</button>
+      </div>
+      <div class="lg" id="sph"><div id="su" role="listbox" aria-label="Results"></div></div>
     </dialog>
     <dialog id="sh" class="lg" aria-label="Details">
       <div id="shb">
