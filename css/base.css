@@ -27,6 +27,13 @@
   box-sizing: border-box;
   min-width: 0;
 }
+/* no scrollbar on the page; wheel, trackpad, finger and keys still scroll it */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
 body {
   margin: 0;
   background: #eef1f8;
