@@ -601,6 +601,11 @@ svg {
     animation-duration: 0.01s !important;
   }
 }
+@media (max-width: 640px) {
+  .merek span {
+    display: none;
+  }
+}
 
 /* the way back, and the planet that was already there when the page opened */
 #pulang {

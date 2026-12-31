@@ -1,4 +1,4 @@
-/* The small planet: the way into Keliling World (world/) */
+/* The small planet: the way into Wander World (world/) */
 const dunia = (() => {
   const a = $('#dn'),
     k = $('#dnk');

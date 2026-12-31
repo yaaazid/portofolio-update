@@ -9,7 +9,7 @@ js/data.js      all content, text is [english, indonesian]
 data/route.json shapes of the visited countries and the border lines
 js/*.js         classic scripts that share one scope, loaded in the order listed in index.html
 img/            photos and screenshots (s/ schools, c/ certificates, f/ flags, earth/ satellite textures), cover.jpg for link previews
-world/          Keliling World, a page of its own (built script, styles, fonts); img/w/ holds its sticker
+world/          Wander World, a page of its own (built script, styles, fonts); img/w/ holds its sticker
 vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
 ```
 
@@ -28,7 +28,7 @@ vendor/         three.js 0.159.0, Lenis 1.1.13, Inter, with their licences
 | Search: what it finds, suggestions, ranking | `indeks` in `js/search.js`, `css/search.css` |
 | Certificates on phones: swipe passes | `js/cert-cards.js`, `css/cert-cards.css` |
 | The 3D laptop, the iPhone and the hero iPads (`img/t/`) | `mac()` in `js/data.js`, `css/laptop.css`, `img/d/` |
-| The planet in the corner that opens Keliling World | `js/world.js`, `css/world.css`, `#dn` and `#dnk` in `index.html` |
+| The planet in the corner that opens Wander World | `js/world.js`, `css/world.css`, `#dn` and `#dnk` in `index.html` |
 | The CV sheet (`media/resume.pdf`, its pages as pictures in `img/cv/`) | `js/cv.js`, `css/cv.css` |
 | The 3D tool blocks: colours, motion, throwing (`js/tool-logos.js` holds the logo outlines) | `js/tools-3d.js`, `css/tools-3d.css` |
 | Accent colours | `ACC` in `js/data.js` |
