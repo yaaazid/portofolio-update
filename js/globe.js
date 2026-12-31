@@ -17,13 +17,30 @@ let G3 = null,
 ['scroll', 'touchstart', 'touchmove'].forEach((k) => addEventListener(k, () => (gulirT = performance.now()), { passive: true }));
 /** Waits until the visitor is not scrolling, so heavy work never lands in the middle of a movement. One piece at a time, with frames in between. When the 3D is close, only the frames are kept. */
 let antri = Promise.resolve();
+/** Phones: waits until the graphics card has finished the piece before, so its work never piles up in front of a scroll. */
+const lega = async () => {
+  if (!sentuh) return;
+  for (const q of ['#gl', '#al']) {
+    const e = $(q),
+      g = e._gl;
+    if (!g?.fenceSync) continue;
+    const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0),
+      a = performance.now();
+    g.flush();
+    while (g.clientWaitSync(s, 0, 0) == g.TIMEOUT_EXPIRED && performance.now() - a < 1200) await new Promise((r) => setTimeout(r, 8));
+    g.deleteSync(s);
+  }
+};
 const tenang = () =>
   (antri = antri.then(
     () =>
       new Promise((ok) => {
-        const lanjut = () => requestAnimationFrame(() => setTimeout(ok, sentuh ? 24 : 0)),
+        const lanjut = () => requestAnimationFrame(() => setTimeout(() => lega().then(ok), sentuh ? 24 : 0)),
           c = () =>
-            Y > (sentuh ? box.about[0] - H : box.journey[0] - H * 1.5) && Y < box.journey[0] + box.journey[1]
+            // on phones nothing of this is touched while the visitor is still in the upper part of the page
+            sentuh && Y < box.more[0] - H * 0.5
+              ? setTimeout(c, 250)
+              : Y > (sentuh ? box.about[0] - H : box.journey[0] - H * 1.5) && Y < box.journey[0] + box.journey[1]
               ? lanjut()
               : performance.now() - gulirT < (sentuh ? 900 : 400)
                 ? setTimeout(c, 120)
@@ -62,6 +79,7 @@ const bola = () => {
     sc = new T.Scene(),
     c = new T.PerspectiveCamera(30, 1, 0.05, 40),
     gb = new T.Group();
+  $('#gl')._gl = r.getContext();
   sc.add(gb);
   // Satellite Earth: daylight, city lights, relief, water glint and drifting clouds.
   // west and east are sharper pictures of the regions on the route. mask holds the highlighted country.

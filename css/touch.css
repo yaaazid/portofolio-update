@@ -6,10 +6,14 @@
     height: 100vh;
     height: 100lvh;
   }
-  /* pieces of the first screen that follow the scroll live on their own layers */
-  h1 .a,
-  h1 .c,
-  .baw,
+  /* the first screen scrolls away by itself, with the next section right below it: no pinned stretch, no empty screen */
+  #home {
+    height: auto;
+  }
+  #home .pin {
+    position: relative;
+    overflow: visible;
+  }
   .sfm {
     will-change: transform;
   }
@@ -43,5 +47,20 @@
   #cc,
   #tmo {
     overscroll-behavior: contain;
+  }
+}
+/* upright: room for the whole phones that stand at the lower edge */
+@media (pointer: coarse) and (orientation: portrait) {
+  #home {
+    height: calc(76svh + 80vw);
+  }
+  #home .pin {
+    height: 100svh;
+  }
+}
+/* tablets show flat screens there, which are much lower */
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 761px) {
+  #home {
+    height: 100svh;
   }
 }

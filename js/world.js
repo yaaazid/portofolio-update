@@ -68,7 +68,9 @@ const dunia = (() => {
   return {
     muncul() {
       setTimeout(() => a.classList.add('ada'), calm ? 0 : 1350);
-      if (!c?.saveData && !/2g|3g/.test(c?.effectiveType || '')) setTimeout(() => tenang().then(() => ambil()), 5000);
+      if (!c?.saveData && !/2g|3g/.test(c?.effectiveType || '')) setTimeout(function c() {
+          performance.now() - gulirT < 1200 ? setTimeout(c, 400) : ambil();
+        }, 4000);
     },
   };
 })();

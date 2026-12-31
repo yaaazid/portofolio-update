@@ -114,6 +114,16 @@ dk.onpointermove = (e) => {
   });
 };
 dk.onpointerleave = () => [...dk.children].forEach((a) => (a.style.transform = ''));
+/** Touch screens: p 0..1 is how far the first screen has gone; the letters turn and spread a little on their own layers. */
+let diamA = 0;
+const hurufL = (p) =>
+  hf.forEach((h) => {
+    const a = cl((p - h.s * 0.5) / 0.9),
+      e = a * a * (3 - 2 * a);
+    if (h.a === e) return;
+    h.a = e;
+    h.e.style.transform = e ? `translate(${(h.d * h.fs * 0.13 * e).toFixed(1)}px,${(h.t * h.fs * 0.34 * e - h.fs * 0.2 * e).toFixed(1)}px) rotate(${(h.t * 26 * e).toFixed(1)}deg)` : '';
+  });
 const frame = (nw, force) => {
   const raw = (nw - t0) / 1000 || 0.016,
     dt = Math.min(0.04, raw);
@@ -225,11 +235,17 @@ const frame = (nw, force) => {
     bgS = k;
   }
   // hero
-  if (Y < H * 1.8) {
+  // touch screens: the first screen simply scrolls away, only the letters of the big word drift apart
+  if (sentuh) {
+    if (Y < H * 1.3 || force) {
+      if (force || !diamA) (apung(0), (diamA = 1)); // the screens around it rest
+      if (!calm) hurufL(cl(Y / (H * 0.8)));
+    }
+  } else if (Y < H * 1.8) {
     apung(prog('home'));
     if (!calm && S.fx == 'full' && Y < H * 0.4) baru = true; // the screens only float by themselves on Full
   }
-  if (Y < H * 1.8 && !calm) {
+  if (!sentuh && Y < H * 1.8 && !calm) {
     const p = prog('home'),
       o = 1 - ss(0.03, 0.4, p);
     $('h1 .a').style.transform = `translateY(${-p * H * 0.22}px)`;
