@@ -219,23 +219,11 @@
     display: none;
   }
 }
-/* going in: the sky of the planet opens from where it was touched */
-#gerbang {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  background: #a9dde0;
-}
-#gerbang.malam {
-  background: #1f2350;
-}
-#gerbang img {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 76vmin;
-  height: 76vmin;
-  transform-origin: 0 0;
+/* on its way: the label and the plane go with the planet */
+#dn.pergi .lb,
+#dn.pergi i {
+  opacity: 0;
+  transition: opacity 0.12s;
 }
 @media (prefers-reduced-motion: reduce) {
   #dn .pl,

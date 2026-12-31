@@ -503,38 +503,31 @@ svg {
   }
 }
 /* opening */
-/* A picture of the planet floats here until the real one is ready. Only the graphics card moves it, so it stays smooth whatever else goes on. */
-#awal {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  width: 76vmin;
-  height: 76vmin;
-  margin: -38vmin;
+/* the scene from the portfolio (see adegan.css) lies over the canvas until the world is ready */
+#lt {
+  contain: strict;
+}
+/* nothing speaks before the clouds have parted */
+#lt:not([hidden]) ~ #kata,
+#lt:not([hidden]) ~ #petunjuk,
+#lt:not([hidden]) ~ #stempel {
+  opacity: 0 !important;
+}
+/* on the way home the controls step back first */
+.pergi #atas,
+.pergi #bawah,
+.pergi #ak,
+.pergi #joy,
+.pergi #lc,
+.pergi #kata,
+.pergi #stempel,
+.pergi #petunjuk,
+.pergi #paspor,
+.pergi .merek,
+.pergi #pulang {
+  opacity: 0 !important;
   pointer-events: none;
-  animation: melayang 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  transition:
-    opacity 0.55s,
-    scale 0.7s cubic-bezier(0.3, 0, 0.3, 1);
-}
-@keyframes melayang {
-  25% {
-    transform: translateY(-1.8%) rotate(2.2deg);
-  }
-  75% {
-    transform: translateY(1.8%) rotate(-2.2deg);
-  }
-}
-#k {
-  opacity: 0;
-  transition: opacity 0.45s;
-}
-.tampak #k {
-  opacity: 1;
-}
-.tampak #awal {
-  opacity: 0;
-  scale: 1.08;
+  transition: opacity 0.18s !important;
 }
 #muat {
   position: fixed;
@@ -599,6 +592,7 @@ svg {
 .gagal #maaf {
   display: grid;
 }
+.gagal .lt-p,
 .gagal #muat,
 .gagal #atas,
 .gagal #bawah {
@@ -656,11 +650,6 @@ svg {
   }
   #bp {
     padding: 0 13px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #awal {
-    animation: none;
   }
 }
 

@@ -460,7 +460,7 @@ const gambarA = Promise.all(
     .filter((e) => e.offsetParent) // the tablet or the phone picture, whichever this screen shows
     .map((e) => ((e.loading = 'eager'), e.decode().catch(() => {}))),
 );
-Promise.all([rakit(), Promise.race([gambarA, tunggu(1600)]), tunggu(calm ? 0 : MUAT - performance.now())])
+Promise.all([rakit(), Promise.race([gambarA, tunggu(1600)]), tunggu(calm || dunia.dari ? 0 : MUAT - performance.now())])
   .catch((e) => console.warn(e))
   .then(() => {
     mulai();

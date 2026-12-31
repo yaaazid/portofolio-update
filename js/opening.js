@@ -7,6 +7,12 @@ const lepasMuat = () => {
     U = [...m.querySelectorAll('u')],
     selesai = () => m.remove();
   if (calm) return selesai();
+  if (dunia.dari) {
+    // everything stands in its place already, the planet flies home over it
+    selesai();
+    document.getAnimations().forEach((q) => q.effect.target?.closest?.('#home,#nama,#kanan,#dock') && q.effect.getComputedTiming().iterations == 1 && q.finish());
+    return dunia.pulang();
+  }
   // where every icon is right now, and where it lives in the dock
   const dari = U.map((u) => u.getBoundingClientRect()),
     ke = A.map((a) => (hpL() ? a.querySelector('.ik') : a).getBoundingClientRect()),
