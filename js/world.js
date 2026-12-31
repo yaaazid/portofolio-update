@@ -18,26 +18,23 @@ const dunia = (() => {
   addEventListener('scroll', () => antre || (antre = requestAnimationFrame(() => ((antre = 0), atur()))), { passive: true });
   addEventListener('resize', atur);
   atur();
-  // the script of the world is fetched ahead: at once when someone reaches for it, otherwise when there is nothing else to do
+  // everything the world opens with is fetched ahead: at once when someone reaches for it, otherwise when there is nothing else to do
   let siap = false;
-  const ambil = () => {
+  const ambil = (e) => {
     if (siap || !a.dataset.app) return;
     siap = true;
-    const l = document.createElement('link');
-    l.rel = 'prefetch';
-    l.as = 'script';
-    l.href = a.dataset.app;
-    document.head.append(l);
+    a.dataset.app.split(' ').forEach((u) => fetch(u, { priority: e ? 'high' : 'low' }).catch(() => {}));
   };
   const c = navigator.connection;
   [a, k].forEach((e) => {
     e.addEventListener('pointerenter', ambil);
+    e.addEventListener('pointerdown', ambil);
     e.addEventListener('focus', ambil);
     e.addEventListener('click', (v) => {
       if (v.metaKey || v.ctrlKey || v.shiftKey || v.button || calm) return;
       v.preventDefault();
       if ($('#gerbang')) return;
-      ambil();
+      ambil(v);
       const r = e.querySelector('img').getBoundingClientRect(),
         g = document.createElement('div'),
         i = new Image(),
@@ -71,7 +68,7 @@ const dunia = (() => {
   return {
     muncul() {
       setTimeout(() => a.classList.add('ada'), calm ? 0 : 1350);
-      if (!c?.saveData && !/2g|3g/.test(c?.effectiveType || '')) setTimeout(() => (window.requestIdleCallback || setTimeout)(ambil), 7000);
+      if (!c?.saveData && !/2g|3g/.test(c?.effectiveType || '')) setTimeout(() => tenang().then(() => ambil()), 5000);
     },
   };
 })();

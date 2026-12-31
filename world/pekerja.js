@@ -1,0 +1,1 @@
+var[o,i]=self.name.split("|"),t=new Proxy(()=>{},{get:(e,n)=>n=="width"?100:n==Symbol.toPrimitive?()=>0:t,set:()=>!0,apply:()=>t});self.document={documentElement:{lang:o},createElement:()=>({getContext:()=>t,width:1,height:1})};import("./inti-ZDA57O6B.js").then(e=>e.mulai(+i||0));

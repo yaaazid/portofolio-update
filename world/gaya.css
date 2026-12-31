@@ -503,6 +503,39 @@ svg {
   }
 }
 /* opening */
+/* A picture of the planet floats here until the real one is ready. Only the graphics card moves it, so it stays smooth whatever else goes on. */
+#awal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 76vmin;
+  height: 76vmin;
+  margin: -38vmin;
+  pointer-events: none;
+  animation: melayang 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transition:
+    opacity 0.55s,
+    scale 0.7s cubic-bezier(0.3, 0, 0.3, 1);
+}
+@keyframes melayang {
+  25% {
+    transform: translateY(-1.8%) rotate(2.2deg);
+  }
+  75% {
+    transform: translateY(1.8%) rotate(-2.2deg);
+  }
+}
+#k {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.tampak #k {
+  opacity: 1;
+}
+.tampak #awal {
+  opacity: 0;
+  scale: 1.08;
+}
 #muat {
   position: fixed;
   left: 50%;
@@ -530,7 +563,7 @@ svg {
   background: var(--merah);
   transform: scaleX(0);
   transform-origin: 0 0;
-  transition: transform 0.25s;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 .malam #muat {
   color: var(--kertas);
@@ -625,6 +658,11 @@ svg {
     padding: 0 13px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  #awal {
+    animation: none;
+  }
+}
 
 /* the way back, and the planet that was already there when the page opened */
 #pulang {
@@ -656,22 +694,6 @@ svg {
 .merek {
   left: calc(var(--tepi) + 60px);
   line-height: 46px;
-}
-#awal {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  width: 76vmin;
-  height: 76vmin;
-  margin: -38vmin;
-  pointer-events: none;
-  transition:
-    opacity 0.5s,
-    scale 0.5s;
-}
-.tampak #awal {
-  opacity: 0;
-  scale: 0.96;
 }
 [data-malam='1'] body {
   background: #1f2350;
