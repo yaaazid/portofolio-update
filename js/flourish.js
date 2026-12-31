@@ -223,6 +223,7 @@ const menuH = (li) => {
   };
 };
 hm.onclose = () => !sh.open && len?.start();
+diamkan(hm);
 {
   const u = $('#apk');
   let tk = 0,
@@ -280,6 +281,12 @@ const ukurK = () =>
   });
 const koreo = () => {
   if (calm) return;
+  // the blocks spread once when they have all arrived
+  if (!ombak && sec == 'stack' && prog('stack') > 0.3) {
+    ombak = true;
+    if (A3) A3.dorong(6);
+  }
+  if (sentuh) return; // tilting whole panels means painting them again every frame, too much for phones
   // panels lie back and stand up as they come in
   for (const r of RE) {
     const p = cl((Y + H - r.y) / (H * 0.62));
@@ -301,11 +308,6 @@ const koreo = () => {
       r = f.getBoundingClientRect(),
       d = cl((r.top + r.height / 2 - H / 2) / H, -1, 1);
     if (d !== fotoY) f.firstElementChild.style.transform = `scale(1.1) translateY(${(fotoY = d) * -4}%)`;
-  }
-  // the blocks spread once when they have all arrived
-  if (!ombak && sec == 'stack' && prog('stack') > 0.3) {
-    ombak = true;
-    if (A3) A3.dorong(6);
   }
 };
 /** The lid of the first screen: 0 closed, 1 open. */

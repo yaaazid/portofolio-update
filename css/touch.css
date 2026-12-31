@@ -1,0 +1,47 @@
+/* Phones and tablets: what moves is moved as a finished layer, nothing is blurred or painted again while the finger is down. Loaded last. */
+@media (pointer: coarse) {
+  /* as tall as the screen can get: the address bar never stretches it */
+  #gl,
+  #bg {
+    height: 100vh;
+    height: 100lvh;
+  }
+  /* pieces of the first screen that follow the scroll live on their own layers */
+  h1 .a,
+  h1 .c,
+  .baw,
+  .sfm {
+    will-change: transform;
+  }
+  .ringan .hrf .bay {
+    display: none;
+  }
+  .fr,
+  .kpl2 .fr,
+  .sfm svg,
+  #dn .pl img {
+    filter: none !important;
+  }
+  /* without blur behind them, the bars and cards over moving things need more body of their own */
+  .ringan #dock.lg,
+  .ringan #jk.lg,
+  .ringan #km.lg {
+    --tint: rgb(251 252 255 / 0.95);
+  }
+  .ringan.gelap #dock.lg,
+  .ringan.gelap #jk.lg,
+  .ringan.gelap #km.lg {
+    --tint: rgb(28 32 48 / 0.94);
+  }
+  /* the planet rests as soon as the first screen is left */
+  #dn.diam .pl,
+  #dn.diam i {
+    animation: none;
+  }
+  #shi,
+  #su,
+  #cc,
+  #tmo {
+    overscroll-behavior: contain;
+  }
+}

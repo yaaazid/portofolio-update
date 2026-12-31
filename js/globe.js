@@ -14,30 +14,39 @@ const RD = PI / 180,
   KM = JR.reduce((a, v) => (a.push((a.at(-1) || 0) + v * 6371), a), []);
 let G3 = null,
   gulirT = 0;
-addEventListener('scroll', () => (gulirT = performance.now()), { passive: true });
-/** Waits until the visitor is not scrolling, so heavy work never lands in the middle of a movement. Not when the globe is close. */
+['scroll', 'touchstart', 'touchmove'].forEach((k) => addEventListener(k, () => (gulirT = performance.now()), { passive: true }));
+/** Waits until the visitor is not scrolling, so heavy work never lands in the middle of a movement. One piece at a time, with frames in between. When the 3D is close, only the frames are kept. */
+let antri = Promise.resolve();
 const tenang = () =>
-  new Promise((ok) => {
-    const c = () =>
-      Y > box.journey[0] - H * 1.5 && Y < box.journey[0] + box.journey[1]
-        ? ok()
-        : performance.now() - gulirT < 400
-          ? setTimeout(c, 120)
-          : window.requestIdleCallback
-            ? requestIdleCallback(ok, { timeout: 900 })
-            : setTimeout(ok, 60);
-    c();
-  });
+  (antri = antri.then(
+    () =>
+      new Promise((ok) => {
+        const lanjut = () => requestAnimationFrame(() => setTimeout(ok, sentuh ? 24 : 0)),
+          c = () =>
+            Y > (sentuh ? box.about[0] - H : box.journey[0] - H * 1.5) && Y < box.journey[0] + box.journey[1]
+              ? lanjut()
+              : performance.now() - gulirT < (sentuh ? 900 : 400)
+                ? setTimeout(c, 120)
+                : window.requestIdleCallback
+                  ? requestIdleCallback(lanjut, { timeout: 900 })
+                  : setTimeout(lanjut, 60);
+        c();
+      }),
+  ));
 /** The 3D library is not needed for the first screen: it arrives after it, then the globe is built. */
 let p3 = null;
 const muat3 = () =>
-  (p3 ??= new Promise((ok, gagal) => {
-    const e = document.createElement('script');
-    e.src = 'vendor/three.min.js';
-    e.onload = ok;
-    e.onerror = gagal;
-    document.head.append(e);
-  })
+  (p3 ??= (sentuh ? tenang() : Promise.resolve())
+    .then(
+      () =>
+        new Promise((ok, gagal) => {
+          const e = document.createElement('script');
+          e.src = 'vendor/three.min.js';
+          e.onload = ok;
+          e.onerror = gagal;
+          document.head.append(e);
+        }),
+    )
     .then(tenang)
     .then(() => {
       G3 = bola();
@@ -48,7 +57,7 @@ const muat3 = () =>
     .catch((e) => console.warn(e)));
 const bola = () => {
   const T = THREE,
-    kecil = Math.min(W, H) < 600,
+    kecil = sentuh || Math.min(W, H) < 600,
     r = new T.WebGLRenderer({ canvas: $('#gl'), alpha: true, antialias: true }),
     sc = new T.Scene(),
     c = new T.PerspectiveCamera(30, 1, 0.05, 40),
@@ -72,7 +81,7 @@ const bola = () => {
   ['day', 'lights', 'height', 'water', 'clouds', 'west', 'east', 'mask'].forEach((k) => (eU[k] = { value: null }));
   const v4 = (a) => `vec4(${a.map((v) => v.toFixed(1)).join()})`,
     bumi = new T.Mesh(
-      new T.SphereGeometry(1, 192, 128),
+      new T.SphereGeometry(1, kecil ? 112 : 192, kecil ? 72 : 128),
       new T.ShaderMaterial({
         uniforms: eU,
         vertexShader: `varying vec2 u;varying vec3 o,v;varying mat3 m;
@@ -81,9 +90,9 @@ void main(){u=uv;o=normalize(position);vec4 p=modelViewMatrix*vec4(position,1.);
 vec2 petak(vec4 b,vec2 g){return vec2((g.x-b.x)/(b.y-b.x),(g.y-b.z)/(b.w-b.z));}
 float tepi(vec2 q){vec2 e=min(q,1.-q);return smoothstep(0.,.05,min(e.x,e.y));}
 void main(){vec3 O=normalize(o),V=normalize(v),L=normalize(vec3(-.52,.5,mix(.95,1.15,lt)));vec2 g=vec2(u.x*360.-180.,u.y*180.-90.);
-vec3 E=normalize(vec3(-O.z,0.,O.x)+vec3(1e-5)),N0=cross(E,O);vec2 px=vec2(1./4096.,1./2048.);
+vec3 E=normalize(vec3(-O.z,0.,O.x)+vec3(1e-5)),N0=cross(E,O);vec2 px=vec2(${kecil ? '1./2048.,1./1024.' : '1./4096.,1./2048.'});
 float h=texture2D(height,u).r,hx=texture2D(height,u+vec2(px.x,0.)).r-h,hy=texture2D(height,u+vec2(0.,px.y)).r-h;
-vec3 G=normalize(m*O),N=normalize(m*normalize(O-(E*-hx+N0*hy)*6.));
+vec3 G=normalize(m*O),N=normalize(m*normalize(O-(E*-hx+N0*hy)*${kecil ? '3.' : '6.'}));
 float w=texture2D(water,u).r;N=normalize(mix(N,G,w));
 float dg=dot(G,L),d=dot(N,L),siang=smoothstep(-.18,.26,dg);
 vec3 c0=texture2D(day,u).rgb;
@@ -110,13 +119,14 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
 
   // country shapes and borders
   // two pictures take turns: one is shown, the next country is drawn into the other while nothing moves
-  const KZ = kecil ? 640 : 1024,
+  const KZ = kecil ? 512 : 1024,
     LP = [0, 1].map(() => {
       const kv = document.createElement('canvas');
       kv.width = kv.height = KZ;
       return { x: kv.getContext('2d'), q: new T.CanvasTexture(kv), i: -1, mr: new T.Vector4(0, 1, 0, 1) };
     }),
     garisM = new T.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+  if (kecil) LP.forEach(({ q }) => ((q.generateMipmaps = false), (q.minFilter = T.LinearFilter)));
   let NGR = null,
     msk = 0; // the picture on show
   const luas = TRIP.map(() => 12), // height of each country in degrees, sets how close the camera goes
@@ -188,10 +198,13 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
   const muatB = async () => {
     const L = new T.TextureLoader(),
       an = Math.min(8, r.capabilities.getMaxAnisotropy()),
-      s = kecil ? '-small' : '',
       A = ['day', 'lights', 'height', 'water', 'clouds'],
       // Chromium can decode pictures away from the main thread and hand them over the right way up
-      B = CHR && new T.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }),
+      // (the pictures for phones are already stored upside down, so every browser can do it there)
+      B = kecil
+        ? window.createImageBitmap && new T.ImageBitmapLoader()
+        : CHR && new T.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }),
+      alamat = (k) => `img/earth/${kecil ? 'hp-' : ''}${k}.webp`,
       ambil = (u) =>
         B
           ? B.loadAsync(u).then((x) => {
@@ -200,7 +213,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
               q.needsUpdate = true;
               return q;
             })
-          : L.loadAsync(u),
+          : L.loadAsync(u).then((q) => ((q.flipY = !kecil), q)),
       siap = async (k, q) => {
         await tenang(); // one upload at a time
         q.anisotropy = an;
@@ -228,14 +241,14 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       })
       .catch((e) => console.warn(e));
     try {
-      const x = await Promise.all(A.map((k) => ambil(`img/earth/${k == 'day' ? k + s : k}.webp`)));
+      const x = await Promise.all(A.map((k) => ambil(alamat(k))));
       for (const [i, q] of x.entries()) {
         q.wrapS = T.RepeatWrapping;
         await siap(A[i], q);
       }
       eU.ada.value = 1;
       segar();
-      const y = await Promise.all(['west', 'east'].map((k) => ambil(`img/earth/${k + s}.webp`)));
+      const y = await Promise.all(['west', 'east'].map((k) => ambil(alamat(k))));
       await siap('west', y[0]);
       await siap('east', y[1]);
       eU.hd.value = 1;
@@ -287,7 +300,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
             .normalize()
             .multiplyScalar(h * (ud ? 1.02 : 1.001)),
         cv = new T.CubicBezierCurve3(p, tg(p), tg(q), q),
-        g = new T.TubeGeometry(cv, 72, ud ? 0.0024 : 0.0018, 8),
+        g = new T.TubeGeometry(cv, kecil ? 44 : 72, ud ? 0.0024 : 0.0018, kecil ? 5 : 8),
         e = new T.Mesh(g, apL);
       gb.add(e);
       return { e, cv, n: g.index.count };
@@ -527,13 +540,15 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
     m1 = new T.Matrix4(),
     q1 = new T.Quaternion(),
     yy = new T.Vector3(0, 1, 0);
-  let dp = Math.min(devicePixelRatio || 1, 1.75),
+  // on phones the picture is as tall as the screen can get, so it never has to be rebuilt when the address bar moves
+  let HG = H;
+  let dp = Math.min(devicePixelRatio || 1, sentuh ? 1.5 : 1.75),
     rx = 0,
     ry = -107 * RD,
     zz = 5;
   const layarP = (i) => {
     v1.copy(V(TRIP[i], 1)).applyEuler(gb.rotation).project(c);
-    return [((v1.x + 1) * W) / 2, ((1 - v1.y) * H) / 2];
+    return [((v1.x + 1) * W) / 2, ((1 - v1.y) * HG) / 2];
   };
   // k: big label for the current country. Small ones sit on the outer side of the leg (ar), clear of the vehicle.
   const label = (e, i, k, o, ar, ax) => {
@@ -542,7 +557,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
     const dpn = v1.dot(v2) > 0.12;
     v1.project(c);
     const x = ((v1.x + 1) * W) / 2,
-      y = ((1 - v1.y) * H) / 2,
+      y = ((1 - v1.y) * HG) / 2,
       on = dpn && o > 0.02 && y > 60 && y < H - 60 && x > (W > 760 && W > H ? 330 : 30) && x < W - 30 && !(!k && W <= 760 && y < 165 && x > W * 0.3); // phones: the small ones not under the distance box
     e.style.opacity = on ? o : 0;
     e.style.visibility = on ? '' : 'hidden';
@@ -568,8 +583,9 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       return panas(this);
     },
     size() {
+      HG = sentuh ? Math.max(H, $('#gl').clientHeight) : H;
       r.setPixelRatio(dp);
-      r.setSize(W, H, false);
+      r.setSize(W, HG, false);
       c.aspect = W / H;
       // free space between the distance box and the card, 70 px kept for the name above the pin
       const a = $('#km'),
@@ -579,8 +595,8 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       naik = cl(0.5 - (a.offsetTop + a.offsetHeight + 70 + atasB - 14) / 2 / H, -0.05, 0.2);
     },
     slow() {
-      if (dp > 0.8) {
-        dp *= 0.82;
+      if (dp > (sentuh ? 1 : 0.8)) {
+        dp = Math.max(dp * 0.82, sentuh ? 1 : 0.8);
         this.size();
       }
     },
@@ -623,7 +639,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       topeng(n, n + arahU, k < 0.01 || k > 0.99);
       eU.mo.value = NGR ? (tiba ? ss(0.62, 0.95, k) : 1 - ss(0.06, 0.45, k)) * ss(0.7, 1, o.masuk) * (1 - o.keluar) : 0;
       // while the title is on screen the Earth rises below it like a horizon
-      c.setViewOffset(W, H, -(wd ? 0.16 * o.masuk : 0) * W, ((wd ? 0 : naik * o.masuk) - (1 - o.masuk) * 0.62) * H, W, H);
+      c.setViewOffset(W, H, -(wd ? 0.16 * o.masuk : 0) * W, ((wd ? 0 : naik * o.masuk) - (1 - o.masuk) * 0.62) * H, W, HG);
       c.updateMatrixWorld();
       arc.forEach((a, j) => {
         const z = j < i ? 1 : j === i ? k : 0;

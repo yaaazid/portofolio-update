@@ -224,7 +224,7 @@ const balok = () => {
     lx = 1 / rs;
     ly = rs;
     D = h0 / u / (2 * Math.tan((FOV * PI) / 360));
-    r.setPixelRatio(Math.min(devicePixelRatio, hemat ? 1 : W > 760 ? 1.75 : 2));
+    r.setPixelRatio(Math.min(devicePixelRatio, sentuh ? 1.5 : hemat ? 1 : 1.75));
     r.setSize(w0, h0, false);
     cam.aspect = w0 / h0;
     cam.position.z = D;
@@ -483,6 +483,6 @@ const siapkanA = async () => {
 const alatF = (dt, v) => {
   const a = Y - box.stack[0];
   if (A3 === false || a < -H || a > box.stack[1]) return;
-  buatA();
+  if (!sentuh) buatA(); // phones get it in small pieces, see siapkanA
   if (A3) A3.tik(dt, ss(0, 0.42, cl((a + H * 0.6) / (box.stack[1] - H * 0.6))), v);
 };

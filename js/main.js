@@ -21,7 +21,10 @@ let Y = scrollY,
   gelap = null,
   bgT = 0,
   bgS = '',
-  ganjil = 0;
+  ganjil = 0,
+  macet = 0,
+  kataY = 0,
+  kataX = 0;
 const layout = () => {
     W = innerWidth;
     H = innerHeight;
@@ -30,6 +33,9 @@ const layout = () => {
       box[s] = [e.offsetTop, e.offsetHeight];
     });
     ukurK();
+    // where the big word rests, so the loop never has to ask the page for it
+    kataX = kataY = 0;
+    for (let e = $('#kata'); e && !e.classList.contains('pin'); e = e.offsetParent) ((kataX += e.offsetLeft), (kataY += e.offsetTop));
     segar();
   },
   prog = (s, y = Y) => cl((y - box[s][0]) / Math.max(1, box[s][1] - H));
@@ -125,6 +131,15 @@ const frame = (nw, force) => {
   if (!calm || !diam) alatF(dt, (Y - lastY) / Math.max(dt, 0.001)); // the 3D tools move on their own
   if (diam && !live && sec != 'journey') return;
   baru = false;
+  // a computer that cannot keep up while scrolling gets Lite by itself, for this visit
+  if (!hemat && !S.fxm && clk > 3 && !diam && raw < 0.25) {
+    macet = raw > 0.024 ? macet + 1 : Math.max(0, macet - 0.7);
+    if (macet > 45) {
+      S.fx = 'lite';
+      pakai();
+      tanda();
+    }
+  }
   const vel = (Y - lastY) / Math.max(dt, 0.001);
   lastY = Y;
   mx += (tx - mx) * 0.09;
@@ -223,8 +238,8 @@ const frame = (nw, force) => {
     const b = $('.baw');
     b.style.opacity = o;
     b.style.transform = `translateY(${p * H * 0.3}px)`;
-    const r = $('#kata').getBoundingClientRect(),
-      dekat = cy > r.top - 60 && cy < r.bottom + 60 && cx > 0 && p < 0.05;
+    const r = sentuh ? { top: kataY, left: kataX } : $('#kata').getBoundingClientRect(),
+      dekat = !sentuh && cy > r.top - 60 && cy < r.bottom + 60 && cx > 0 && p < 0.05;
     hf.forEach((h) => {
       const a = cl((p - h.s * 0.9) / 0.76),
         e = a * a * (0.75 + 0.25 * a),
@@ -331,7 +346,7 @@ const frame = (nw, force) => {
       G3.draw({ u, t: clk, force, mx, my, putar: put, masuk: ms, keluar: kl });
       $('#gl').style.opacity = ss(box.journey[0] - H * 0.8, box.journey[0] - H * 0.1, Y) * (1 - kl);
       slow = mix(slow, raw, 0.05);
-      if (!force && clk > 5 && slow > 0.032 && slow < 0.3) {
+      if (!force && clk > 5 && slow > (sentuh ? 0.042 : 0.032) && slow < 0.3) {
         G3.slow();
         slow = 0.016;
       }
@@ -364,6 +379,8 @@ const loop = (n) => {
 };
 let rs;
 addEventListener('resize', () => {
+  // the address bar of a phone comes and goes while scrolling: that is not a new size
+  if (sentuh && innerWidth == W && Math.abs(innerHeight - H) < 180) return;
   clearTimeout(rs);
   rs = setTimeout(() => {
     if (!hrf.length) return; // not started yet, the start measures everything itself

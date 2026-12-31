@@ -1,5 +1,7 @@
 /* Liquid glass refraction and the glass hero word */
-const CHR = !!(
+const CHR =
+  !matchMedia('(pointer: coarse)').matches && // bending light is far too much work for phones
+  !!(
   navigator.userAgentData?.brands?.some((b) => /Chromium/.test(b.brand)) ||
   (/Chrome\//.test(navigator.userAgent) && !/CriOS/.test(navigator.userAgent))
 );

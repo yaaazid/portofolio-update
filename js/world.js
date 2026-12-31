@@ -13,7 +13,9 @@ const dunia = (() => {
     a.classList.toggle('kecil', n > 1);
     k.classList.toggle('ada', n > 1);
   };
-  addEventListener('scroll', atur, { passive: true });
+  // once per frame at most, together with everything else
+  let antre = 0;
+  addEventListener('scroll', () => antre || (antre = requestAnimationFrame(() => ((antre = 0), atur()))), { passive: true });
   addEventListener('resize', atur);
   atur();
   // the script of the world is fetched ahead: at once when someone reaches for it, otherwise when there is nothing else to do

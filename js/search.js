@@ -200,6 +200,7 @@ window.visualViewport?.addEventListener('resize', () => {
   tinggi();
 });
 sp.onclose = () => len?.start();
+diamkan(sp);
 sp.oncancel = (e) => {
   e.preventDefault();
   tutupC();

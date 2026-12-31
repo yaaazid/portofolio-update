@@ -1,6 +1,21 @@
 /* Quick look sheets, photo gallery, message composer, route player */
 const sh = $('#sh');
 let SL = null;
+// phones: the page behind an open sheet stays where it is; only boxes with their own scroll move
+const diamkan = (d) =>
+  sentuh &&
+  d.addEventListener(
+    'touchmove',
+    (e) => {
+      for (let q = e.target; q && q != d.parentNode; q = q.parentElement) {
+        const o = getComputedStyle(q);
+        if ((/auto|scroll/.test(o.overflowY) && q.scrollHeight > q.clientHeight + 1) || (/auto|scroll/.test(o.overflowX) && q.scrollWidth > q.clientWidth + 1)) return;
+      }
+      if (e.cancelable) e.preventDefault();
+    },
+    { passive: false },
+  );
+diamkan(sh);
 const isiS = () => {
     const { a, i, r, j } = SL;
     sh.classList.toggle('cv', r == rCv);

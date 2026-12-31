@@ -17,7 +17,8 @@ WORK.forEach((w) => {
   w.pl = [mx3(putih, c, 0.16), mx3(putih, c, 0.38), putih, mx3(putih, c, 0.6)]; // light theme
 });
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches,
-  mq = matchMedia('(prefers-color-scheme:dark)');
+  mq = matchMedia('(prefers-color-scheme:dark)'),
+  sentuh = matchMedia('(pointer: coarse)').matches; // phones and tablets: the page is moved by the device itself, nothing stands between finger and scroll
 let W = innerWidth,
   H = innerHeight;
 const DEF = { tema: 'auto', acc: 'blue', wall: 'flow', fx: 'mid', fxm: 0, glass: 44, ts: 100, lang: 'en' };
@@ -26,7 +27,7 @@ try {
   S = { ...DEF, ...JSON.parse(localStorage.getItem('ydt-os') || '{}') };
 } catch {}
 if (!ACC[S.acc]) S.acc = 'blue';
-if (!S.fxm && S.fx == 'lite') S.fx = 'mid'; // everyone starts on Balanced, fxm: the visitor picked the level themselves
+if (!S.fxm) S.fx = sentuh ? 'lite' : 'mid'; // phones start on Lite, computers on Balanced. fxm: the visitor picked the level themselves
 const simpan = () => {
     try {
       localStorage.setItem('ydt-os', JSON.stringify(S));
@@ -40,7 +41,7 @@ const simpan = () => {
 let len = null;
 try {
   // boxes with their own scroll keep the wheel and the finger, the page behind them does not move
-  if (!calm) len = new Lenis({ lerp: 0.13, prevent: (e) => /^(shi|su|cc|tmo)$/.test(e.id) && e.scrollHeight > e.clientHeight + 1 });
+  if (!calm && !sentuh) len = new Lenis({ lerp: 0.13, prevent: (e) => /^(shi|su|cc|tmo)$/.test(e.id) && e.scrollHeight > e.clientHeight + 1 });
 } catch {}
 const ke = (y, h = 1) => {
   if (h && putarR) rute(false); // going somewhere else stops the route player
