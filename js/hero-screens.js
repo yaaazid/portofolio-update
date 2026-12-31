@@ -1,4 +1,4 @@
-/* Floating project screens in the hero: x, y (percent of the screen), width, tilt, depth. Laptop, then phone and upright tablet, then a phone on its side. */
+/* Floating project screens in the hero: x, y (percent of the screen), width, tilt, depth. Laptop, then phone and upright tablet, then a phone on its side, then the almost square ones. */
 // a phone held sideways: very little height, so the dock moves to the left edge
 const miring = () => H <= 500 && W > 560;
 /* Sets follow that order. */
@@ -7,10 +7,10 @@ const APG = [
     [0.8, 9, 'min(20vw,400px)', -8, 1, 'escape'],
     [78.6, 9, 'min(20vw,400px)', 7, 0.8, 'fajar'],
     [1.5, 55, 'min(21.5vw,430px)', 6, 0.65, 'teduh'],
-    [77, 54, 'min(21.5vw,430px)', -6, 1.1, 'bidik'],
+    [77, 46, 'min(21.5vw,430px)', -6, 1.1, 'bidik'], // leaves the corner to the small planet,
   ],
   [
-    [31, 8.8, '38vw', -4, 0.7, 'escape'],
+    [31, 8.8, 'min(38vw,20vh)', -4, 0.7, 'escape'],
     [-5, 74, '36vw', -9, 0.8, 'fajar'],
     [31, 69.5, '38vw', 0, 1.1, 'teduh'],
     [69, 74, '36vw', 9, 0.8, 'bidik'],
@@ -20,6 +20,19 @@ const APG = [
     [79, 17, '20vw', 7, 0.8, 'fajar'],
     [8, 60, '20vw', 6, 0.65, 'teduh'],
     [78, 58, '21vw', -6, 1.1, 'bidik'],
+  ],
+  // upright but almost square: a 4:3 tablet, then an unfolded phone
+  [
+    [36.5, 8.8, 'min(27vw,21vh)', -4, 0.7, 'escape'],
+    [-5, 74, '36vw', -9, 0.8, 'fajar'],
+    [31, 69.5, '38vw', 0, 1.1, 'teduh'],
+    [69, 74, '36vw', 9, 0.8, 'bidik'],
+  ],
+  [
+    [36.5, 8.8, 'min(27vw,20vh)', -4, 0.7, 'escape'],
+    [-3, 81, '32vw', -9, 0.8, 'fajar'],
+    [34, 77, '32vw', 0, 1.1, 'teduh'],
+    [71, 81, '32vw', 9, 0.8, 'bidik'],
   ],
 ];
 /** On phones these turn into an iPhone. Escape stays a wide iPad there, because it sits above the headline. */
@@ -33,7 +46,7 @@ $('#apung').innerHTML = APG[0]
 const mly = $$('.mly');
 let mlyP = -1;
 const pasM = () => {
-  const m = miring() ? 2 : W <= 760 || W < H ? 1 : 0;
+  const m = miring() ? 2 : W <= 760 || W < H ? (W / H < 0.7 ? 1 : W <= 760 ? 4 : 3) : 0;
   mly.forEach((e, i) => {
     const a = APG[m][i];
     e.style.setProperty('--x', a[0] + '%');

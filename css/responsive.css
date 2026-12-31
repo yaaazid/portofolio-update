@@ -639,3 +639,10 @@
     font-size: 12px;
   }
 }
+/* unfolded phones and small tablets held upright: the headline leaves room for the screens around it */
+@media (min-width: 561px) and (max-width: 760px) and (min-height: 501px) {
+  h1,
+  html[lang='id'] h1 {
+    font-size: min(6.4vw, 5vh);
+  }
+}

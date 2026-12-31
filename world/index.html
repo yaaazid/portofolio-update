@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Keliling World | Yazid Denny Troya</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="description" content="A small 3D planet with the 22 places of one trip. Walk around it, collect the stamps, and start the big moment of every country." />
+    <link rel="canonical" href="https://yazidtroya.my.id/world/" />
+    <meta property="og:title" content="Keliling World" />
+    <meta property="og:description" content="A small 3D planet with the 22 places of one trip." />
+    <meta property="og:url" content="https://yazidtroya.my.id/world/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://yazidtroya.my.id/img/w/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../img/w/planet-mini.webp" type="image/webp" />
+    <meta name="theme-color" content="#7fd0d8" />
+    <script>
+      // language and theme come from the portfolio
+      try {
+        var o = JSON.parse(localStorage.getItem('ydt-os') || '{}');
+        document.documentElement.lang = o.lang == 'id' ? 'id' : 'en';
+        var k = JSON.parse(localStorage.getItem('keliling') || '{}').malam;
+        if (k === undefined ? o.tema == 'dark' || ((!o.tema || o.tema == 'auto') && matchMedia('(prefers-color-scheme: dark)').matches) : k) document.documentElement.dataset.malam = 1;
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="bungee.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="gaya.css?v=aae1f029" />
+  </head>
+  <body data-mode="bola">
+    <canvas id="k" aria-label="Planet kecil yang bisa diputar dan dijelajahi"></canvas>
+    <div id="tirai" aria-hidden="true"></div>
+    <img id="awal" src="../img/w/planet.webp" alt="" />
+    <a id="pulang" href="../" aria-label="Back to the portfolio">
+      <svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7" /></svg>
+    </a>
+    <h1 class="merek">keliling</h1>
+    <div id="muat"><span>Merakit dunia</span><b><i></i></b></div>
+    <div id="atas">
+      <button type="button" id="bp" aria-expanded="false" aria-controls="paspor">Paspor <b id="jml">0/22</b></button>
+    </div>
+    <div id="kata" role="status"></div>
+    <div id="stempel" role="status"></div>
+    <div id="petunjuk"></div>
+    <div id="bawah">
+      <button type="button" id="jl">Jelajahi planet</button>
+      <div id="alat">
+        <button type="button" id="bg" aria-label="Lihat seluruh planet" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" /><path d="M3.500 15.500c-2 2.500-1.500 4 1 3.500 3.500-.7 9-4 12.500-7.500 3-3 4.500-6 3.500-7.500-.7-1-2.500-.8-4.500.4" /></svg>
+        </button>
+        <button type="button" id="sr" aria-label="Nyalakan suara">
+          <svg viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z" /><path class="h" d="M15.500 9.500a4 4 0 0 1 0 5M18 7a7.500 7.500 0 0 1 0 10" /><path class="m" d="M16 9.500l5 5M21 9.500l-5 5" /></svg>
+        </button>
+        <button type="button" id="ml" aria-label="Ganti ke malam">
+          <svg viewBox="0 0 24 24"><path class="b" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z" /><g class="s"><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400" /></g></svg>
+        </button>
+      </div>
+    </div>
+    <button type="button" id="ak" inert><kbd>E</kbd><span></span></button>
+    <div id="joy" aria-hidden="true"><i></i></div>
+    <button type="button" id="lc">Loncat</button>
+    <aside id="paspor" aria-label="Paspor" inert>
+      <header>
+        <h2>Paspor</h2>
+        <button type="button" id="tp" aria-label="Tutup paspor"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </header>
+      <p id="prog"></p>
+      <div id="kisi"></div>
+    </aside>
+    <p id="maaf">Planet ini butuh WebGL 2, dan browser ini belum mendukungnya. Coba buka di Chrome, Edge, atau Safari versi baru.</p>
+    <script>
+      (function () {
+        var p = document.getElementById('pulang'),
+          id = document.documentElement.lang == 'id';
+        if (id) p.setAttribute('aria-label', 'Kembali ke portofolio');
+        p.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+          // back to the very spot the visitor came from
+          if (history.length > 1 && document.referrer.indexOf(location.origin + '/') == 0 && document.referrer.indexOf('/world') < 0) {
+            e.preventDefault();
+            history.back();
+          }
+        });
+      })();
+    </script>
+    <script type="module" src="app.js?v=0e002fed"></script>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 /* The opening screen (markup and styles in index.html) hands its icons over to the dock */
 const MUAT = 1150; // shown at least this long, in ms since the page was opened, so it never just flickers
 const lepasMuat = () => {
+  dunia.muncul();
   const m = $('#muat'),
     A = [...dk.children],
     U = [...m.querySelectorAll('u')],

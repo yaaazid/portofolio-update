@@ -1,0 +1,251 @@
+/* The small planet: a sticker in the corner of the first screen, and a pill in the bar */
+#dn {
+  --s: clamp(92px, min(12.4vw, 20vh), 190px);
+  position: fixed;
+  z-index: 7;
+  right: max(22px, env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: var(--s);
+  height: var(--s);
+  color: #1d1b26;
+  text-decoration: none;
+  transform-origin: 100% 100%;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 60%;
+  scale: 0.5;
+  transition:
+    translate 0.8s var(--pt),
+    scale 0.7s var(--pt),
+    opacity 0.25s,
+    visibility 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+#dn.ada {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+#dn .pl {
+  position: absolute;
+  inset: 0;
+  transition: scale 0.45s var(--pt);
+  animation: dnAyun 7s ease-in-out infinite;
+}
+#dn .pl img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 12px #0b143038);
+}
+/* the plane keeps going round */
+#dn i {
+  position: absolute;
+  inset: 0;
+  animation: dnPutar 15s linear infinite;
+}
+#dn svg {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  width: 27%;
+  margin-left: -13.5%;
+  overflow: visible;
+}
+#dn .t {
+  fill: #fffdf7;
+  stroke: #fffdf7;
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+#dn .b {
+  fill: #e0402f;
+  stroke: #231a2b;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+#dn .k {
+  fill: #cfe9ff;
+  stroke: #231a2b;
+  stroke-width: 1.4;
+}
+#dn .p {
+  fill: none;
+  stroke: #fffdf7;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+#dn .lb {
+  position: absolute;
+  right: calc(100% - var(--s) * 0.2);
+  bottom: calc(100% - var(--s) * 0.17);
+  padding: 9px 15px;
+  border: 1.5px solid #1d1b26;
+  border-radius: 17px 17px 3px 17px;
+  background: #fffdf7;
+  font-size: 14.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform-origin: 100% 100%;
+  transition:
+    scale 0.4s var(--pt),
+    opacity 0.2s;
+}
+#dn .lb b {
+  font-weight: 700;
+}
+#dn.diam .lb {
+  scale: 0.4;
+  opacity: 0;
+}
+@media (hover: hover) {
+  #dn:hover .pl {
+    scale: 1.07;
+  }
+}
+#dn:active .pl {
+  scale: 0.95;
+}
+#dn:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+#dn.kecil {
+  scale: 0.32;
+  right: 7px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+@keyframes dnAyun {
+  50% {
+    rotate: 5deg;
+  }
+}
+@keyframes dnPutar {
+  to {
+    rotate: 360deg;
+  }
+}
+/* the bar */
+#dnk {
+  height: 46px;
+  padding: 0 17px 0 6px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#dnk img {
+  display: block;
+  transition: rotate 0.6s var(--pt);
+}
+@media (hover: hover) {
+  #dnk:hover img {
+    rotate: 40deg;
+  }
+}
+@media (max-width: 1000px) {
+  #dnk {
+    width: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  #dnk span {
+    display: none;
+  }
+}
+/* Phones and tablets: the corner belongs to the page once the first screen is left, the planet moves into the bar */
+@media (max-width: 1100px) {
+  #dn.kecil {
+    scale: 0.2;
+    opacity: 0;
+    visibility: hidden;
+  }
+  #dn.kecil .pl,
+  #dn.kecil i {
+    animation: none;
+  }
+  #dnk {
+    transition:
+      scale 0.45s var(--pt),
+      opacity 0.2s,
+      visibility 0.3s;
+  }
+  #dnk:not(.ada) {
+    scale: 0.3;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (max-width: 760px) {
+  #dn {
+    --s: clamp(84px, 25vw, 112px);
+    right: 14px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  #dn .lb {
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+  #dnk {
+    margin-left: auto;
+    pointer-events: auto;
+    order: 1;
+  }
+  #kanan #cb {
+    order: 2;
+  }
+}
+@media (max-height: 500px) and (min-width: 561px) {
+  #dn {
+    --s: 92px;
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: 12px;
+  }
+  /* above the planet, so it stays off the text */
+  #dn .lb {
+    right: -4px;
+    bottom: calc(100% - 4px);
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  /* no room in the bar here: the way in stays on the first screen */
+  #dnk {
+    display: none;
+  }
+}
+/* going in: the sky of the planet opens from where it was touched */
+#gerbang {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #a9dde0;
+}
+#gerbang.malam {
+  background: #1f2350;
+}
+#gerbang img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 76vmin;
+  height: 76vmin;
+  transform-origin: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #dn .pl,
+  #dn i {
+    animation: none;
+  }
+}
+@media print {
+  #dn,
+  #dnk {
+    display: none;
+  }
+}
