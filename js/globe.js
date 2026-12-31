@@ -66,7 +66,7 @@ const bola = () => {
   // Satellite Earth: daylight, city lights, relief, water glint and drifting clouds.
   // west and east are sharper pictures of the regions on the route. mask holds the highlighted country.
   const WEST = [-22, 62, 8, 62],
-    EAST = [66, 132, -14, 50],
+    EAST = [66, 142, -14, 50],
     lt = { value: 0 }, // 1 in the light theme
     eU = {
       lt,
@@ -93,29 +93,85 @@ void main(){vec3 O=normalize(o),V=normalize(v),L=normalize(vec3(-.52,.5,mix(.95,
 vec3 E=normalize(vec3(-O.z,0.,O.x)+vec3(1e-5)),N0=cross(E,O);vec2 px=vec2(${kecil ? '1./2048.,1./1024.' : '1./4096.,1./2048.'});
 float h=texture2D(height,u).r,hx=texture2D(height,u+vec2(px.x,0.)).r-h,hy=texture2D(height,u+vec2(0.,px.y)).r-h;
 vec3 G=normalize(m*O),N=normalize(m*normalize(O-(E*-hx+N0*hy)*${kecil ? '3.' : '6.'}));
-float w=texture2D(water,u).r;N=normalize(mix(N,G,w));
+float w=texture2D(water,u).r;N=normalize(mix(N,G,max(w,.55*hd)));
 float dg=dot(G,L),d=dot(N,L),siang=smoothstep(-.18,.26,dg);
 vec3 c0=texture2D(day,u).rgb;
 if(hd>.5){vec2 a=petak(${v4(WEST)},g),b=petak(${v4(EAST)},g);c0=mix(c0,texture2D(west,a).rgb,tepi(a));c0=mix(c0,texture2D(east,b).rgb,tepi(b));}
-vec3 c=pow(c0,vec3(1.62))*1.5;c*=1.-.42*smoothstep(.45,1.1,dot(c,vec3(.33)));c=mix(c,c*vec3(.85,1.02,1.12)+vec3(.0,.028,.085),w);
+vec3 c=pow(c0,vec3(1.8))*1.22;c*=1.-.5*smoothstep(.34,1.,dot(c,vec3(.33)));c=mix(c,c*vec3(.95,1.02,1.06)+vec3(.0,.006,.02),w);
 if(ada<.5)c=vec3(.03,.12,.3);
-float jau=smoothstep(.1,.7,distance(O,normalize(f)));
-vec2 cu=vec2(u.x+t*.00035,u.y);float k=mix(1.,mix(.04,.8,jau),dkt)*ada,aw=texture2D(clouds,cu).r*k,by=texture2D(clouds,cu+vec2(-.0025,-.0025)).r*k;
+float jau=smoothstep(.45,1.1,distance(O,normalize(f)));
+vec2 cu=vec2(u.x+t*.00035,u.y);float k=mix(.85,.5*jau,dkt)*ada,aw=texture2D(clouds,cu).r*k,by=texture2D(clouds,cu+vec2(-.0025,-.0025)).r*k;
 c*=1.-by*.4;
 vec3 q=c*(.07+1.22*max(d,0.)+.12*siang);
-vec3 I=normalize(L+V);q+=vec3(1.,.93,.8)*pow(max(dot(G,I),0.),80.)*w*.34*siang*(1.-aw);
+vec3 I=normalize(L+V);q+=vec3(1.,.93,.8)*pow(max(dot(G,I),0.),120.)*w*.1*siang*(1.-aw);
 q=mix(q,vec3(1.)*(.06+1.02*max(dg,0.)),aw*.88);
 vec3 ml=c*mix(.05,.2,lt)+vec3(.004,.009,.024)+vec3(1.,.72,.36)*pow(texture2D(lights,u).r,1.5)*1.7*(1.-aw*.6)*ada;
 q=mix(ml,q,siang);
-// highlighted country: soft gold fill (red channel) and a bright outline (green channel), the rest steps back
+// highlighted country: a light gold fill, the rest steps back a little; its outline is a real line, see pita
 if(mo>.002){vec2 a=petak(mr,g);vec4 s=a.x>0.&&a.x<1.&&a.y>0.&&a.y<1.?texture2D(mask,a):vec4(0.);
-q*=1.-.3*mo*(1.-max(s.r,s.g));q=mix(q,q*vec3(1.2,1.1,.8)+vec3(.13,.075,.0),s.r*mo);q=mix(q,vec3(1.,.78,.2)*1.5,s.g*mo);}
-float fr=1.-max(dot(G,V),0.);q+=vec3(.22,.5,1.)*pow(fr,3.2)*(.08+.9*smoothstep(-.25,.5,dg))*mix(1.,.55,dkt);
-q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
+q*=1.-.14*mo*(1.-s.r);q=mix(q,q*vec3(1.22,1.12,.82)+vec3(.1,.06,.0),s.r*mo);}
+float fr=1.-max(dot(G,V),0.);q+=vec3(.2,.5,1.)*pow(fr,mix(3.2,5.,dkt))*(.08+.9*smoothstep(-.25,.5,dg))*mix(1.,.6,dkt);
+q=q/(1.+q*.3)*1.1;q=pow(q,vec3(.4545));gl_FragColor=vec4(clamp(mix(q,q*q*(3.-2.*q),.45),0.,1.),1.);}`,
       }),
     );
   bumi.rotation.y = -PI / 2; // texture longitude 0 faces the same way as ll(0, 0)
   gb.add(bumi);
+
+  // Lines of a steady width on the screen: a full colour with a dark edge, sharp at any distance.
+  const layarU = { value: new T.Vector2(1, 1) },
+    tajam = { value: 0.5 },
+    pitaM = (warna, lebar, { tepi = 0, ujung = 1, padat = 1 } = {}) =>
+      new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: T.DoubleSide,
+        uniforms: { layar: layarU, tajam, warna: { value: new T.Color(warna).convertLinearToSRGB() }, lebar: { value: lebar + tepi * 2 }, ujung: { value: ujung }, padat: { value: padat }, maju: { value: 2 } },
+        vertexShader: `uniform vec2 layar;uniform float lebar,ujung;attribute vec3 lain;attribute vec3 sisi;varying vec3 q;varying float s;
+void main(){vec4 A=projectionMatrix*modelViewMatrix*vec4(position,1.),B=projectionMatrix*modelViewMatrix*vec4(lain,1.);vec2 a=A.xy/A.w*layar*.5,b=B.xy/B.w*layar*.5,d=b-a;float l=length(d),w=lebar*.5+1.;d=l>1e-4?d/l:vec2(1.,0.);
+vec4 P=mix(A,B,sisi.y);float e=(sisi.y*2.-1.)*w*ujung;P.xy+=(vec2(-d.y,d.x)*sisi.x*w+d*e)*2./layar*P.w;q=vec3(sisi.y*l+e,sisi.x*w,l);s=sisi.z;gl_Position=P;}`,
+        fragmentShader: `uniform vec3 warna;uniform float lebar,tajam,padat,maju;varying vec3 q;varying float s;
+void main(){if(s>maju)discard;float d=length(vec2(max(max(-q.x,q.x-q.z),0.),q.y)),a=1.-smoothstep(lebar*.5-tajam,lebar*.5+tajam,d);if(a*padat<.004)discard;gl_FragColor=vec4(warna,a*padat);}`,
+      }),
+    /** Geometry for `pitaM` out of lists of points [x, y, z, x, y, z, ...]. */
+    pitaG = (L) => {
+      const n = L.reduce((s, p) => s + p.length / 3 - 1, 0),
+        a = new Float32Array(n * 12),
+        b = new Float32Array(n * 12),
+        c = new Float32Array(n * 12),
+        x = new Uint32Array(n * 6);
+      let k = 0;
+      L.forEach((p) => {
+        const m = p.length / 3 - 1;
+        for (let i = 0; i < m; i++, k++) {
+          for (let v = 0; v < 4; v++)
+            for (let j = 0; j < 3; j++) {
+              const o = (k * 4 + v) * 3 + j;
+              a[o] = p[i * 3 + j];
+              b[o] = p[i * 3 + 3 + j];
+              c[o] = j == 0 ? (v & 1 ? 1 : -1) : j == 1 ? v >> 1 : (i + (v >> 1)) / m;
+            }
+          x.set([0, 1, 2, 2, 1, 3].map((v) => k * 4 + v), k * 6);
+        }
+      });
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.BufferAttribute(a, 3));
+      g.setAttribute('lain', new T.BufferAttribute(b, 3));
+      g.setAttribute('sisi', new T.BufferAttribute(c, 3));
+      g.setIndex(new T.BufferAttribute(x, 1));
+      return g;
+    },
+    /** The dark edge below, the colour on top. */
+    pita = (g, tepi, isi, urut) =>
+      [tepi, isi].map((m, i) => {
+        const e = new T.Mesh(g, m);
+        e.frustumCulled = false;
+        e.renderOrder = urut + i;
+        gb.add(e);
+        return e;
+      }),
+    GELAP = '#0b1530',
+    tipisL = kecil ? 0.8 : 1,
+    batasM = [pitaM(GELAP, 3.2 * tipisL, { tepi: 1.3 * tipisL }), pitaM('#ffd21c', 3.2 * tipisL)];
 
   // country shapes and borders
   // two pictures take turns: one is shown, the next country is drawn into the other while nothing moves
@@ -125,7 +181,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       kv.width = kv.height = KZ;
       return { x: kv.getContext('2d'), q: new T.CanvasTexture(kv), i: -1, mr: new T.Vector4(0, 1, 0, 1) };
     }),
-    garisM = new T.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+    garisM = pitaM('#ffffff', kecil ? 1 : 1.15, { ujung: 0, padat: 0 });
   if (kecil) LP.forEach(({ q }) => ((q.generateMipmaps = false), (q.minFilter = T.LinearFilter)));
   let NGR = null,
     msk = 0; // the picture on show
@@ -166,20 +222,18 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
           );
         kx2.closePath();
       });
-      kx2.globalCompositeOperation = 'lighter';
       kx2.fillStyle = '#f00';
       kx2.fill();
-      kx2.lineJoin = 'round';
-      const z = s / (30.7 * (dekat(i) - 1)); // share of the screen height the picture takes
-      [
-        [11, 0.22],
-        [6, 0.3],
-        [2.6, 1],
-      ].forEach(([l, o]) => {
-        kx2.strokeStyle = `rgba(0,255,0,${o})`;
-        kx2.lineWidth = ((l * KZ) / (Math.max(0.12, z) * 900)) * (kecil ? 1.5 : 1);
-        kx2.stroke();
-      });
+      // its outline, laid on the ground
+      LP[n].g?.dispose();
+      LP[n].g = pitaG(
+        R.map((p) => {
+          const q = [];
+          for (let j = 0; j < p.length; j += 2) q.push(...ll(p[j], p[j + 1], 1.0014));
+          return q;
+        }),
+      );
+      LP[n].e ? LP[n].e.forEach((e) => (e.geometry = LP[n].g)) : (LP[n].e = pita(LP[n].g, ...batasM, 4));
       LP[n].q.needsUpdate = true;
       r.initTexture(LP[n].q);
     },
@@ -191,7 +245,11 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
         if (LP[msk].i !== i) lukis(i, msk);
         eU.mask.value = LP[msk].q;
         eU.mr.value.copy(LP[msk].mr);
-      } else if (diam && TRIP[lalu] && LP[msk ^ 1].i !== lalu) lukis(lalu, msk ^ 1);
+        LP.forEach((o, q) => o.e?.forEach((e) => (e.visible = q == msk)));
+      } else if (diam && TRIP[lalu] && LP[msk ^ 1].i !== lalu) {
+        lukis(lalu, msk ^ 1);
+        LP[msk ^ 1].e?.forEach((e) => (e.visible = false));
+      }
     },
     dekat = (i) => cl(1 + (luas[i] * 2.05 + 20) / 30.7, 2.2, 3.35);
   eU.mask.value = LP[0].q;
@@ -204,7 +262,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       B = kecil
         ? window.createImageBitmap && new T.ImageBitmapLoader()
         : CHR && new T.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }),
-      alamat = (k) => `img/earth/${kecil ? 'hp-' : ''}${k}.webp`,
+      alamat = (k) => `img/earth/${kecil ? 'hp-' : ''}${k}.webp?v=2`,
       ambil = (u) =>
         B
           ? B.loadAsync(u).then((x) => {
@@ -220,7 +278,7 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
         r.initTexture(q);
         eU[k].value = q;
       };
-    fetch('data/route.json')
+    fetch('data/route.json?v=2')
       .then((x) => x.json())
       .then((d) => {
         NGR = d;
@@ -232,11 +290,19 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
             mk = (q) => q.reduce((m, v) => Math.max(m, v), -999);
           luas[i] = i ? Math.max(mk(y) - mn(y), (mk(x) - mn(x)) * Math.cos(a[2] * RD) * 0.75) : 18;
         });
-        const P = [];
-        d.b.forEach((p) => {
-          for (let j = 0; j < p.length - 2; j += 2) P.push(...ll(p[j], p[j + 1], 1.0008), ...ll(p[j + 2], p[j + 3], 1.0008));
-        });
-        gb.add(new T.LineSegments(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(P, 3)), garisM));
+        const e = new T.Mesh(
+          pitaG(
+            d.b.map((p) => {
+              const q = [];
+              for (let j = 0; j < p.length; j += 2) q.push(...ll(p[j], p[j + 1], 1.0009));
+              return q;
+            }),
+          ),
+          garisM,
+        );
+        e.frustumCulled = false;
+        e.renderOrder = 1;
+        gb.add(e);
         segar();
       })
       .catch((e) => console.warn(e));
@@ -276,14 +342,18 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
     }),
   );
   sc.add(hl);
-  // route: gold arcs. Past legs stay thinner and softer than the one being travelled.
+  // route: solid gold with a dark edge. Past legs are a little thinner than the one being travelled.
   const am = new T.MeshBasicMaterial({ color: '#ffffff' }),
-    apL = new T.MeshBasicMaterial({ color: '#ffd36b', transparent: true, opacity: 0.55, depthWrite: false }),
-    apK = new T.MeshBasicMaterial({ color: '#ffcf4d' }),
+    amT = new T.MeshBasicMaterial({ color: GELAP, side: T.BackSide }),
+    apL = [pitaM(GELAP, 3.1 * tipisL, { tepi: 1.3 * tipisL }), pitaM('#ffc21a', 3.1 * tipisL)],
+    apK = [pitaM(GELAP, 4.6 * tipisL, { tepi: 1.5 * tipisL }), pitaM('#ffd21c', 4.6 * tipisL)],
     V = (a, h = 1.002) => new T.Vector3(...ll(a[1], a[2], h)),
     mk = TRIP.map((a) => {
       const m = new T.Mesh(new T.SphereGeometry(0.0062, 14, 12), am);
       m.position.copy(V(a));
+      const t = new T.Mesh(m.geometry, amT);
+      t.scale.setScalar(1.5);
+      m.add(t);
       gb.add(m);
       return m;
     }),
@@ -300,10 +370,8 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
             .normalize()
             .multiplyScalar(h * (ud ? 1.02 : 1.001)),
         cv = new T.CubicBezierCurve3(p, tg(p), tg(q), q),
-        g = new T.TubeGeometry(cv, kecil ? 44 : 72, ud ? 0.0024 : 0.0018, kecil ? 5 : 8),
-        e = new T.Mesh(g, apL);
-      gb.add(e);
-      return { e, cv, n: g.index.count };
+        L = cv.getPoints(kecil ? 44 : 72).flatMap((v) => v.toArray());
+      return { e: pita(pitaG([L]), ...apL, 6), cv };
     });
 
   // vehicles: nose towards +y, roof towards +z, about 2 units long
@@ -586,6 +654,8 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       HG = sentuh ? Math.max(H, $('#gl').clientHeight) : H;
       r.setPixelRatio(dp);
       r.setSize(W, HG, false);
+      layarU.value.set(W, HG);
+      tajam.value = 0.7 / dp;
       c.aspect = W / H;
       // free space between the distance box and the card, 70 px kept for the name above the pin
       const a = $('#km'),
@@ -632,21 +702,24 @@ q=q/(1.+q*.34)*1.08;gl_FragColor=vec4(pow(q,vec3(.4545)),1.);}`,
       const [fx, fy, fz] = ll(lo, la);
       eU.f.value.set(fz, fy, -fx);
       eU.dkt.value = o.masuk;
-      garisM.opacity = 0.3 * ss(0.75, 1, o.masuk);
+      garisM.uniforms.padat.value = 0.62 * ss(0.75, 1, o.masuk);
       // highlighted country fades out on departure and in on arrival
       if (o.u !== uL) arahU = o.u < uL ? -1 : 1;
       uL = o.u;
       topeng(n, n + arahU, k < 0.01 || k > 0.99);
       eU.mo.value = NGR ? (tiba ? ss(0.62, 0.95, k) : 1 - ss(0.06, 0.45, k)) * ss(0.7, 1, o.masuk) * (1 - o.keluar) : 0;
+      batasM.forEach((m) => (m.uniforms.padat.value = eU.mo.value));
       // while the title is on screen the Earth rises below it like a horizon
       c.setViewOffset(W, H, -(wd ? 0.16 * o.masuk : 0) * W, ((wd ? 0 : naik * o.masuk) - (1 - o.masuk) * 0.62) * H, W, HG);
       c.updateMatrixWorld();
       arc.forEach((a, j) => {
         const z = j < i ? 1 : j === i ? k : 0;
-        a.e.visible = z > 0;
-        a.e.material = j === i ? apK : apL;
-        a.e.geometry.setDrawRange(0, Math.floor((a.n * z) / 6) * 6);
+        a.e.forEach((e, q) => {
+          e.visible = z > 0;
+          e.material = (j === i ? apK : apL)[q];
+        });
       });
+      apK.forEach((m) => (m.uniforms.maju.value = k));
       const uk = cl(dkt * 1.25, 0.35, 1.25);
       mk.forEach((m, j) => {
         m.visible = j <= i || (j == i + 1 && k > 0.96);
