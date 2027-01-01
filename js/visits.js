@@ -1,7 +1,7 @@
 /* Counts visits and the clicks that matter (Umami, no cookies). Without an id nothing is loaded and nothing is sent.
    Only the name of what was clicked goes out, never anything a visitor types. */
 const UKUR = {
-  id: '', // Website ID from umami.is
+  id: '02224373-838e-47ba-a211-5c6271dfc994', // Website ID from umami.is, meant to be public
   src: 'https://cloud.umami.is/script.js',
   host: 'yazidtroya.my.id',
 };
