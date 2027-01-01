@@ -142,10 +142,12 @@ const frame = (nw, force) => {
   if (diam && !live && sec != 'journey') return;
   baru = false;
   // a computer that cannot keep up while scrolling gets Lite by itself, for this visit
-  if (!hemat && !S.fxm && clk > 3 && !diam && raw < 0.25) {
+  if (!(hemat && lemah) && S.fx != 'full' && !window.__kuat && clk > 3 && !diam && raw < 0.25) {
     macet = raw > 0.024 ? macet + 1 : Math.max(0, macet - 0.7);
     if (macet > 45) {
-      S.fx = 'lite';
+      macet = 0;
+      lemah = true;
+      if (!S.fxm) S.fx = 'lite';
       pakai();
       tanda();
     }
@@ -191,6 +193,7 @@ const frame = (nw, force) => {
   const pw = prog('work'),
     wi = hpL() ? kpI : Math.min(WORK.length - 1, (pw * WORK.length) | 0);
   if (sec == 'work' || wa < 0) tW(wi);
+  if (Y > box.work[0] - H && sec != 'journey' && !hpL()) siapJ(wi);
   const tg = sec == 'work' ? WORK[wi][gelapS ? 'p' : 'pl'] : PAL[sec],
     kf = force ? 1 : 1 - Math.exp(-dt * 4.5);
   let beda = 0;
@@ -278,15 +281,21 @@ const frame = (nw, force) => {
     jd.forEach((e, i) => {
       const d = i - u,
         ed = (Math.sign(d) * Math.max(0, Math.abs(d) - 0.24)) / 0.76,
-        o = d < 0 ? 1 - ss(0.1, 0.62, -ed) : ss(1.7, 0.2, ed);
+        o = Math.round((d < 0 ? 1 - ss(0.1, 0.62, -ed) : rata ? ss(0.66, 0.14, ed) : ss(1.3, 0.2, ed)) * (rata && !i ? ss(0, 0.5, lid) : 1) * 250) / 250;
       if (o < 0.01 && e._jauh && !force) return; // out of sight and already put away
       e._jauh = o < 0.01;
-      e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)`;
+      e.style.transform = `translate(0,-50%) translate3d(${ed * (wd ? W * 0.12 : 0) - mx * 10}px,${-ed * H * 0.07 - my * 8}px,${Math.min(-ed * 1500, 900)}px) rotateY(${mx * 4 + (wd && !rata ? -7 : 0) * (1 - Math.min(1, Math.abs(ed))) - ed * 12}deg) rotateX(${-my * 3 + ed * 4}deg)`;
+      e.style.zIndex = 20 - i;
+      e.style.visibility = o < 0.01 ? 'hidden' : '';
+      e.style.pointerEvents = Math.abs(d) < 0.45 ? '' : 'none';
+      if (rata) return void (e.style.opacity = o);
       // every laptop opens its lid as it arrives
       const bk = i ? (calm ? 1 : ss(1.05, 0.22, ed)) : lid;
       if (bk !== e._bk) {
         e.style.setProperty('--ld', (e._bk = bk));
-        e.style.setProperty('--md', 1 - ss(0.5, 1, bk));
+        // in steps, because the whole display is painted again for each one
+        const md = Math.round((1 - ss(0.5, 1, bk)) * 12) / 12;
+        if (md !== e._md) e.style.setProperty('--md', (e._md = md));
       }
       if (wd && e.lastElementChild.classList.contains('ipn') && Math.abs(d) < 1.6) {
         // the phone floats in front of the laptop and arrives a little later
@@ -295,12 +304,11 @@ const frame = (nw, force) => {
         q.setProperty('--hy', (-my * 10 + Math.max(0, ed) * 130 - Math.max(0, -ed) * 70).toFixed(1));
         q.setProperty('--hr', (4 + ed * 9 + mx * 1.5).toFixed(2));
       }
-      e.style.zIndex = 20 - i;
-      e.style.setProperty('--op', o);
-      e.style.opacity = wd || !e.classList.contains('ada') ? '' : o;
-      e.style.visibility = o < 0.01 ? 'hidden' : '';
-      e.style.pointerEvents = Math.abs(d) < 0.45 ? '' : 'none';
-      if (!hemat && Math.abs(d) < 1.2) e.style.setProperty('--kl', cl(50 + d * 62 + mx * 22, 0, 100) + '%');
+      if (o !== e._op) {
+        e.style.setProperty('--op', (e._op = o));
+        e.style.opacity = wd || !e.classList.contains('ada') ? '' : o;
+      }
+      if (S.fx == 'full' && Math.abs(d) < 1.2) e.style.setProperty('--kl', cl(50 + d * 62 + mx * 22, 0, 100) + '%');
     });
   }
   // school passes
@@ -405,6 +413,7 @@ addEventListener('resize', () => {
     pasM();
     G3?.size();
     BG?.uk();
+    datar();
     bgS = '';
     $$('.seg').forEach((s) => s._p?.());
     segar();
@@ -430,11 +439,12 @@ const rakit = async () => {
   } catch (e) {
     console.warn(e);
   }
-  kaca($('#dock'), { tepi: 26, kuat: 40, blur: 3, pelangi: 0.08 });
-  $$('#kanan button').forEach((e) => kaca(e, { tepi: 20, kuat: 30, blur: 3, pelangi: 0.08 }));
+  if (W > 760) await ujiKuat();
+  kaca($('#dock'), { tepi: 26, kuat: 40, blur: 3, pelangi: 0.08, penuh: true });
+  $$('#kanan button').forEach((e) => kaca(e, { tepi: 20, kuat: 30, blur: 3, pelangi: 0.08, penuh: true }));
   kaca(cc, { tepi: 34, kuat: 54, blur: 12 });
-  if (W > 760) ['#kw', '#jk', '#ki'].forEach((q) => kaca($(q), { tepi: 38, kuat: 62, blur: 6 }));
-  if (matchMedia('(hover:hover)').matches) kaca(krK, { tepi: 40, kuat: 40, blur: 0, jen: 1.2, pelangi: 0.1 });
+  if (W > 760) ['#kw', '#jk', '#ki'].forEach((q) => kaca($(q), { tepi: 38, kuat: 62, blur: 6, penuh: q == '#kw' }));
+  if (matchMedia('(hover:hover)').matches) kaca(krK, { tepi: 40, kuat: 40, blur: 0, jen: 1.2, pelangi: 0.1, penuh: true });
   $$('h2').forEach((h) => io.observe(h));
   io.observe($('#gnt'));
   await tunggu(0);

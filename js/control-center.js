@@ -73,7 +73,7 @@ const tCC = () => {
 };
 const KET = {
   lite: ['Still wallpaper, no blur. Lightest.', 'Wallpaper diam, tanpa blur. Paling ringan.'],
-  mid: ['Light first screen, glass and moving wallpaper after it.', 'Layar pertama ringan, setelahnya kaca dan wallpaper gerak.'],
+  mid: ['Moving wallpaper, light glass. Slows itself down when it has to.', 'Wallpaper gerak, kaca ringan. Menyesuaikan kemampuan perangkat.'],
   full: ['Glass on, wallpaper never stops moving.', 'Kaca aktif, wallpaper gerak terus.'],
 };
 const tanda = () => {
@@ -89,11 +89,12 @@ const pakai = () => {
     r.setProperty('--ts', S.ts / 100);
     gelapS = S.tema == 'dark' || (S.tema == 'auto' && mq.matches);
     palet();
-    hemat = S.fx == 'lite';
+    hemat = S.fx == 'lite' || (lemah && S.fx != 'full');
     document.body.classList.toggle('ringan', hemat);
     document.body.classList.toggle('awal', S.fx == 'mid'); // Balanced: the first screen is as light as Lite
     if (S.fx == 'full') KC.forEach((e) => e._bias?.());
-    KC.forEach((e) => (e.style.backdropFilter = hemat || !e._f ? '' : e._f));
+    KC.forEach((e) => (e._kaca ? e._kaca() : (e.style.backdropFilter = hemat || !e._f ? '' : e._f)));
+    datar();
     segar();
   },
   atur = (k, v) => {

@@ -232,6 +232,17 @@ h2.lihat .kt {
   --tint: rgb(251 252 255 / calc(0.72 + var(--ga) * 0.32));
   box-shadow: 0 6px 20px #0b163a1c;
 }
+/* Balanced: these lie over moving things, so they keep the rim and the sheen and leave out the live blur */
+.awal:not(.ringan) :is(#kw, #dock, #kanan .lg, #kur > div) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.awal:not(.ringan) :is(#kw, #dock, #kanan .lg) {
+  --tint: rgb(251 252 255 / calc(0.5 + var(--ga) * 0.5));
+}
+.awal.gelap:not(.ringan) :is(#kw, #dock, #kanan .lg) {
+  --tint: rgb(28 32 48 / calc(0.55 + var(--ga) * 0.5));
+}
 .ringan:not(.gelap) {
   --isi: #1240a014;
 }

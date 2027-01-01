@@ -21,6 +21,37 @@ $('#lorong').innerHTML = WORK.map(
     `<div class="jdl${w.m ? ' ada' : ''}" data-i="${i}" style="--gl:${w.p[1]}">${mac(`<img src="img/${w.i}.webp" alt="Screenshot of ${w.n}" loading="lazy">`)}${w.m ? ipon(w, 'st') : ''}</div>`,
 ).join('');
 const jd = $$('.jdl');
+/* Weak computers: laptop and phone of a project as one ready picture (img/l) instead of a dozen layers in space */
+let rata = false;
+const datar = () => {
+    const v = lemah && S.fx != 'full' && innerWidth > 760;
+    if (v === rata) return;
+    rata = v;
+    $('#lorong').classList.toggle('rata', v);
+    jd.forEach((e) => {
+      if (v && !e._rt) {
+        e._rt = new Image();
+        e._rt.className = 'rt';
+        e._rt.alt = '';
+        e._rt.loading = 'lazy';
+        e._rt.src = `img/l/${WORK[e.dataset.i].i}.webp`;
+        e.append(e._rt);
+      }
+      e._op = e._jauh = e._bk = null;
+      e.style.opacity = '';
+    });
+    segar();
+  },
+  /** Has the pictures of the next projects ready before they come in. */
+  siapJ = (i) =>
+    jd.slice(i, i + 3).forEach((e) => {
+      if (e._siap === rata) return;
+      e._siap = rata;
+      (rata ? [e._rt] : [...e.querySelectorAll('img:not(.rt)')]).forEach((m) => {
+        m.loading = 'eager';
+        m.decode?.().catch(() => {});
+      });
+    });
 $('#kb').innerHTML = KEYS.map((k, i) => `<button type="button" class="tb" data-i="${i}">${k[0]}</button>`).join('');
 const tb = $$('.tb');
 let ka = 2,

@@ -6,7 +6,8 @@ const CHR =
   (/Chrome\//.test(navigator.userAgent) && !/CriOS/.test(navigator.userAgent))
 );
 let kcN = 0,
-  hemat = false;
+  hemat = false,
+  lemah = false; // no graphics card worth the name, found out in js/smooth.js
 const KC = [];
 const saring = (id, w, h, u, kuat, blur, pel) => {
   const dp = (s, n) => `<feDisplacementMap in="s" in2="m" scale="${s}" xChannelSelector="R" yChannelSelector="G" result="${n}"/>`,
@@ -65,14 +66,18 @@ const peta = (w, h, r, b) => {
   x.putImageData(d, 0, 0);
   return k.toDataURL();
 };
-const kaca = (el, { tepi = 40, kuat = 66, blur = 4, jen = 1.5, pelangi = 0.06 } = {}) => {
+const petaK = {};
+/** `penuh`: only the Full setting bends the light behind this one. It sits over things that move while the page scrolls. */
+const kaca = (el, { tepi = 40, kuat = 66, blur = 4, jen = 1.5, pelangi = 0.06, penuh = false } = {}) => {
   if (!CHR || !el) return;
   const id = 'kc' + kcN++,
     g = grup();
   let pw = 0,
     ph = 0,
     tm;
+  const boleh = () => !hemat && (!penuh || S.fx == 'full');
   const pas = () => {
+    if (!boleh()) return;
     const w = Math.round(el.offsetWidth),
       h = Math.round(el.offsetHeight);
     if (!w || !h || (w === pw && h === ph)) return;
@@ -80,9 +85,13 @@ const kaca = (el, { tepi = 40, kuat = 66, blur = 4, jen = 1.5, pelangi = 0.06 } 
     ph = h;
     const R = getComputedStyle(el).borderTopLeftRadius,
       r = R.includes('%') ? w / 2 : parseFloat(R) || 0;
-    g.innerHTML = saring(id, w, h, peta(w, h, r, tepi), kuat, blur, pelangi);
+    g.innerHTML = saring(id, w, h, (petaK[[w, h, r, tepi]] ??= peta(w, h, r, tepi)), kuat, blur, pelangi);
     el._f = `url(#${id}) saturate(${jen})`;
-    if (!hemat) el.style.backdropFilter = el._f;
+    el.style.backdropFilter = el._f;
+  };
+  el._kaca = () => {
+    pas();
+    el.style.backdropFilter = (boleh() && el._f) || '';
   };
   KC.push(el);
   new ResizeObserver(() => {
