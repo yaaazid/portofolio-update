@@ -41,6 +41,7 @@ if (UKUR.id && location.hostname.replace(/^www\./, '') == UKUR.host) {
     s.dataset.websiteId = UKUR.id;
     s.dataset.domains = `${UKUR.host},www.${UKUR.host}`;
     s.dataset.doNotTrack = 'true';
+    s.dataset.excludeHash = 'true'; // moving between sections is not a new visit
     s.onload = () => nunggu.splice(0).forEach((x) => catat(...x));
     document.head.append(s);
   };
